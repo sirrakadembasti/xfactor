@@ -68,6 +68,7 @@ import { createExecutionClient } from '../executionClient.js';
 import { projectContractTasks } from '../contracts/taskProjection.js';
 import { loadOpenWorkerRepairBatch, recordVerificationBlocker } from '../verification/workerFailures.js';
 import { commitVerificationContext } from '../verification/verificationContext.js';
+import { closeInterruptedVerification } from '../repositories/verificationRepository.js';
 import { executeWorkerRepairs, readWorkerSnapshotSync } from './workerRepairs.js';
 import { extractPreparedLockfile } from './stages/verificationStage.js';
 export {
@@ -928,6 +929,12 @@ export async function executeProjectTasks(projectId, wsHub = null, attemptId = n
                 error: executionError,
                 leaseOwner: effectiveLeaseOwner
             });
+            // The attempt no longer holds the lease, so any run it left open can
+            // only be closed from here (the verifier's own write is fenced out).
+            if (terminalStatus !== 'completed') {
+                try { closeInterruptedVerification(projectId); }
+                catch (cleanupError) { logWarning('workflow.interrupted_verification_cleanup_failed', cleanupError, { projectId, attemptId }); }
+            }
         }
     }
 }

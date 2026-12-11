@@ -1,4 +1,5 @@
 import { db } from '../db.js';
+import { updateArtifactStatus } from './artifactRepository.js';
 
 export function createRun({
     id,
@@ -123,6 +124,29 @@ export function endCheck({
     );
     if (result.changes !== 1) throw new Error(`Verification check ${id} was not updated.`);
     return db.prepare('SELECT * FROM verification_checks WHERE id = ?').get(id);
+}
+
+// A pause or abort ends the attempt before the verifier may write its own
+// failure: the lease check in commitVerificationContext rejects the write and
+// the run stays open for good. Call this once the attempt has left 'running'.
+// Only a failed verdict is recorded; no check evidence is invented.
+export function closeInterruptedVerification(projectId) {
+    const open = db.prepare("SELECT id, contract_id FROM verification_runs WHERE project_id = ? AND status IN ('queued', 'running')").all(projectId);
+    for (const run of open) {
+        db.exec('BEGIN IMMEDIATE;');
+        try {
+            updateRunStatus(run.id, run.status === 'queued' ? 'blocked' : 'failed');
+            const artifacts = db.prepare("SELECT id FROM artifacts WHERE project_id = ? AND contract_id = ? AND verification_run_id = ? AND status = 'verification_pending'").all(projectId, run.contract_id, run.id);
+            for (const artifact of artifacts) {
+                updateArtifactStatus({ projectId, contractId: run.contract_id, artifactId: artifact.id, status: 'rejected', verificationRunId: run.id });
+            }
+            db.exec('COMMIT;');
+        } catch (error) {
+            try { db.exec('ROLLBACK;'); } catch {}
+            throw error;
+        }
+    }
+    return open.map(run => run.id);
 }
 
 export function getRunEvidence(runId) {

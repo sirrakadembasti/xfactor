@@ -65,6 +65,7 @@ test_graphify.js
 test_health_and_lifecycle.js
 test_http_integration.js
 test_isolated_storage_roots.js
+test_interrupted_verification_cleanup.js
 test_p0_a_capability_check.js
 test_p0_a_contract_flow.js
 test_p0_a_cutover.js

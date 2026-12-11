@@ -217,7 +217,7 @@
       "group": "engine",
       "file": "backend/engine/workflow.js",
       "description": "Paralel DAG dalgalarını yürüten ana iş akışı komutanı",
-      "val": 52,
+      "val": 52.5,
       "provenance": "curated"
     },
     {
@@ -397,7 +397,7 @@
       "group": "backend",
       "file": "backend/db.js",
       "description": "SQLite WAL modu, users, projects, logs ve workflow_state kalıcılığı",
-      "val": 72.5,
+      "val": 73,
       "provenance": "curated"
     },
     {
@@ -807,7 +807,7 @@
       "group": "tests",
       "file": "backend/tests/test_runner.js",
       "description": "npm test master koşucusu",
-      "val": 101.5,
+      "val": 102,
       "provenance": "curated"
     },
     {
@@ -1567,7 +1567,7 @@
       "group": "backend",
       "file": "backend/repositories/artifactRepository.js",
       "description": "",
-      "val": 17,
+      "val": 18,
       "provenance": "ast"
     },
     {
@@ -1577,7 +1577,7 @@
       "group": "backend",
       "file": "backend/repositories/verificationRepository.js",
       "description": "",
-      "val": 10.5,
+      "val": 12.5,
       "provenance": "ast"
     },
     {
@@ -1737,7 +1737,7 @@
       "group": "tests",
       "file": "backend/tests/isolatedDb.js",
       "description": "",
-      "val": 30,
+      "val": 30.5,
       "provenance": "ast"
     },
     {
@@ -2128,6 +2128,16 @@
       "file": "backend/tests/test_infrastructure_failure_classification.js",
       "description": "",
       "val": 16,
+      "provenance": "ast"
+    },
+    {
+      "id": "backend/tests/test_interrupted_verification_cleanup.js",
+      "label": "test_interrupted_verification_cleanup.js",
+      "type": "SourceFile",
+      "group": "tests",
+      "file": "backend/tests/test_interrupted_verification_cleanup.js",
+      "description": "",
+      "val": 8,
       "provenance": "ast"
     },
     {
@@ -5096,7 +5106,7 @@
       "group": "packages",
       "file": null,
       "description": "path",
-      "val": 47,
+      "val": 47.5,
       "provenance": "ast"
     },
     {
@@ -10986,18 +10996,18 @@
       "line": 225
     },
     {
-      "id": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "id": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "label": "executeProjectTasks",
       "type": "Function",
       "group": "engine",
       "file": "backend/engine/workflow.js",
       "description": "",
-      "val": 33,
+      "val": 33.5,
       "provenance": "ast",
-      "line": 117
+      "line": 118
     },
     {
-      "id": "backend/engine/workflow.js#Function:assertWorkflowContract@157",
+      "id": "backend/engine/workflow.js#Function:assertWorkflowContract@158",
       "label": "assertWorkflowContract",
       "type": "Function",
       "group": "engine",
@@ -11005,10 +11015,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 157
+      "line": 158
     },
     {
-      "id": "backend/engine/workflow.js#Function:workflowWriteState@168",
+      "id": "backend/engine/workflow.js#Function:workflowWriteState@169",
       "label": "workflowWriteState",
       "type": "Function",
       "group": "engine",
@@ -11016,10 +11026,10 @@
       "description": "",
       "val": 4,
       "provenance": "ast",
-      "line": 168
+      "line": 169
     },
     {
-      "id": "backend/engine/workflow.js#Function:recordTokenUsage@171",
+      "id": "backend/engine/workflow.js#Function:recordTokenUsage@172",
       "label": "recordTokenUsage",
       "type": "Function",
       "group": "engine",
@@ -11027,10 +11037,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 171
+      "line": 172
     },
     {
-      "id": "backend/engine/workflow.js#Function:recordLLMDiagnostic@175",
+      "id": "backend/engine/workflow.js#Function:recordLLMDiagnostic@176",
       "label": "recordLLMDiagnostic",
       "type": "Function",
       "group": "engine",
@@ -11038,10 +11048,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 175
+      "line": 176
     },
     {
-      "id": "backend/engine/workflow.js#Method:onLost@196",
+      "id": "backend/engine/workflow.js#Method:onLost@197",
       "label": "onLost",
       "type": "Method",
       "group": "engine",
@@ -11049,10 +11059,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 196
+      "line": 197
     },
     {
-      "id": "backend/engine/workflow.js#Method:persistWorkflow@238",
+      "id": "backend/engine/workflow.js#Method:persistWorkflow@239",
       "label": "persistWorkflow",
       "type": "Method",
       "group": "engine",
@@ -11060,10 +11070,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 238
+      "line": 239
     },
     {
-      "id": "backend/engine/workflow.js#Function:typeProbe@245",
+      "id": "backend/engine/workflow.js#Function:typeProbe@246",
       "label": "typeProbe",
       "type": "Function",
       "group": "engine",
@@ -11071,10 +11081,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 245
+      "line": 246
     },
     {
-      "id": "backend/engine/workflow.js#Function:onTypeProbe@253",
+      "id": "backend/engine/workflow.js#Function:onTypeProbe@254",
       "label": "onTypeProbe",
       "type": "Function",
       "group": "engine",
@@ -11082,10 +11092,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 253
+      "line": 254
     },
     {
-      "id": "backend/engine/workflow.js#Method:persistWorkflow@259",
+      "id": "backend/engine/workflow.js#Method:persistWorkflow@260",
       "label": "persistWorkflow",
       "type": "Method",
       "group": "engine",
@@ -11093,10 +11103,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 259
+      "line": 260
     },
     {
-      "id": "backend/engine/workflow.js#Method:assertCurrent@285",
+      "id": "backend/engine/workflow.js#Method:assertCurrent@286",
       "label": "assertCurrent",
       "type": "Method",
       "group": "engine",
@@ -11104,10 +11114,10 @@
       "description": "",
       "val": 3.5,
       "provenance": "ast",
-      "line": 285
+      "line": 286
     },
     {
-      "id": "backend/engine/workflow.js#Function:normalizeTaskPlan@411",
+      "id": "backend/engine/workflow.js#Function:normalizeTaskPlan@412",
       "label": "normalizeTaskPlan",
       "type": "Function",
       "group": "engine",
@@ -11115,10 +11125,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 411
+      "line": 412
     },
     {
-      "id": "backend/engine/workflow.js#Method:resolution.validateCandidate@415",
+      "id": "backend/engine/workflow.js#Method:resolution.validateCandidate@416",
       "label": "resolution.validateCandidate",
       "type": "Method",
       "group": "engine",
@@ -11126,10 +11136,10 @@
       "description": "",
       "val": 3.5,
       "provenance": "ast",
-      "line": 415
+      "line": 416
     },
     {
-      "id": "backend/engine/workflow.js#Method:resolution.onInvalidCachedPlan@427",
+      "id": "backend/engine/workflow.js#Method:resolution.onInvalidCachedPlan@428",
       "label": "resolution.onInvalidCachedPlan",
       "type": "Method",
       "group": "engine",
@@ -11137,10 +11147,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 427
+      "line": 428
     },
     {
-      "id": "backend/engine/workflow.js#Method:resolution.onInvalidCandidate@431",
+      "id": "backend/engine/workflow.js#Method:resolution.onInvalidCandidate@432",
       "label": "resolution.onInvalidCandidate",
       "type": "Method",
       "group": "engine",
@@ -11148,10 +11158,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 431
+      "line": 432
     },
     {
-      "id": "backend/engine/workflow.js#Method:resolution.generatePlan@435",
+      "id": "backend/engine/workflow.js#Method:resolution.generatePlan@436",
       "label": "resolution.generatePlan",
       "type": "Method",
       "group": "engine",
@@ -11159,10 +11169,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 435
+      "line": 436
     },
     {
-      "id": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "id": "backend/engine/workflow.js#Function:processSingleTask@515",
       "label": "processSingleTask",
       "type": "Function",
       "group": "engine",
@@ -11170,10 +11180,10 @@
       "description": "",
       "val": 12,
       "provenance": "ast",
-      "line": 514
+      "line": 515
     },
     {
-      "id": "backend/engine/workflow.js#Method:loopResult.onFeedback@619",
+      "id": "backend/engine/workflow.js#Method:loopResult.onFeedback@620",
       "label": "loopResult.onFeedback",
       "type": "Method",
       "group": "engine",
@@ -11181,7 +11191,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 619
+      "line": 620
     },
     {
       "id": "backend/engine/workflowSupport.js#Function:getStatePath@13",
@@ -12966,7 +12976,7 @@
       "group": "backend",
       "file": "backend/repositories/artifactRepository.js",
       "description": "",
-      "val": 2,
+      "val": 2.5,
       "provenance": "ast",
       "line": 75
     },
@@ -13037,7 +13047,7 @@
       "line": 161
     },
     {
-      "id": "backend/repositories/verificationRepository.js#Function:createRun@3",
+      "id": "backend/repositories/verificationRepository.js#Function:createRun@4",
       "label": "createRun",
       "type": "Function",
       "group": "backend",
@@ -13045,10 +13055,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 3
+      "line": 4
     },
     {
-      "id": "backend/repositories/verificationRepository.js#Function:assertRunMutable@33",
+      "id": "backend/repositories/verificationRepository.js#Function:assertRunMutable@34",
       "label": "assertRunMutable",
       "type": "Function",
       "group": "backend",
@@ -13056,21 +13066,21 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 33
+      "line": 34
     },
     {
-      "id": "backend/repositories/verificationRepository.js#Function:updateRunStatus@40",
+      "id": "backend/repositories/verificationRepository.js#Function:updateRunStatus@41",
       "label": "updateRunStatus",
       "type": "Function",
       "group": "backend",
       "file": "backend/repositories/verificationRepository.js",
       "description": "",
-      "val": 3,
+      "val": 3.5,
       "provenance": "ast",
-      "line": 40
+      "line": 41
     },
     {
-      "id": "backend/repositories/verificationRepository.js#Function:createCheck@50",
+      "id": "backend/repositories/verificationRepository.js#Function:createCheck@51",
       "label": "createCheck",
       "type": "Function",
       "group": "backend",
@@ -13078,10 +13088,10 @@
       "description": "",
       "val": 3.5,
       "provenance": "ast",
-      "line": 50
+      "line": 51
     },
     {
-      "id": "backend/repositories/verificationRepository.js#Function:updateCheck@59",
+      "id": "backend/repositories/verificationRepository.js#Function:updateCheck@60",
       "label": "updateCheck",
       "type": "Function",
       "group": "backend",
@@ -13089,10 +13099,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 59
+      "line": 60
     },
     {
-      "id": "backend/repositories/verificationRepository.js#Function:startCheck@76",
+      "id": "backend/repositories/verificationRepository.js#Function:startCheck@77",
       "label": "startCheck",
       "type": "Function",
       "group": "backend",
@@ -13100,10 +13110,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 76
+      "line": 77
     },
     {
-      "id": "backend/repositories/verificationRepository.js#Function:endCheck@96",
+      "id": "backend/repositories/verificationRepository.js#Function:endCheck@97",
       "label": "endCheck",
       "type": "Function",
       "group": "backend",
@@ -13111,10 +13121,21 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 96
+      "line": 97
     },
     {
-      "id": "backend/repositories/verificationRepository.js#Function:getRunEvidence@128",
+      "id": "backend/repositories/verificationRepository.js#Function:closeInterruptedVerification@133",
+      "label": "closeInterruptedVerification",
+      "type": "Function",
+      "group": "backend",
+      "file": "backend/repositories/verificationRepository.js",
+      "description": "",
+      "val": 3,
+      "provenance": "ast",
+      "line": 133
+    },
+    {
+      "id": "backend/repositories/verificationRepository.js#Function:getRunEvidence@152",
       "label": "getRunEvidence",
       "type": "Function",
       "group": "backend",
@@ -13122,10 +13143,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 128
+      "line": 152
     },
     {
-      "id": "backend/repositories/verificationRepository.js#Function:getLatestRunForProject@141",
+      "id": "backend/repositories/verificationRepository.js#Function:getLatestRunForProject@165",
       "label": "getLatestRunForProject",
       "type": "Function",
       "group": "backend",
@@ -13133,7 +13154,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 141
+      "line": 165
     },
     {
       "id": "backend/routes/artifactDownload.js#Function:sendArtifactDownload@3",
@@ -15436,7 +15457,7 @@
       "group": "tests",
       "file": "backend/tests/isolatedDb.js",
       "description": "",
-      "val": 28,
+      "val": 28.5,
       "provenance": "ast",
       "line": 5
     },
@@ -15540,7 +15561,7 @@
       "line": 37
     },
     {
-      "id": "backend/tests/testInventory.js#Function:getRunnableTestFiles@225",
+      "id": "backend/tests/testInventory.js#Function:getRunnableTestFiles@226",
       "label": "getRunnableTestFiles",
       "type": "Function",
       "group": "tests",
@@ -15548,10 +15569,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 225
+      "line": 226
     },
     {
-      "id": "backend/tests/testInventory.js#Function:discoverTestFiles@229",
+      "id": "backend/tests/testInventory.js#Function:discoverTestFiles@230",
       "label": "discoverTestFiles",
       "type": "Function",
       "group": "tests",
@@ -15559,10 +15580,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 229
+      "line": 230
     },
     {
-      "id": "backend/tests/testInventory.js#Function:assertCompleteTestInventory@234",
+      "id": "backend/tests/testInventory.js#Function:assertCompleteTestInventory@235",
       "label": "assertCompleteTestInventory",
       "type": "Function",
       "group": "tests",
@@ -15570,7 +15591,7 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 234
+      "line": 235
     },
     {
       "id": "package:assert",
@@ -15579,7 +15600,7 @@
       "group": "packages",
       "file": null,
       "description": "assert",
-      "val": 55,
+      "val": 55.5,
       "provenance": "ast"
     },
     {
@@ -19393,6 +19414,28 @@
       "val": 1.5,
       "provenance": "ast",
       "line": 73
+    },
+    {
+      "id": "backend/tests/test_interrupted_verification_cleanup.js#Function:openRun@18",
+      "label": "openRun",
+      "type": "Function",
+      "group": "tests",
+      "file": "backend/tests/test_interrupted_verification_cleanup.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 18
+    },
+    {
+      "id": "backend/tests/test_interrupted_verification_cleanup.js#Function:test@25",
+      "label": "test",
+      "type": "Function",
+      "group": "tests",
+      "file": "backend/tests/test_interrupted_verification_cleanup.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 25
     },
     {
       "id": "backend/tests/test_isolated_storage_roots.js#Function:restore@12",
@@ -39947,7 +39990,7 @@
       "group": "config",
       "file": null,
       "description": "Ortam değişkeni adı; değer grafiğe alınmaz.",
-      "val": 33.5,
+      "val": 34,
       "provenance": "ast"
     },
     {
@@ -40625,7 +40668,7 @@
       "group": "config",
       "file": null,
       "description": "Ortam değişkeni adı; değer grafiğe alınmaz.",
-      "val": 25,
+      "val": 25.5,
       "provenance": "ast"
     },
     {
@@ -42930,6 +42973,12 @@
     {
       "source": "backend/tests/test_runner.js",
       "target": "backend/tests/test_isolated_storage_roots.js",
+      "label": "runs",
+      "provenance": "curated"
+    },
+    {
+      "source": "backend/tests/test_runner.js",
+      "target": "backend/tests/test_interrupted_verification_cleanup.js",
       "label": "runs",
       "provenance": "curated"
     },
@@ -52099,7 +52148,7 @@
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workerRepairs.js",
+      "target": "backend/repositories/verificationRepository.js",
       "label": "imports",
       "provenance": "ast",
       "location": {
@@ -52109,7 +52158,7 @@
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/stages/verificationStage.js",
+      "target": "backend/engine/workerRepairs.js",
       "label": "imports",
       "provenance": "ast",
       "location": {
@@ -52119,7 +52168,7 @@
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/stages/repairStage.js",
+      "target": "backend/engine/stages/verificationStage.js",
       "label": "imports",
       "provenance": "ast",
       "location": {
@@ -52129,17 +52178,17 @@
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/stages/qualityStage.js",
+      "target": "backend/engine/stages/repairStage.js",
       "label": "imports",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 78
+        "line": 74
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/stages/acceptanceStage.js",
+      "target": "backend/engine/stages/qualityStage.js",
       "label": "imports",
       "provenance": "ast",
       "location": {
@@ -52149,192 +52198,202 @@
     },
     {
       "source": "backend/engine/workflow.js",
+      "target": "backend/engine/stages/acceptanceStage.js",
+      "label": "imports",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 80
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js",
       "target": "backend/engine/workflowSupport.js",
       "label": "imports",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 82
+        "line": 83
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "target": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 117
+        "line": 118
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Function:assertWorkflowContract@157",
+      "target": "backend/engine/workflow.js#Function:assertWorkflowContract@158",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 157
+        "line": 158
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Function:workflowWriteState@168",
+      "target": "backend/engine/workflow.js#Function:workflowWriteState@169",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 168
+        "line": 169
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Function:recordTokenUsage@171",
+      "target": "backend/engine/workflow.js#Function:recordTokenUsage@172",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 171
+        "line": 172
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Function:recordLLMDiagnostic@175",
+      "target": "backend/engine/workflow.js#Function:recordLLMDiagnostic@176",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 175
+        "line": 176
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Method:onLost@196",
+      "target": "backend/engine/workflow.js#Method:onLost@197",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 196
+        "line": 197
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Method:persistWorkflow@238",
+      "target": "backend/engine/workflow.js#Method:persistWorkflow@239",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 238
+        "line": 239
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Function:typeProbe@245",
+      "target": "backend/engine/workflow.js#Function:typeProbe@246",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 245
+        "line": 246
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Function:onTypeProbe@253",
+      "target": "backend/engine/workflow.js#Function:onTypeProbe@254",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 253
+        "line": 254
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Method:persistWorkflow@259",
+      "target": "backend/engine/workflow.js#Method:persistWorkflow@260",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 259
+        "line": 260
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Method:assertCurrent@285",
+      "target": "backend/engine/workflow.js#Method:assertCurrent@286",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 285
+        "line": 286
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Function:normalizeTaskPlan@411",
+      "target": "backend/engine/workflow.js#Function:normalizeTaskPlan@412",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 411
+        "line": 412
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Method:resolution.validateCandidate@415",
+      "target": "backend/engine/workflow.js#Method:resolution.validateCandidate@416",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 415
+        "line": 416
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Method:resolution.onInvalidCachedPlan@427",
+      "target": "backend/engine/workflow.js#Method:resolution.onInvalidCachedPlan@428",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 427
+        "line": 428
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Method:resolution.onInvalidCandidate@431",
+      "target": "backend/engine/workflow.js#Method:resolution.onInvalidCandidate@432",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 431
+        "line": 432
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Method:resolution.generatePlan@435",
+      "target": "backend/engine/workflow.js#Method:resolution.generatePlan@436",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 435
+        "line": 436
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "target": "backend/engine/workflow.js#Function:processSingleTask@515",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 514
+        "line": 515
       }
     },
     {
       "source": "backend/engine/workflow.js",
-      "target": "backend/engine/workflow.js#Method:loopResult.onFeedback@619",
+      "target": "backend/engine/workflow.js#Method:loopResult.onFeedback@620",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 619
+        "line": 620
       }
     },
     {
@@ -54569,92 +54628,112 @@
     },
     {
       "source": "backend/repositories/verificationRepository.js",
-      "target": "backend/repositories/verificationRepository.js#Function:createRun@3",
-      "label": "contains",
+      "target": "backend/repositories/artifactRepository.js",
+      "label": "imports",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 3
+        "line": 2
       }
     },
     {
       "source": "backend/repositories/verificationRepository.js",
-      "target": "backend/repositories/verificationRepository.js#Function:assertRunMutable@33",
+      "target": "backend/repositories/verificationRepository.js#Function:createRun@4",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 33
+        "line": 4
       }
     },
     {
       "source": "backend/repositories/verificationRepository.js",
-      "target": "backend/repositories/verificationRepository.js#Function:updateRunStatus@40",
+      "target": "backend/repositories/verificationRepository.js#Function:assertRunMutable@34",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 40
+        "line": 34
       }
     },
     {
       "source": "backend/repositories/verificationRepository.js",
-      "target": "backend/repositories/verificationRepository.js#Function:createCheck@50",
+      "target": "backend/repositories/verificationRepository.js#Function:updateRunStatus@41",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 50
+        "line": 41
       }
     },
     {
       "source": "backend/repositories/verificationRepository.js",
-      "target": "backend/repositories/verificationRepository.js#Function:updateCheck@59",
+      "target": "backend/repositories/verificationRepository.js#Function:createCheck@51",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 59
+        "line": 51
       }
     },
     {
       "source": "backend/repositories/verificationRepository.js",
-      "target": "backend/repositories/verificationRepository.js#Function:startCheck@76",
+      "target": "backend/repositories/verificationRepository.js#Function:updateCheck@60",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 76
+        "line": 60
       }
     },
     {
       "source": "backend/repositories/verificationRepository.js",
-      "target": "backend/repositories/verificationRepository.js#Function:endCheck@96",
+      "target": "backend/repositories/verificationRepository.js#Function:startCheck@77",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 96
+        "line": 77
       }
     },
     {
       "source": "backend/repositories/verificationRepository.js",
-      "target": "backend/repositories/verificationRepository.js#Function:getRunEvidence@128",
+      "target": "backend/repositories/verificationRepository.js#Function:endCheck@97",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 128
+        "line": 97
       }
     },
     {
       "source": "backend/repositories/verificationRepository.js",
-      "target": "backend/repositories/verificationRepository.js#Function:getLatestRunForProject@141",
+      "target": "backend/repositories/verificationRepository.js#Function:closeInterruptedVerification@133",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 141
+        "line": 133
+      }
+    },
+    {
+      "source": "backend/repositories/verificationRepository.js",
+      "target": "backend/repositories/verificationRepository.js#Function:getRunEvidence@152",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/repositories/verificationRepository.js",
+        "line": 152
+      }
+    },
+    {
+      "source": "backend/repositories/verificationRepository.js",
+      "target": "backend/repositories/verificationRepository.js#Function:getLatestRunForProject@165",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/repositories/verificationRepository.js",
+        "line": 165
       }
     },
     {
@@ -58419,32 +58498,32 @@
     },
     {
       "source": "backend/tests/testInventory.js",
-      "target": "backend/tests/testInventory.js#Function:getRunnableTestFiles@225",
+      "target": "backend/tests/testInventory.js#Function:getRunnableTestFiles@226",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/testInventory.js",
-        "line": 225
+        "line": 226
       }
     },
     {
       "source": "backend/tests/testInventory.js",
-      "target": "backend/tests/testInventory.js#Function:discoverTestFiles@229",
+      "target": "backend/tests/testInventory.js#Function:discoverTestFiles@230",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/testInventory.js",
-        "line": 229
+        "line": 230
       }
     },
     {
       "source": "backend/tests/testInventory.js",
-      "target": "backend/tests/testInventory.js#Function:assertCompleteTestInventory@234",
+      "target": "backend/tests/testInventory.js#Function:assertCompleteTestInventory@235",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/testInventory.js",
-        "line": 234
+        "line": 235
       }
     },
     {
@@ -65175,6 +65254,56 @@
       "location": {
         "file": "backend/tests/test_infrastructure_failure_classification.js",
         "line": 73
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "package:assert",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 1
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "package:path",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 2
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "backend/tests/isolatedDb.js",
+      "label": "imports",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 3
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "backend/tests/test_interrupted_verification_cleanup.js#Function:openRun@18",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 18
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "backend/tests/test_interrupted_verification_cleanup.js#Function:test@25",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 25
       }
     },
     {
@@ -106378,108 +106507,88 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/workflowAttempts.js#Function:assertWorkflowLease@300",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 130
+        "line": 131
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/observability.js#Function:logWarning@117",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 132
+        "line": 133
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/projectRepository.js#Function:getProject@150",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 136
+        "line": 137
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/workflowAttempts.js#Function:releaseWorkflowLease@242",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 143
+        "line": 144
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workflowSupport.js#Function:normalizeWorkflowState@51",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 147
+        "line": 148
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/cancellation.js#Function:registerProjectAbortController@5",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 150
+        "line": 151
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:workflowWriteState@168",
+      "source": "backend/engine/workflow.js#Function:workflowWriteState@169",
       "target": "backend/projectRepository.js#Function:saveProjectState@706",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 168
+        "line": 169
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workflowSupport.js#Function:createWorkflowLogEvent@303",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 170
+        "line": 171
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:recordTokenUsage@171",
+      "source": "backend/engine/workflow.js#Function:recordTokenUsage@172",
       "target": "backend/projectTokenUsage.js#Function:recordProjectTokenUsage@15",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 172
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Function:recordTokenUsage@171",
-      "target": "backend/llm.js#Function:getCurrentLLMProvider@118",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 172
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Function:recordTokenUsage@171",
-      "target": "backend/observability.js#Function:logWarning@117",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106488,78 +106597,88 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:recordTokenUsage@172",
+      "target": "backend/llm.js#Function:getCurrentLLMProvider@118",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 173
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:recordTokenUsage@172",
+      "target": "backend/observability.js#Function:logWarning@117",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 174
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/workflowAttempts.js#Function:startLeaseHeartbeat@180",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 196
+        "line": 197
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/agents/schemas.js#Function:normalizeManagerPlan@255",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 219
+        "line": 220
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/resumeStage.js#Function:resolveGenerationResume@27",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 220
+        "line": 221
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workflowSupport.js#Function:computePlanHash@14",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 220
+        "line": 221
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/verification/verificationCli.js#Function:recoverVerifiedWorkerRepair@18",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 223
+        "line": 224
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/verification/workerFailures.js#Function:loadOpenWorkerRepairBatch@168",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 229
+        "line": 230
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workerRepairs.js#Function:executeWorkerRepairs@119",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 237
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Method:persistWorkflow@238",
-      "target": "backend/engine/workflow.js#Function:workflowWriteState@168",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106568,48 +106687,48 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:typeProbe@245",
+      "source": "backend/engine/workflow.js#Method:persistWorkflow@239",
+      "target": "backend/engine/workflow.js#Function:workflowWriteState@169",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 239
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:typeProbe@246",
       "target": "backend/verification/dependencyLockReuse.js#Function:loadRecordedDependencyLock@13",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 247
+        "line": 248
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:typeProbe@245",
+      "source": "backend/engine/workflow.js#Function:typeProbe@246",
       "target": "backend/engine/controlledTypeProbe.js#Function:runControlledTypeProbe@24",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 250
+        "line": 251
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:typeProbe@245",
+      "source": "backend/engine/workflow.js#Function:typeProbe@246",
       "target": "backend/config.js#Function:validateRuntimeConfig@66",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 250
+        "line": 251
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 258
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Method:persistWorkflow@259",
-      "target": "backend/engine/workflow.js#Function:workflowWriteState@168",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106618,118 +106737,118 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Method:persistWorkflow@260",
+      "target": "backend/engine/workflow.js#Function:workflowWriteState@169",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 260
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/artifactInventory.js#Function:collectArtifactFiles@14",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 264
+        "line": 265
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 266
+        "line": 267
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workerRepairs.js#Function:readWorkerSnapshotSync@28",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 275
+        "line": 276
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/controlledSemanticAuthority.js#Function:inspectControlledSemanticReviewEligibility@6",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 279
+        "line": 280
       }
     },
     {
-      "source": "backend/engine/workflow.js#Method:assertCurrent@285",
-      "target": "backend/engine/workflow.js#Function:assertWorkflowContract@157",
+      "source": "backend/engine/workflow.js#Method:assertCurrent@286",
+      "target": "backend/engine/workflow.js#Function:assertWorkflowContract@158",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 286
+        "line": 287
       }
     },
     {
-      "source": "backend/engine/workflow.js#Method:assertCurrent@285",
+      "source": "backend/engine/workflow.js#Method:assertCurrent@286",
       "target": "backend/workflowAttempts.js#Function:assertWorkflowLease@300",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 286
+        "line": 287
       }
     },
     {
-      "source": "backend/engine/workflow.js#Method:assertCurrent@285",
+      "source": "backend/engine/workflow.js#Method:assertCurrent@286",
       "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 287
+        "line": 288
       }
     },
     {
-      "source": "backend/engine/workflow.js#Method:assertCurrent@285",
+      "source": "backend/engine/workflow.js#Method:assertCurrent@286",
       "target": "backend/engine/workerRepairs.js#Function:readWorkerSnapshotSync@28",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 287
+        "line": 288
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/resumeStage.js#Function:fingerprintArtifactFiles@3",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 294
+        "line": 295
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/resumeStage.js#Function:resolveDependencyResume@15",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 299
+        "line": 300
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workflowSupport.js#Function:checkPause@334",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 309
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
-      "target": "backend/engine/workflowSupport.js#Function:isExecutionActive@327",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106738,28 +106857,28 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
+      "target": "backend/engine/workflowSupport.js#Function:isExecutionActive@327",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 311
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/agents/schemas.js#Function:validateManagerPlan@416",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 315
+        "line": 316
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workflowSupport.js#Function:reconcilePlanningCache@67",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 320
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
-      "target": "backend/engine/workflow.js#Function:workflowWriteState@168",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106768,138 +106887,138 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
+      "target": "backend/engine/workflow.js#Function:workflowWriteState@169",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 322
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workflowSupport.js#Function:orderDomainsCoreFirst@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 324
+        "line": 325
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/fileProtocol.js#Function:setupRootProtocol@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 330
+        "line": 331
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/codeGenerator.js#Function:ensureProjectScaffold@567",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 334
+        "line": 335
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/codeGenerator.js#Function:detectProjectStack@503",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 336
+        "line": 337
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workflowSupport.js#Function:mergeGeneratedProjectFiles@106",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 338
+        "line": 339
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/codeGenerator.js#Function:listProjectTree@1058",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 338
+        "line": 339
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/fileProtocol.js#Function:ensureDir@18",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 346
+        "line": 347
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/fileProtocol.js#Function:readAltTalimatname@280",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 360
+        "line": 361
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/agents/index.js#Function:getAgent@55",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 366
+        "line": 367
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/agents/schemas.js#Function:normalizeDirectorSpec@584",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 374
+        "line": 375
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/agents/schemas.js#Function:validateDirectorSpec@622",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 381
+        "line": 382
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/fileProtocol.js#Function:setupDirectorProtocol@71",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 387
+        "line": 388
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/fileProtocol.js#Function:readTasksFromTodoFile@222",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 410
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Function:normalizeTaskPlan@411",
-      "target": "backend/engine/workflowSupport.js#Function:normalizeTeamleaderPlanForStack@180",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106908,8 +107027,8 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:normalizeTaskPlan@411",
-      "target": "backend/agents/schemas.js#Function:normalizeTeamleaderTasks@647",
+      "source": "backend/engine/workflow.js#Function:normalizeTaskPlan@412",
+      "target": "backend/engine/workflowSupport.js#Function:normalizeTeamleaderPlanForStack@180",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106918,8 +107037,8 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
-      "target": "backend/agents/director.js#Function:resolveFrontendRuntimePlan@79",
+      "source": "backend/engine/workflow.js#Function:normalizeTaskPlan@412",
+      "target": "backend/agents/schemas.js#Function:normalizeTeamleaderTasks@647",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106928,18 +107047,18 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Method:resolution.validateCandidate@415",
-      "target": "backend/engine/workflow.js#Function:normalizeTaskPlan@411",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
+      "target": "backend/agents/director.js#Function:resolveFrontendRuntimePlan@79",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 416
+        "line": 414
       }
     },
     {
-      "source": "backend/engine/workflow.js#Method:resolution.validateCandidate@415",
-      "target": "backend/agents/schemas.js#Function:validateTeamleaderTasks@711",
+      "source": "backend/engine/workflow.js#Method:resolution.validateCandidate@416",
+      "target": "backend/engine/workflow.js#Function:normalizeTaskPlan@412",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106948,8 +107067,8 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Method:resolution.validateCandidate@415",
-      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "source": "backend/engine/workflow.js#Method:resolution.validateCandidate@416",
+      "target": "backend/agents/schemas.js#Function:validateTeamleaderTasks@711",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106958,48 +107077,48 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Method:resolution.validateCandidate@415",
+      "source": "backend/engine/workflow.js#Method:resolution.validateCandidate@416",
+      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 419
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Method:resolution.validateCandidate@416",
       "target": "backend/agents/director.js#Function:validatePlanTasks@22",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 420
+        "line": 421
       }
     },
     {
-      "source": "backend/engine/workflow.js#Method:resolution.onInvalidCachedPlan@427",
-      "target": "backend/engine/workflow.js#Function:workflowWriteState@168",
+      "source": "backend/engine/workflow.js#Method:resolution.onInvalidCachedPlan@428",
+      "target": "backend/engine/workflow.js#Function:workflowWriteState@169",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 429
+        "line": 430
       }
     },
     {
-      "source": "backend/engine/workflow.js#Method:resolution.generatePlan@435",
+      "source": "backend/engine/workflow.js#Method:resolution.generatePlan@436",
       "target": "backend/agents/index.js#Function:getAgent@55",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 437
+        "line": 438
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/agents/schemas.js#Function:validateTeamleaderTasks@711",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 464
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
-      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107008,178 +107127,178 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
+      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 466
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/agents/director.js#Function:validatePlanTasks@22",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 469
+        "line": 470
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/contracts/taskProjection.js#Function:projectContractTasks@17",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 477
+        "line": 478
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/fileProtocol.js#Function:setupTeamleaderProtocol@110",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 487
+        "line": 488
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workflowSupport.js#Function:buildExecutionDAG@76",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 497
+        "line": 498
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/workflowSupport.js#Function:isExecutionActive@327",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 515
+        "line": 516
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/workflowSupport.js#Function:checkPause@334",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 515
+        "line": 516
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
-      "target": "backend/engine/workflow.js#Function:assertWorkflowContract@157",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
+      "target": "backend/engine/workflow.js#Function:assertWorkflowContract@158",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 538
+        "line": 539
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/fileProtocol.js#Function:isTaskCheckpointValid@454",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 543
+        "line": 544
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/checkpointIdentity.js#Function:workflowCheckpointInventory@14",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 551
+        "line": 552
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/fileProtocol.js#Function:reconcileTaskCache@414",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 565
+        "line": 566
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/agents/director.js#Function:formatManagementTaskDescription@236",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 576
+        "line": 577
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/fileProtocol.js#Function:setupCoderProtocol@139",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 578
+        "line": 579
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/coderContext.js#Function:buildCoderProjectContext@52",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 586
+        "line": 587
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/codeGenerator.js#Function:listProjectTree@1058",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 588
+        "line": 589
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/agents/index.js#Function:getAgent@55",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 594
+        "line": 595
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/selfCorrection.js#Function:executeCorrectionLoop@15",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 606
+        "line": 607
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/fileProtocol.js#Function:writeDurum@156",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 636
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
-      "target": "backend/engine/fileProtocol.js#Function:writeRapor@288",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107188,28 +107307,28 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
+      "target": "backend/engine/fileProtocol.js#Function:writeRapor@288",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 638
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/codeGenerator.js#Function:writeGeneratedFiles@306",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 665
+        "line": 666
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/checkpointHelper.js#Function:computeTaskSpecHash@34",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 702
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
-      "target": "backend/engine/checkpointHelper.js#Function:computeInputHash@54",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107218,8 +107337,8 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
-      "target": "backend/engine/checkpointHelper.js#Function:computeOutputHash@77",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
+      "target": "backend/engine/checkpointHelper.js#Function:computeInputHash@54",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107228,8 +107347,8 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
-      "target": "backend/engine/checkpointRepository.js#Function:saveCheckpoint@8",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
+      "target": "backend/engine/checkpointHelper.js#Function:computeOutputHash@77",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107238,48 +107357,48 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
+      "target": "backend/engine/checkpointRepository.js#Function:saveCheckpoint@8",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 706
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/observability.js#Function:logWarning@117",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 729
+        "line": 730
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:processSingleTask@514",
+      "source": "backend/engine/workflow.js#Function:processSingleTask@515",
       "target": "backend/engine/fileProtocol.js#Function:checkTodoItem@319",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 736
+        "line": 737
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/workflowSupport.js#Function:runWithConcurrency@217",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 751
+        "line": 752
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/fileProtocol.js#Function:writeDurum@156",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 778
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
-      "target": "backend/engine/fileProtocol.js#Function:writeRapor@288",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107288,8 +107407,8 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
-      "target": "backend/engine/fileProtocol.js#Function:checkTodoItem@319",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
+      "target": "backend/engine/fileProtocol.js#Function:writeRapor@288",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107298,58 +107417,58 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
+      "target": "backend/engine/fileProtocol.js#Function:checkTodoItem@319",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 781
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/agents/director.js#Function:validateManagementTaskCoverage@176",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 812
+        "line": 813
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/stages/qualityStage.js#Function:runQualityStage@21",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 824
+        "line": 825
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/stages/acceptanceStage.js#Function:runAcceptanceStage@33",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 836
+        "line": 837
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
-      "target": "backend/engine/workflow.js#Function:assertWorkflowContract@157",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
+      "target": "backend/engine/workflow.js#Function:assertWorkflowContract@158",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 855
+        "line": 856
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/verification/verificationContext.js#Function:commitVerificationContext@30",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/workflow.js",
-        "line": 878
-      }
-    },
-    {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
-      "target": "backend/verification/workerFailures.js#Function:recordVerificationBlocker@159",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107358,43 +107477,63 @@
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
+      "target": "backend/verification/workerFailures.js#Function:recordVerificationBlocker@159",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 880
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/observability.js#Function:logError@113",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 882
+        "line": 883
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/observability.js#Function:redactSensitiveText@32",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 912
+        "line": 913
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/recoveryAdvice.js#Function:workflowRecoveryAdvice@6",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 912
+        "line": 913
       }
     },
     {
-      "source": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "target": "backend/engine/cancellation.js#Function:unregisterProjectAbortController@30",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/workflow.js",
-        "line": 922
+        "line": 923
+      }
+    },
+    {
+      "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
+      "target": "backend/repositories/verificationRepository.js#Function:closeInterruptedVerification@133",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/workflow.js",
+        "line": 935
       }
     },
     {
@@ -109478,33 +109617,53 @@
       }
     },
     {
-      "source": "backend/repositories/verificationRepository.js#Function:updateRunStatus@40",
-      "target": "backend/repositories/verificationRepository.js#Function:assertRunMutable@33",
+      "source": "backend/repositories/verificationRepository.js#Function:updateRunStatus@41",
+      "target": "backend/repositories/verificationRepository.js#Function:assertRunMutable@34",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 42
+        "line": 43
       }
     },
     {
-      "source": "backend/repositories/verificationRepository.js#Function:createCheck@50",
-      "target": "backend/repositories/verificationRepository.js#Function:startCheck@76",
+      "source": "backend/repositories/verificationRepository.js#Function:createCheck@51",
+      "target": "backend/repositories/verificationRepository.js#Function:startCheck@77",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 51
+        "line": 52
       }
     },
     {
-      "source": "backend/repositories/verificationRepository.js#Function:createCheck@50",
-      "target": "backend/repositories/verificationRepository.js#Function:endCheck@96",
+      "source": "backend/repositories/verificationRepository.js#Function:createCheck@51",
+      "target": "backend/repositories/verificationRepository.js#Function:endCheck@97",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/repositories/verificationRepository.js",
-        "line": 54
+        "line": 55
+      }
+    },
+    {
+      "source": "backend/repositories/verificationRepository.js#Function:closeInterruptedVerification@133",
+      "target": "backend/repositories/verificationRepository.js#Function:updateRunStatus@41",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/repositories/verificationRepository.js",
+        "line": 138
+      }
+    },
+    {
+      "source": "backend/repositories/verificationRepository.js#Function:closeInterruptedVerification@133",
+      "target": "backend/repositories/artifactRepository.js#Function:updateArtifactStatus@75",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/repositories/verificationRepository.js",
+        "line": 141
       }
     },
     {
@@ -112659,7 +112818,7 @@
     },
     {
       "source": "backend/scripts/generate_graph.js#Function:extractCodeGraph@19",
-      "target": "backend/tests/testInventory.js#Function:getRunnableTestFiles@225",
+      "target": "backend/tests/testInventory.js#Function:getRunnableTestFiles@226",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -114538,13 +114697,13 @@
       }
     },
     {
-      "source": "backend/tests/testInventory.js#Function:assertCompleteTestInventory@234",
-      "target": "backend/tests/testInventory.js#Function:discoverTestFiles@229",
+      "source": "backend/tests/testInventory.js#Function:assertCompleteTestInventory@235",
+      "target": "backend/tests/testInventory.js#Function:discoverTestFiles@230",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/testInventory.js",
-        "line": 235
+        "line": 236
       }
     },
     {
@@ -116429,7 +116588,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "target": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -116459,7 +116618,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/repositories/verificationRepository.js#Function:createCheck@50",
+      "target": "backend/repositories/verificationRepository.js#Function:createCheck@51",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118519,7 +118678,7 @@
     },
     {
       "source": "backend/tests/test_generation_resume.js",
-      "target": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "target": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -119125,6 +119284,86 @@
       "location": {
         "file": "backend/tests/test_infrastructure_failure_classification.js",
         "line": 137
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "backend/tests/isolatedDb.js#Function:setupIsolatedTestDb@5",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 5
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "env:DB_PATH",
+      "label": "writes_env",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 6
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "env:PROJECTS_ROOT",
+      "label": "writes_env",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 7
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "backend/db.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 8
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "backend/repositories/verificationRepository.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 10
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "backend/repositories/artifactRepository.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 11
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "backend/tests/test_interrupted_verification_cleanup.js#Function:test@25",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 30
+      }
+    },
+    {
+      "source": "backend/tests/test_interrupted_verification_cleanup.js",
+      "target": "backend/tests/test_interrupted_verification_cleanup.js#Function:openRun@18",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_interrupted_verification_cleanup.js",
+        "line": 31
       }
     },
     {
@@ -119869,7 +120108,7 @@
     },
     {
       "source": "backend/tests/test_manager_recovery_simulation.js",
-      "target": "backend/repositories/verificationRepository.js#Function:createRun@3",
+      "target": "backend/repositories/verificationRepository.js#Function:createRun@4",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -119879,7 +120118,7 @@
     },
     {
       "source": "backend/tests/test_manager_recovery_simulation.js",
-      "target": "backend/repositories/verificationRepository.js#Function:updateRunStatus@40",
+      "target": "backend/repositories/verificationRepository.js#Function:updateRunStatus@41",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -119889,7 +120128,7 @@
     },
     {
       "source": "backend/tests/test_manager_recovery_simulation.js",
-      "target": "backend/repositories/verificationRepository.js#Function:createCheck@50",
+      "target": "backend/repositories/verificationRepository.js#Function:createCheck@51",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -125969,7 +126208,7 @@
     },
     {
       "source": "backend/tests/test_p9_runner_inventory.js",
-      "target": "backend/tests/testInventory.js#Function:assertCompleteTestInventory@234",
+      "target": "backend/tests/testInventory.js#Function:assertCompleteTestInventory@235",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -125979,7 +126218,7 @@
     },
     {
       "source": "backend/tests/test_p9_runner_inventory.js",
-      "target": "backend/tests/testInventory.js#Function:discoverTestFiles@229",
+      "target": "backend/tests/testInventory.js#Function:discoverTestFiles@230",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -127769,7 +128008,7 @@
     },
     {
       "source": "backend/tests/test_reverification.js",
-      "target": "backend/engine/workflow.js#Function:executeProjectTasks@117",
+      "target": "backend/engine/workflow.js#Function:executeProjectTasks@118",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -128069,7 +128308,7 @@
     },
     {
       "source": "backend/tests/test_runner.js#Function:selectedTestFiles@17",
-      "target": "backend/tests/testInventory.js#Function:getRunnableTestFiles@225",
+      "target": "backend/tests/testInventory.js#Function:getRunnableTestFiles@226",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -128089,7 +128328,7 @@
     },
     {
       "source": "backend/tests/test_runner.js#Function:runAllTests@80",
-      "target": "backend/tests/testInventory.js#Function:assertCompleteTestInventory@234",
+      "target": "backend/tests/testInventory.js#Function:assertCompleteTestInventory@235",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -132839,7 +133078,7 @@
     },
     {
       "source": "backend/verification/qualityPolicy.js#Function:runProjectVerification@622",
-      "target": "backend/repositories/verificationRepository.js#Function:createRun@3",
+      "target": "backend/repositories/verificationRepository.js#Function:createRun@4",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -132849,7 +133088,7 @@
     },
     {
       "source": "backend/verification/qualityPolicy.js#Function:runProjectVerification@622",
-      "target": "backend/repositories/verificationRepository.js#Function:updateRunStatus@40",
+      "target": "backend/repositories/verificationRepository.js#Function:updateRunStatus@41",
       "label": "calls",
       "provenance": "ast",
       "location": {
