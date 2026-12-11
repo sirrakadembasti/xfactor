@@ -1,6 +1,6 @@
 # XFactor kaynak haritası
 
-Üretim tarihi: 2026-12-11T20:17:24.489Z
+Üretim tarihi: 2026-12-11T21:07:49.491Z
 
 - 475 kaynak ve belge dosyası
 - 3860 düğüm

@@ -27794,7 +27794,7 @@
       "line": 57
     },
     {
-      "id": "backend/tests/test_workflow_attempts.js#Method:publish@221",
+      "id": "backend/tests/test_workflow_attempts.js#Method:publish@256",
       "label": "publish",
       "type": "Method",
       "group": "tests",
@@ -27802,10 +27802,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 221
+      "line": 256
     },
     {
-      "id": "backend/tests/test_workflow_attempts.js#Method:heartbeat.onLost@240",
+      "id": "backend/tests/test_workflow_attempts.js#Method:heartbeat.onLost@275",
       "label": "heartbeat.onLost",
       "type": "Method",
       "group": "tests",
@@ -27813,10 +27813,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 240
+      "line": 275
     },
     {
-      "id": "backend/tests/test_workflow_attempts.js#Method:heartbeat.onLost@295",
+      "id": "backend/tests/test_workflow_attempts.js#Method:heartbeat.onLost@330",
       "label": "heartbeat.onLost",
       "type": "Method",
       "group": "tests",
@@ -27824,7 +27824,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 295
+      "line": 330
     },
     {
       "id": "backend/tests/test_workflow_dev_fallback.js#Function:failingVerificationRunner@43",
@@ -80408,32 +80408,32 @@
     },
     {
       "source": "backend/tests/test_workflow_attempts.js",
-      "target": "backend/tests/test_workflow_attempts.js#Method:publish@221",
+      "target": "backend/tests/test_workflow_attempts.js#Method:publish@256",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_workflow_attempts.js",
-        "line": 221
+        "line": 256
       }
     },
     {
       "source": "backend/tests/test_workflow_attempts.js",
-      "target": "backend/tests/test_workflow_attempts.js#Method:heartbeat.onLost@240",
+      "target": "backend/tests/test_workflow_attempts.js#Method:heartbeat.onLost@275",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_workflow_attempts.js",
-        "line": 240
+        "line": 275
       }
     },
     {
       "source": "backend/tests/test_workflow_attempts.js",
-      "target": "backend/tests/test_workflow_attempts.js#Method:heartbeat.onLost@295",
+      "target": "backend/tests/test_workflow_attempts.js#Method:heartbeat.onLost@330",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_workflow_attempts.js",
-        "line": 295
+        "line": 330
       }
     },
     {
@@ -130723,7 +130723,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_workflow_attempts.js",
-        "line": 160
+        "line": 195
       }
     },
     {
@@ -130733,7 +130733,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_workflow_attempts.js",
-        "line": 172
+        "line": 207
       }
     },
     {
@@ -130743,7 +130743,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_workflow_attempts.js",
-        "line": 201
+        "line": 236
       }
     },
     {
@@ -130753,7 +130753,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_workflow_attempts.js",
-        "line": 202
+        "line": 237
       }
     },
     {
@@ -134963,7 +134963,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/workflowAttempts.js",
-        "line": 420
+        "line": 422
       }
     },
     {
@@ -134973,7 +134973,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/workflowAttempts.js",
-        "line": 420
+        "line": 422
       }
     },
     {
