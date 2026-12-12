@@ -663,7 +663,7 @@ kodu kullanarak yapılan yeni doğrulama sonuçlarıyla karşılaştırın. Mana
 kontrolün kayıtlı nedenini başka bir kontrolün kök nedeni olarak sunmamalıdır;
 manifest veya çalışan sürüm kanıtı yoksa bu ayrım belirsizdir.
 
-**Yalnız Yeniden Doğrula:** Duraklatılmış veya yeni taslağı onay bekleyen bir projede,
+**Yalnız Yeniden Doğrula:** (Yeniden doğrulama sürerken sunucu yeniden başlarsa proje, `implementation_finished` durumunda olsa bile otomatik olarak duraklatılır ve bu eylem yeniden görünür; açılışta kurtarma bu durumu da kapsar.) Duraklatılmış veya yeni taslağı onay bekleyen bir projede,
 tamamlanmış üretim kaydı mevcut onaylı sözleşmeyle eşleşiyorsa sohbet ekranında bu
 eylem görünür. Aynı sözleşmenin mevcut kaynakları yeni bir worker koşusunda sınanır;
 Director/Coder çalışmaz, checkpoint'ler ve kaynaklar değişmez. Yeni lockfile yalnız

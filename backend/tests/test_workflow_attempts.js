@@ -114,6 +114,41 @@ await runAsyncTest('2a. backend startup recovery pauses interrupted generation b
     await deleteProject(project.id);
 });
 
+await runAsyncTest('2b. restart recovery also pauses a verification-only run that was interrupted in implementation_finished', async () => {
+    const { createProject, deleteProject, getProject } = await import('../projectRepository.js');
+    const { acquireWorkflowLease } = await import('../workflowAttempts.js');
+    const { recoverInterruptedWorkflows } = await import('../maintenance.js');
+    const { db } = await import('../db.js');
+
+    // Reverification keeps the project in implementation_finished while the worker runs.
+    const interrupted = await createProject({ title: 'Interrupted Reverification Project' });
+    const lease = acquireWorkflowLease(interrupted.id, 'http-reverify-before-restart');
+    db.prepare("UPDATE projects SET status = 'implementation_finished' WHERE id = ?").run(interrupted.id);
+    db.prepare("UPDATE workflow_attempts SET heartbeat_epoch = NULL, heartbeat_at = '2020-01-01 00:00:00' WHERE id = ?").run(lease.attempt.id);
+    // An earlier restart already ended the attempt but left the project stranded.
+    const stranded = await createProject({ title: 'Stranded Reverification Project' });
+    db.prepare("UPDATE projects SET status = 'implementation_finished' WHERE id = ?").run(stranded.id);
+    // A project that is still being worked on must stay untouched.
+    const live = await createProject({ title: 'Live Reverification Project' });
+    const liveLease = acquireWorkflowLease(live.id, 'http-reverify-alive');
+    db.prepare("UPDATE projects SET status = 'implementation_finished' WHERE id = ?").run(live.id);
+
+    try {
+        const recovery = recoverInterruptedWorkflows({ database: db });
+        assert.ok(recovery.recoveredProjectIds.includes(interrupted.id));
+        assert.ok(recovery.recoveredProjectIds.includes(stranded.id));
+        assert.ok(!recovery.recoveredProjectIds.includes(live.id));
+        assert.equal(getProject(interrupted.id).status, 'paused');
+        assert.equal(getProject(stranded.id).status, 'paused');
+        assert.equal(getProject(live.id).status, 'implementation_finished');
+        assert.equal(db.prepare('SELECT status FROM workflow_attempts WHERE id = ?').get(lease.attempt.id).status, 'stale_terminated');
+        assert.equal(db.prepare('SELECT status FROM workflow_attempts WHERE id = ?').get(liveLease.attempt.id).status, 'running');
+        assert.ok(getProject(stranded.id).chatHistory.some(c => c.parts[0].text.includes('Sunucu yeniden başlatıldı')));
+    } finally {
+        await deleteProject(interrupted.id); await deleteProject(stranded.id); await deleteProject(live.id);
+    }
+});
+
 await runAsyncTest('3. Duplicate approve/resume calls should be idempotent and prevent multiple workers', async () => {
     const { createProject, deleteProject } = await import('../projectRepository.js');
     const { acquireWorkflowLease, releaseWorkflowLease } = await import('../workflowAttempts.js');

@@ -407,10 +407,12 @@ export function reconcileStaleWorkflowAttempts({
             SET status = 'stale_terminated', ended_at = ?, ended_epoch = ?, error = ?
             WHERE id = ? AND status = 'running'
         `);
+        // A verification-only rerun keeps the project in implementation_finished while the
+        // worker runs; a restart there must pause it too, or the UI offers no way out.
         const updateProject = database.prepare(`
             UPDATE projects
             SET status = 'paused', revision = revision + 1
-            WHERE id = ? AND status = 'implementing'
+            WHERE id = ? AND status IN ('implementing', 'implementation_finished')
         `);
         const insertChat = database.prepare(
             'INSERT INTO chat_history (project_id, role, text_content, created_at) VALUES (?, ?, ?, ?)'
@@ -434,7 +436,7 @@ export function reconcileStaleWorkflowAttempts({
         const orphanedRunningProjects = database.prepare(`
             SELECT id
             FROM projects
-            WHERE status = 'implementing'
+            WHERE status IN ('implementing', 'implementation_finished')
               AND id NOT IN (
                   SELECT project_id FROM workflow_attempts WHERE status = 'running'
               )
