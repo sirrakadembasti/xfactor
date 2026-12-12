@@ -105,6 +105,7 @@ foreach ($f in 'CLAUDE.md','README.md','kullanici-kilavuzu.md','docs/faz-arsiv.m
 
 ## 5. Devralma — 5 Kasım 2026 röntgeni
 
+**12 Aralık 2026** [Bağımsız inceleme ve onay bekleyen yeni yol haritası](docs/yeni-yol-haritasi-2026-12-12.md) · [Halka 58](docs/faz-arsiv.md#halka-58).
 **17 Kasım mimari incelemesi ve sıradaki işler:** [docs/yol-haritasi-2026-11-17.md](docs/yol-haritasi-2026-11-17.md). Y1–Y9 görevleri, bulgular (B-1: npm 502 gibi altyapı hataları kaynak hatası sayılıyor) ve canlı veri özeti orada.
 
 Güncel durum, bulgular ve yol haritası [docs/rontgen-2026-11-05.md](docs/rontgen-2026-11-05.md) dosyasındadır. Oturuma başlamadan önce şu dört noktayı bil:

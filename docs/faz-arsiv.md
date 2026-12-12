@@ -648,6 +648,26 @@ Teslim edilmedi; proje `paused`, sözleşme 3 onaylı (revizyon 4 `rejected`), c
 - **Arayüz:** Sohbet sekmesinde üç kart (onarım önerisi/inceleme, `Yalnız Yeniden Doğrula`, uzun uyarı paragrafı) ve kaydırılabilir hedef listesi üst üste biniyor; düğmelerin hangisinin dosya değiştirdiği belli değil. Sadeleştirme yapılmadı.
 - **Bir sonraki ajan için:** koşu sürerken backend dosyalarına dokunma ve dal değiştirme (`--watch` koşuyu keser). Proje kullanıcı kararıyla bu oturumda durduruldu; silinmedi.
 
+### Halka 58
+
+**12 Aralık 2026 · Bağımsız inceleme ve yeni yol haritası.** [Bulgular, kanıtlar ve onay bekleyen işler](yeni-yol-haritasi-2026-12-12.md), kaynak `7ef80e9`. PR #13 ana dala alınmış durumda. Salt okunur ölçümde altı projenin dördünde makbuz bulundu. Kayıtlı ZIP’i mevcut, özeti eşleşen ve bağımsız Worker makbuzu doğrulanan proje yalnız otel uygulaması. Tarihsel teslimler değiştirilmedi.
+
+`stok-takip-1` sözleşme 3 ile duraklatılmış durumda. Son paketteki 13 koşudan yalnız `6348bcba…` test komutuna ulaştı. Sonraki `942a3ae4…` Docker zaman aşımıyla kapandı. Halka 57’deki kurulum başarısı bu koşuya genellenemez. 110 açık kaydın 109’u onaylı sürümde. İnceleme kaynak yazmıyor.
+
+Kullanıcı isteğiyle Docker Desktop ve SSD’deki DB ile `dev:docker` başlatıldı. Chrome’da 1088 × 707 görünümde öneri düğmesi DOM’da olduğu halde üstten kırpılmıştı. Tab ile görünür hale getirildi. Kalıcı değişiklik yapılmadı. Yeni üretim, inceleme, onarım veya canlı doğrulama başlatılmadı. Yol haritası onay bekliyor.
+
+### Halka 59 — 12 Aralık: kabul kanıtı ve kesinti kurtarması
+
+Y20 ve Y21 kullanıcı onayıyla uygulandı. Test kapısı başarılı süreç çıkışı ve çalıştırıcıya uygun başarılı vaka kanıtı ister. Salt okunur ZIP envanteri, makbuzun dayanağı ile kayıtlı ZIP'in bulunabilirliğini ve bütünlüğünü gösterir. Canlı SSD veritabanındaki dört tarihsel makbuzun bağlantıları eşleşti. Otel ZIP'i ve bağlı `local-trusted` Worker kanıtı doğrulandı. Kütüphane, todo ve stok MVP için üç kayıtlı ZIP eksik. Geçmiş makbuzlar korundu.
+
+Yeni doğrulama koşusu, tek doğrulama yürüten girişimin kimliğinden türetilir. Duraklatma aynı işlemde proje durumunu, sohbet kaydını ve girişimin çalışma yetkisini günceller. Kesilen girişimin queued koşusu blocked, running koşusu failed olur. Bakım, yeniden başlatmada kalp atışı henüz taze olan girişimi süre dolduğunda yeniden değerlendirir. Girişim kimliği bulunmayan eski açık koşuların sahipliği otomatik atanmaz. Bu oturumda canlı proje üretimi veya doğrulaması başlatılmadı.
+
+### Halka 60 — 12 Aralık: kesilen sınırlı onarımın geri alınması
+
+Y22 kapsamında onaylanan hedefler yazımdan önce hazırlanır. Sonraki hedef, önceki Coder çıktısını bağlamında görür. Derleyici sondası hazırlanan kaynaklarla çalışır. Yayımlama sırasında kesinti olursa motor yalnız yazdığı özeti taşıyan hedefleri başlangıç baytlarına döndürür. Yeni oluşturulan hedefler teslim envanterinden çıkan özel hazırlık dosyalarına taşınır. Hedefte farklı bir eşzamanlı yazım görüldüğünde geri dönüş kaydı korunur ve yeni yürütme bekler. Tam yayımlanan kaynaklar için önceki kabul kanıtı üzerinden ilerlenmez.
+
+Canlı veritabanı kontrolünde `stok-takip-1` duraklatılmıştı. Başarılı doğrulama koşusu ve teslim makbuzu yoktu. Y22 denemeleri izole test projelerinde yürütüldü.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 

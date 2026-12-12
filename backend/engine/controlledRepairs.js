@@ -4,6 +4,7 @@ import { readWorkerSnapshotSync } from './workerRepairs.js';
 import { assertVerificationContext } from '../verification/verificationContext.js';
 import { buildCoderProjectContext } from './coderContext.js';
 import { writeGeneratedFiles } from './codeGenerator.js';
+import { prepareRepairPublication, discardRepairPublication } from './controlledRepairPublication.js';
 import { digest } from '../verification/workerFailures.js';
 import { runDeterministicProjectAudit } from '../agents/index.js';
 import { randomUUID } from 'node:crypto';
@@ -42,8 +43,7 @@ export async function controlledRepairContextOverflow({ projectDir, files, targe
     }
     return overflow;
 }
-// Targets are written in plan order, so an earlier target's file reaches a later target's context only after it is
-// created or rewritten; its final size is unknown when the plan is measured. Each such file gets fixed growth room.
+// Later targets see earlier prepared files in plan order. Their final sizes are unknown when the plan is measured.
 export const CONTROLLED_BATCH_FILE_RESERVE_BYTES = 16 * 1024;
 export function controlledRepairBatchGrowth(targets, index, contextPaths) {
     const target = targets[index];
@@ -57,35 +57,31 @@ export async function controlledRepairContextBase({ projectDir, files, path, bui
         maxBytes: CONTROLLED_CODER_CONTEXT_BYTES, includeOptionalExports: false });
     return { bytes: Buffer.byteLength(text), paths: [...text.matchAll(/File: (\S+) \(/g)].map(match => match[1]) };
 }
-// After every target is written, the worker compiler probe runs once on the exact source. Each changed
+// Once every target is prepared, the worker compiler probe runs on the prepared source. Each changed
 // target with compiler errors gets one Coder correction with those lines before review; nothing else
 // changes. A probe that cannot answer is skipped: full verification still runs every gate.
-async function correctTypecheckErrors({ ledger, files, expected, coders, projectDir, sourceFence, assertCurrent, persistWorkflow, writeFiles, services }) {
+async function correctTypecheckErrors({ ledger, files, expected, coders, assertCurrent, persistWorkflow, services }) {
     if (typeof services.typeProbe !== 'function') return;
     let probe = null;
     try { probe = await services.typeProbe({ files }); }
     catch (error) { if (error?.name === 'AbortError') throw error; services.onTypeProbe?.({ status: 'unavailable', reason: error?.message }); return; }
     assertCurrent();
     if (!probe) { services.onTypeProbe?.({ status: 'unavailable' }); return; }
-    const targets = ledger.attempts.filter(attempt => attempt.phase === 'patched' && !attempt.unchanged && probe.errors?.get(attempt.target)?.length);
+    const targets = ledger.attempts.filter(attempt => !attempt.unchanged && probe.errors?.get(attempt.target)?.length);
     services.onTypeProbe?.({ status: probe.passed ? 'passed' : 'failed', targets: targets.map(attempt => attempt.target),
         otherFiles: [...(probe.errors?.keys() || [])].filter(path => !ledger.attempts.some(attempt => attempt.target === path)) });
     for (const reservation of targets) {
         const { prompt, callCoder } = coders.get(reservation.target);
         const current = files.find(file => file.path === reservation.target);
         const errors = probe.errors.get(reservation.target).map(row => `${reservation.target}(${row.line},${row.column}): ${row.code} ${row.message}`).join('\n');
-        const output = await callCoder(`${prompt}\n\nYour answer for ${reservation.target} was written, but the TypeScript compiler (tsc --noEmit on the whole project) rejects it:\n${errors}\n`
+        const output = await callCoder(`${prompt}\n\nYour prepared answer for ${reservation.target} was rejected by the TypeScript compiler (tsc --noEmit on the whole project):\n${errors}\n`
             + `Current file:\n${current.content.toString('utf8').slice(0, 60000)}\nFix exactly these compiler errors in this file without changing its behavior, and return it in the same JSON format; every other rule stays the same.`, '.typecheck-retry');
         if (controlledSourceSyntaxError(reservation.target, output.content)) continue;
         const outputSha256 = digest(output.content);
-        if (outputSha256 === reservation.outputSha256 || outputSha256 === reservation.sourceSha256) continue;
-        reservation.phase = 'proposed'; reservation.proposedOutputSha256 = outputSha256; reservation.typecheckCorrected = true;
-        await persistWorkflow();
-        await writeFiles(projectDir, null, [output], [reservation.target], { ...sourceFence, assertBeforeCommit: assertCurrent });
+        if (outputSha256 === reservation.proposedOutputSha256 || outputSha256 === reservation.sourceSha256) continue;
         expected.find(file => file.path === reservation.target).sha256 = outputSha256;
         current.content = Buffer.from(output.content);
-        assertCurrent();
-        reservation.phase = 'patched'; reservation.outputSha256 = outputSha256; reservation.patchedAt = new Date().toISOString();
+        reservation.proposedOutputSha256 = outputSha256; reservation.typecheckCorrected = true;
         await persistWorkflow();
     }
 }
@@ -144,23 +140,26 @@ export async function executeControlledRepairs({ projectDir, contract, workflow,
         || inspected.contractHash !== contract.contract_hash) stop('Öneri veya kaynak kimliği değişmiş ya da zorunlu kapsam eksik.');
     const files = context.files.map(file => ({ path: file.path, content: Buffer.from(file.content) }));
     const expected = context.files.map(file => ({ path: file.path, sha256: file.sha256 }));
+    const baseline = expected.map(file => ({ ...file }));
+    let published = false;
     const assertCurrent = () => {
         assertActive();
-        if (controlledRepairSourceHash(readSnapshot()) !== controlledRepairSourceHash(expected)) stop('Kaynaklar izinli onarım dışında değişti.');
+        if (controlledRepairSourceHash(readSnapshot()) !== controlledRepairSourceHash(published ? expected : baseline)) stop('Kaynaklar izinli onarım dışında değişti.');
     };
     assertCurrent();
     // Check every required context before making the first paid call.
     if ((await controlledRepairContextOverflow({ projectDir, files, targets: proposal.targets, buildContext })).length) stop('Gerekli salt okunur dosya bağlamı eksik.');
     assertCurrent();
     if (ledger.phase !== 'proposed' || ledger.attempts?.length) stop('Bu öneri başka bir çağrı tarafından tüketildi.');
-    ledger.phase = 'repairing'; ledger.attempts = []; ledger.baseline = expected.map(file => ({ ...file }));
+    ledger.phase = 'repairing'; ledger.attempts = []; ledger.baseline = baseline;
     await persistWorkflow();
     const coders = new Map();
+    const preparedFiles = new Map();
     for (const target of proposal.targets) {
         assertCurrent();
         const current = files.find(file => file.path === target.path);
         const projectContext = await buildContext({ projectDir, files, dependencyTargetFiles: target.referencePaths, targetFiles: [target.path],
-            maxBytes: CONTROLLED_CODER_CONTEXT_BYTES, includeOptionalExports: false });
+            maxBytes: CONTROLLED_CODER_CONTEXT_BYTES, includeOptionalExports: false, preparedFiles });
         if (projectContext.includes('OMITTED CONTEXT') || target.referencePaths.some(path => !projectContext.includes(`File: ${path} (`))) stop('Onarım bağlamı eksik.');
         assertCurrent();
         const reservation = { target: target.path, phase: 'dispatched', planHash: proposal.planHash,
@@ -212,28 +211,41 @@ export async function executeControlledRepairs({ projectDir, contract, workflow,
         const outputSha256 = digest(output.content);
         // A target the Coder found already correct stays byte-identical and is recorded as such; nothing is
         // written. Acceptance still binds its exact bytes. A repair that changes no target at all stops below.
-        if (outputSha256 === reservation.sourceSha256) {
-            assertCurrent();
-            reservation.phase = 'patched'; reservation.unchanged = true; reservation.outputSha256 = outputSha256;
-            reservation.patchedAt = new Date().toISOString();
-            await persistWorkflow();
-            continue;
-        }
         reservation.phase = 'proposed'; reservation.proposedOutputSha256 = outputSha256;
-        await persistWorkflow();
-        await writeFiles(projectDir, null, [output], [target.path], { ...sourceFence, assertBeforeCommit: assertCurrent });
-        const old = expected.find(file => file.path === target.path);
-        if (old) old.sha256 = outputSha256; else expected.push({ path: target.path, sha256: outputSha256 });
-        if (current) current.content = Buffer.from(output.content); else files.push({ path: target.path, content: Buffer.from(output.content) });
-        assertCurrent();
-        reservation.phase = 'patched'; reservation.outputSha256 = outputSha256; reservation.patchedAt = new Date().toISOString();
+        if (outputSha256 === reservation.sourceSha256) {
+            reservation.unchanged = true;
+        } else {
+            preparedFiles.set(target.path, output.content);
+            const old = expected.find(file => file.path === target.path);
+            if (old) old.sha256 = outputSha256; else expected.push({ path: target.path, sha256: outputSha256 });
+            if (current) current.content = Buffer.from(output.content); else files.push({ path: target.path, content: Buffer.from(output.content) });
+        }
         await persistWorkflow();
     }
     if (ledger.attempts.every(attempt => attempt.unchanged)) stop('Coder kaynağı değiştirmedi.');
-    await correctTypecheckErrors({ ledger, files, expected, coders, projectDir, sourceFence, assertCurrent, persistWorkflow, writeFiles, services });
+    await correctTypecheckErrors({ ledger, files, expected, coders, assertCurrent, persistWorkflow, services });
     assertCurrent();
-    ledger.phase = 'patched'; ledger.outputSourceHash = controlledRepairSourceHash(expected); ledger.patchedAt = new Date().toISOString();
+    const changes = ledger.attempts.filter(attempt => !attempt.unchanged).map(attempt => ({
+        path: attempt.target, content: files.find(file => file.path === attempt.target).content.toString('utf8')
+    }));
+    const publishFence = { ...sourceFence, assertBeforeCommit: assertCurrent };
+    const publication = await (services.preparePublication ?? prepareRepairPublication)({
+        projectDir, changes, originals: context.files, sourceFence: publishFence
+    });
+    ledger.pendingPublication = publication;
     await persistWorkflow();
+    await writeFiles(projectDir, null, changes, changes.map(file => file.path), publishFence);
+    published = true;
+    assertCurrent();
+    for (const reservation of ledger.attempts) {
+        reservation.phase = 'patched';
+        reservation.outputSha256 = reservation.proposedOutputSha256;
+        reservation.patchedAt = new Date().toISOString();
+    }
+    ledger.phase = 'patched'; ledger.outputSourceHash = controlledRepairSourceHash(expected); ledger.patchedAt = new Date().toISOString();
+    delete ledger.pendingPublication;
+    await persistWorkflow();
+    if (publication) discardRepairPublication(projectDir, publication);
     return { proposal, files, expected, assertCurrent };
 }
 

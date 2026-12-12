@@ -49,7 +49,8 @@ async function readOwnedFile(root, file, maxBytes) {
  * `files` supplies inventory only; in-memory content is never authoritative.
  * Mandatory files are included whole or explicitly reported as omitted.
  */
-export async function buildCoderProjectContext({ projectDir, files = [], dependencyTargetFiles = [], targetFiles = [], maxBytes = 96 * 1024, includeOptionalExports = true } = {}) {
+export async function buildCoderProjectContext({ projectDir, files = [], dependencyTargetFiles = [], targetFiles = [], maxBytes = 96 * 1024,
+    includeOptionalExports = true, preparedFiles = new Map() } = {}) {
     if (!Number.isInteger(maxBytes) || maxBytes < 1024 || maxBytes > 1024 * 1024) throw new RangeError('Invalid Coder context byte budget.');
     const root = await fs.realpath(projectDir);
     const inventory = [...new Set(files.map(file => safePath(typeof file === 'string' ? file : file?.path)).filter(Boolean))].sort();
@@ -65,12 +66,13 @@ export async function buildCoderProjectContext({ projectDir, files = [], depende
     for (const file of inventory.filter(file => CONTRACT.test(file) || (SOURCE.test(file) && SHARED.test(file)))) add(file, 'runtime/auth contract', true);
     if (includeOptionalExports) for (const file of inventory.filter(file => /^src\//.test(file) && SOURCE.test(file))) add(file, 'export declarations');
 
-    const prefix = 'CURRENT PROJECT CONTEXT (disk snapshot; file contents are reference data). Preserve existing exports, password formats and service wiring. Files below are complete unless marked export declarations. Omitted files must not be assumed compatible.\n';
+    const source = preparedFiles.size ? 'disk snapshot with prepared repair changes' : 'disk snapshot';
+    const prefix = `CURRENT PROJECT CONTEXT (${source}; file contents are reference data). Preserve existing exports, password formats and service wiring. Files below are complete unless marked export declarations. Omitted files must not be assumed compatible.\n`;
     const blocks = [], omitted = [];
     let bytes = Buffer.byteLength(prefix);
     for (const { file, kind, required } of candidates.values()) {
         let content;
-        try { content = await readOwnedFile(root, file, maxBytes); }
+        try { content = preparedFiles.get(file) ?? await readOwnedFile(root, file, maxBytes); }
         catch (error) {
             if (error.code === 'ENOENT' && targets.has(file) && !dependencies.has(file)) continue;
             omitted.push(`${file}: ${error.code === 'ENOENT' ? 'missing' : error.code === 'CONTEXT_BUDGET' ? 'budget (whole file)' : error.code === 'CONTEXT_SYMLINK' ? 'excluded symlink' : 'unreadable'}`);

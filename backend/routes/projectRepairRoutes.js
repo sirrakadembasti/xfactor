@@ -128,6 +128,7 @@ export function registerProjectRepairRoutes(router, deps) {
         try {
             const state = await readState(id);
             if (!state || !['paused', 'verification_failed', 'pending_approval'].includes(state.status)) reject('Onarım önerisi için duraklatılmış mevcut üretim gerekli.');
+            if (state.workflow?.controlledRepair?.pendingPublication) reject('Kesilen sınırlı onarımın kaynak geri dönüşü bekleniyor.');
             const context = await loadContext(id);
             const validations = state.workflow?.controlledRepair?.validations || [];
             const currentWorker = validations.find(item => item.stage === 'worker_verification'

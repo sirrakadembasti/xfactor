@@ -29,6 +29,7 @@ function fixture() {
     const proposal = inspectControlledRepairPlan(payload,context), workflow = { generationCompletion:{preserved:true}, controlledRepair:{phase:'proposed',proposal} };
     let calls=0,writes=0,persists=0,active=true;
     const services = { loadContext:async()=>structuredClone(context), readSnapshot:()=>files.map(f=>({path:f.path,sha256:digest(f.content)})),
+        preparePublication:async()=>null,
         assertActive:()=>{if(!active)throw new Error('Lost lease');}, buildContext:async()=> 'File: keep.ts (read-only)\nkeep all other source',
         writeFiles:async(_root,_coder,output,allowlist,fence)=>{fence.assertBeforeCommit();assert.deepEqual(allowlist,['src/app.ts']);writes++;
             for(const f of output){const old=files.find(file=>file.path===f.path);if(old)old.content=f.content;else files.push(f);}return output;} };
@@ -58,6 +59,25 @@ await runAsyncTest('other output files, unchanged output, missing reference cont
 await runAsyncTest('a concurrent unrelated edit during Coder is detected before source commit',async()=>{
     const f=fixture();f.options.callAgent=async()=>{f.files[1].content='external edit';return {files:[{path:'src/app.ts',content:'repaired'}]};};
     await assert.rejects(executeControlledRepairs(f.options),/Kaynaklar izinli onarım dışında değişti/);assert.equal(f.writes,0);
+});
+await runAsyncTest('failure on the second target leaves the first target at its original digest', async () => {
+    const f = fixture();
+    const before = controlledRepairSourceHash(f.files);
+    const { summary, targets } = f.proposal;
+    f.workflow.controlledRepair.proposal = inspectControlledRepairPlan({ summary, targets: [
+        ...targets.map(({ path, create, requirementIds, checkIds, instructions, referencePaths }) =>
+            ({ path, create, requirementIds, checkIds, instructions, referencePaths })),
+        { path: 'keep.ts', create: false, requirementIds: ['REQ-1'], checkIds: ['check'],
+            instructions: 'Gerçek lint hatasını düzelt.', referencePaths: [] }
+    ] }, f.context);
+    f.options.callAgent = async (_role, _prompt, { taskId }) => {
+        if (taskId === 'controlled-repair.keep.ts') throw new Error('fixture second target failed');
+        return { files: [{ path: 'src/app.ts', content: 'export const repaired = true;' }] };
+    };
+    await assert.rejects(executeControlledRepairs(f.options), /fixture second target failed/);
+    assert.equal(controlledRepairSourceHash(f.files), before);
+    assert.equal(f.writes, 0);
+    assert.notEqual(f.workflow.controlledRepair.attempts[0].phase, 'patched');
 });
 await runAsyncTest('an unknown provider result consumes the durable reservation and is never silently repeated',async()=>{
     const f=fixture();let calls=0;f.options.callAgent=async()=>{calls++;throw new Error('Provider disconnected after dispatch');};
@@ -114,11 +134,12 @@ runTest('compiler output is grouped by project path with line, column and code',
     assert.deepEqual([...errors.keys()],['src/a.ts','tests/b.ts']);
     assert.deepEqual(errors.get('src/a.ts')[1],{line:9,column:2,code:'TS2339',message:'Missing stock.'});
 });
-await runAsyncTest('compiler errors in a written target get one Coder correction before review; other files are left alone',async()=>{
+await runAsyncTest('compiler errors in a prepared target get one correction before any write; other files are left alone',async()=>{
     const f=fixture(),prompts=[],tasks=[],summaries=[];
     f.options.callAgent=async(_role,prompt,opts)=>{prompts.push(prompt);tasks.push(opts.taskId);
         return {files:[{path:'src/app.ts',content:prompts.length===1?'export const repaired: number = "x";':'export const repaired: number = 1;'}]};};
     f.services.typeProbe=async({files})=>{assert.equal(files.find(file=>file.path==='src/app.ts').content.toString(),'export const repaired: number = "x";');
+        assert.equal(f.writes,0);
         return {passed:false,errors:new Map([['src/app.ts',[{line:1,column:14,code:'TS2322',message:"Type 'string' is not assignable to type 'number'."}]],['keep.ts',[{line:1,column:1,code:'TS1',message:'other'}]]])};};
     f.services.onTypeProbe=summary=>summaries.push(summary);
     await executeControlledRepairs(f.options);
@@ -127,7 +148,7 @@ await runAsyncTest('compiler errors in a written target get one Coder correction
     assert.ok(prompts[1].includes('Current file:\nexport const repaired: number = "x";'));
     const [attempt]=f.workflow.controlledRepair.attempts;
     assert.deepEqual([attempt.phase,attempt.typecheckCorrected,attempt.outputSha256],['patched',true,digest('export const repaired: number = 1;')]);
-    assert.equal(f.files[0].content,'export const repaired: number = 1;');assert.equal(f.writes,2);
+    assert.equal(f.files[0].content,'export const repaired: number = 1;');assert.equal(f.writes,1);
     assert.deepEqual(summaries,[{status:'failed',targets:['src/app.ts'],otherFiles:['keep.ts']}]);
 });
 await runAsyncTest('a probe that cannot answer is skipped and the repair still reaches review',async()=>{

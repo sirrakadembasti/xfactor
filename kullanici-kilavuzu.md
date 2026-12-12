@@ -270,6 +270,8 @@ Log ekranı ve DAG, veritabanındaki en yeni 500 olay ile canlı WebSocket olayl
 ### Adım 6: Canlı Müdahale, Duraklatma ve Kaldığı Yerden Devam Etme (`Pause / Resume`)
 
 1. Süreç devam ederken üst barda bulunan **"⏸️ Süreci Duraklat"** butonuna tıklayabilirsiniz.
+
+   Başarılı yanıt proje durumu, sohbet kaydı ve girişimin yetki iptalinin birlikte kaydedildiğini gösterir. Etkin girişim varsa yanıt ayrıca `workerTermination: "unconfirmed"` taşır. Worker sürecinin sonlandığını Kalite Paneli veya kayıtlı Worker sonucundan kontrol edebilirsiniz. Yeniden başlatma sonrasında taze kalp atışı korunan girişimler bakım döngüsünde yeniden değerlendirilir.
 2. Proje `paused` durumundaysa ve hata yeni Manager revizyonu gerektirmiyorsa üst bardaki, sohbet bildirim şeridindeki veya süreç logları ekranındaki yeşil **Devam Ettir (Resume)** butonuyla kaldığı yerden devam ettirebilirsiniz. `Worker repair requires Manager revision` hatasında Resume gizlenir; API de yeni bir başarısız girişim oluşturmadan `409 MANAGER_REVISION_REQUIRED` döndürür. Önce Manager ile kayıtlı hataları değerlendirin. **Yalnız Yeniden Doğrula** mevcut üretimi değiştirmeden yeni kontrol yapar; hataları onarmaz ve eski açık onarım kayıtlarını çözmez. Yeni bir plan revizyonunu onaylamak görevleri ve kaynakları yeniden üretebilir; mevcut çalışmayı korumak istiyorsanız bunu onarım yapılmış gibi onaylamayın. Salt “düzelteceğim” yanıtı plan veya uygulanmış onarım değildir.
 3. Statik denetim/Tester reddinde proje `verification_failed` olur. Worker reddi veya iş akışı istisnası, kalıcı başarısız doğrulama koşusu korunarak workflow hata yolunda `paused` durumuna alınabilir; proje durumu ile koşu sonucu farklı kayıtlardır. Kapı adları ve kaydedilmiş nedenler sohbet, süreç logları ve Kalite Paneli üzerinden incelenir. `artifact_verified` durumunda son hata kaydı varsa ve Manager revizyon engeli yoksa da **Devam Ettir (Resume)** görünür. İş akışı hata bildirimi arayüzü Sohbet sekmesine taşır; düzeltme veya revizyon için kayıtlı nedeni inceleyin. Manager son koşunun hata nedeni ve sınırlı stdout/stderr kesitlerini görür; yalnız durum özetiyle tahmin yürütmesi beklenmez. Çok büyük sözleşme veya kontrol listesi kısaltıldıysa bağlamda açıkça belirtilir.
 
@@ -757,6 +759,8 @@ CI otoritesi `.github/workflows/ci.yml` ve `backend/tests/test_p8_ci_contract.js
 
 ### Mevcut çalışmayı koruyarak sınırlı onarım
 
+Onaylı hedeflerin tamamı hazırlandıktan sonra kaynaklar yayımlanır. Hazırlama sırasında bir hedef hata verirse mevcut dosyalar korunur. Yayımlama kesildiğinde motor, kendi yazdığı içerikleri başlangıç özetleriyle karşılaştırarak geri alır. Bir hedefte farklı bir eşzamanlı değişiklik varsa yeni yürütme durur ve dosya korunur. Tamamlanan onarım yeni bağımsız inceleme ve doğrulama gerektirir.
+
 Kalite Paneli canlı komut durumunu yaklaşık 5 saniyede bir, kalıcı koşu ve kontrol geçmişini 15 saniyede bir yeniler. Yükleme hatasında bağlantı uyarısını, koşu yoksa boş geçmişi, çalışan koşuda kanıt henüz yazılmadıysa bekleme açıklamasını gösterir. Canlı komutun çıkış kodu, tek başına teslim kanıtı değildir.
 
 Duraklatılmış projede “Mevcut çalışmayı koruyan onarım önerisi hazırla” seçeneği, son kayıtlı kontrol sonuçlarına göre değişecek dosyaları listeler. Hazırlamak dosyaları değiştirmez. Kapsam bağlantısı eksik öneri başlatılamaz. Manager'a teknik komut yazmanız gerekmez; “Çalışmamı kaybetmeden kalan eksikleri gider” gibi günlük bir açıklama yeterlidir.
@@ -899,6 +903,8 @@ node backend/scripts/artifact-maintenance.js --quarantine --offline --orphans-on
 ```
 
 Salt okunur komut migration/klasör oluşturma/taşıma yapmaz; proje, bulunabilirlik, kayıt dışı ZIP, günlük ve adayları JSON raporlar. Yazımdan önce güncel backend'i bir kez açıp migration 16'yı uygulatın; backend/worker ve aynı depodaki yazıcıları durdurup envanteri inceleyin. --offline servis durdurmaz; running workflow varsa yazım reddedilir. --orphans-only eski diğer pending kurtarmalarını engellemez.
+
+`deliveries` listesinde `evidence` teslim kaydının dayanağını, `profile` bağlı kanıttaki Worker profilini gösterir. `zipPresent` fiziksel bulunabilirliği ve `zipIntegrity` makbuza kayıtlı paket özetiyle uyumu gösterir. Kanıtın veya dosyanın erişilemediği durumlarda alanlar `unproven`, `unverified` veya `null` olabilir. Tarihsel kayıtlar korunur ve ZIP indirmek için geçerli kabul denetimi gerekir.
 
 - Kayıtlı rejected/superseded: DB oluşturulmasından 7 gün geçmiş, hash doğru, makbuz koruması yok, proje kayıtlı ve çalışmıyor/silinmiyor olmalı.
 - Kayıt dışı ZIP: dosya değişikliğinden 24 saat geçmiş ve hiçbir workflow çalışmıyor olmalı; .tmp, link/kök dışı kapsam dışıdır.

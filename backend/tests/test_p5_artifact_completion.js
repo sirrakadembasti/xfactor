@@ -4,6 +4,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import { createTestHarness } from './testHarness.js';
 import { setupIsolatedTestDb } from './isolatedDb.js';
+import { artifactAvailability, auditDeliveryReceipts } from '../services/artifactLifecycle.js';
 
 const isolated = await setupIsolatedTestDb('p5-artifact-completion');
 process.env.DB_PATH = isolated.dbPath;
@@ -180,6 +181,23 @@ try {
             verificationRunId: runId
         });
         assert.strictEqual('path' in project.latestArtifact, false);
+
+        const delivery = () => auditDeliveryReceipts({ database: db, artifacts: [{
+            id: artifactId, sha256: artifactHash, owned: true, availability: artifactAvailability(artifact)
+        }] }).find(row => row.projectId === projectId);
+        assert.equal(delivery().evidence, 'historical_commands');
+        assert.equal(delivery().profile, null);
+        assert.equal(delivery().zipIntegrity, 'matches');
+        try {
+            await fs.writeFile(artifactPath, Buffer.alloc(artifactContent.length, 'x'));
+            assert.equal(delivery().zipPresent, true);
+            assert.equal(delivery().zipIntegrity, 'mismatch');
+            assert.equal(delivery().evidence, 'historical_commands');
+            assert.equal(getProject(projectId).latestArtifact, null);
+        } finally {
+            await fs.writeFile(artifactPath, artifactContent);
+        }
+        assert.equal(delivery().zipIntegrity, 'matches');
     });
     await runAsyncTest('cancellation and restart reconciliation preserve a completed historical receipt', async () => {
         const { abortProjectExecution } = await import('../engine/cancellation.js');

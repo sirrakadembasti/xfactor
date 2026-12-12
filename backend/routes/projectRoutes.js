@@ -12,8 +12,9 @@ import { normalizeManagerPlan } from '../agents/schemas.js';
 import { loadOpenWorkerRepairBatch } from '../verification/workerFailures.js';
 import { buildRecordedVerificationAnswer } from './managerStatusAnswer.js';
 import { createProject, deleteProject, assertVerifiedArtifactEvidence, syncProjectsWithDisk, getAllProjects, updateProject, getProjectsRoot, rehydrateProjectLogsFromDisk, getProject, appendProjectActionMessages } from '../projectRepository.js';
-import { acquireWorkflowLease, getActiveWorkflowAttempt, releaseWorkflowLease } from '../workflowAttempts.js';
-import { abortProjectExecution } from '../engine/cancellation.js';
+import { acquireWorkflowLease, assertRepairPublicationClear, getActiveWorkflowAttempt, releaseWorkflowLease, revokeProjectWorkflowLeases } from '../workflowAttempts.js';
+import { abortProjectExecution, signalProjectAbort } from '../engine/cancellation.js';
+import { closeInterruptedVerification } from '../repositories/verificationRepository.js';
 import { db, getProjectLogs, saveProjectLog } from '../db.js';
 import { generateLLMResponse, getCurrentLLMProvider } from '../llm.js';
 import { recordProjectTokenUsage } from '../projectTokenUsage.js';
@@ -147,7 +148,8 @@ function withPlanScopeReview(state) {
     if (active && String(active.lease_owner).startsWith('http-controlled-review-')) state = { ...state, executionMode: 'controlled_repair_review' };
     if (recoveryRevisionRequired(state)) state = { ...state, resumeBlocked: true };
     const base = db.prepare("SELECT id,revision,contract_hash,contract_json FROM project_contracts WHERE project_id=? AND status='approved' ORDER BY revision DESC LIMIT 1").get(state.id);
-    const available = Boolean(base && ['paused', 'verification_failed', 'pending_approval'].includes(state.status)
+    const available = Boolean(base && !rawWorkflow?.controlledRepair?.pendingPublication
+        && ['paused', 'verification_failed', 'pending_approval'].includes(state.status)
         && resolveGenerationResume(state.workflow?.generationCompletion, base, computePlanHash(normalizeManagerPlan(JSON.parse(base.contract_json)))));
     state = { ...state, reverification: { available, contractId: base?.id || null, revision: base?.revision || null } };
     const latestRun = base && db.prepare('SELECT id,status FROM verification_runs WHERE project_id=? AND contract_id=? ORDER BY started_at DESC,rowid DESC LIMIT 1').get(state.id, base.id);
@@ -549,6 +551,7 @@ export function createProjectRouter({
             const presentation = presentControlledRepair(proposal, db.prepare('SELECT id,gate_name FROM verification_checks WHERE run_id=? AND contract_id=?').all(proposal.baselineRunId, proposal.contractId));
             db.exec('BEGIN IMMEDIATE;');
             try {
+                assertRepairPublicationClear(db, projectId);
                 state.workflow.controlledRepair.lineage = archiveControlledRepairLineage(db, {
                     previousLedger: previousControlledRepair, nextProposal: proposal,
                     currentSource: readWorkerSnapshotSync(getProjectDir(projectId), { includeLockfile: true })
@@ -1089,47 +1092,32 @@ export function createProjectRouter({
 
             const activeLease = getActiveWorkflowAttempt(id);
 
-            let transactionOpen = false;
-            try {
-                db.exec('BEGIN IMMEDIATE;');
-                transactionOpen = true;
-                state.status = 'paused';
-                await writeProjectState(
-                    id,
-                    state,
-                    activeLease
-                        ? {
-                            attemptId: activeLease.id,
-                            leaseOwner: activeLease.lease_owner,
-                            inTransaction: true,
-                            onTransaction: () => appendWorkflowAction(id, actionId, {
-                                userText: '⏸️ Üretim sürecini duraklat.',
-                                modelText: 'Süreç duraklatıldı. Revizyon talebinizi iletebilirsiniz.'
-                            }, { inTransaction: true })
+            let interruptedAttempt;
+            state.status = 'paused';
+            await writeProjectState(id, state, {
+                ...(activeLease && { attemptId: activeLease.id, leaseOwner: activeLease.lease_owner }),
+                onTransaction: () => {
+                    interruptedAttempt = db.prepare(`
+                        SELECT id AS attemptId, lease_owner AS leaseOwner FROM workflow_attempts
+                        WHERE project_id = ? AND status = 'running'
+                    `).get(id);
+                    if (interruptedAttempt) {
+                        if (revokeProjectWorkflowLeases(id, 'PAUSED') !== 1) {
+                            throw new Error('Çalışan girişim duraklatılamadı.');
                         }
-                        : {
-                            inTransaction: true,
-                            onTransaction: () => appendWorkflowAction(id, actionId, {
-                                userText: '⏸️ Üretim sürecini duraklat.',
-                                modelText: 'Süreç duraklatıldı. Revizyon talebinizi iletebilirsiniz.'
-                            }, { inTransaction: true })
-                        }
-                );
-                db.exec('COMMIT;');
-                transactionOpen = false;
-            } catch (error) {
-                if (transactionOpen) {
-                    try { db.exec('ROLLBACK;'); } catch {}
+                        closeInterruptedVerification({ projectId: id, ...interruptedAttempt }, { inTransaction: true });
+                    }
+                    appendWorkflowAction(id, actionId, {
+                        userText: '⏸️ Üretim sürecini duraklat.',
+                        modelText: interruptedAttempt
+                            ? 'Süreç duraklatıldı. Çalışan Worker işi varsa kapanışı ayrıca izlenir.'
+                            : 'Süreç duraklatıldı. Revizyon talebinizi iletebilirsiniz.'
+                    }, { inTransaction: true });
                 }
-                throw error;
-            }
-
-            try {
-                abortProjectExecution(id, 'PAUSED');
-            } catch (error) {
-                logError('workflow.pause_abort_failed', error, { projectId: id });
-            }
-            res.json(withPlanScopeReview(getProject(id)));
+            });
+            if (interruptedAttempt) signalProjectAbort(id, 'PAUSED', interruptedAttempt.attemptId);
+            res.json({ ...withPlanScopeReview(getProject(id)),
+                workerTermination: interruptedAttempt ? 'unconfirmed' : null });
         } catch (err) {
             next(err);
         }

@@ -17,6 +17,7 @@ import { redactSensitiveText } from '../../observability.js';
 import { getProject as readProjectState, assertVerifiedArtifactEvidence, appendProjectActionMessages } from '../../projectRepository.js';
 import { createProjectZip } from '../../utils/archive.js';
 import { verificationJobDeadline } from '../../verification/verificationBudget.js';
+import { workflowVerificationRunId } from '../../repositories/verificationRepository.js';
 import { collectArtifactFiles } from '../../artifactInventory.js';
 import { fingerprintArtifactFiles } from '../resumeStage.js';
 import { ARTIFACT_LIMITS } from '../../artifactLimits.js';
@@ -101,7 +102,7 @@ export async function runAcceptanceStage(ctx, outcome) {
         if (!/^[a-f0-9]{64}$/.test(contractHash)) throw new Error('Approved contract has invalid hash.');
         const contract = JSON.parse(latestContract.contract_json);
         const nonce = crypto.randomBytes(32).toString('hex');
-        const runId = `verification-${crypto.randomUUID()}`;
+        const runId = workflowVerificationRunId(attemptId);
         const deadline = verificationJobDeadline({ env: config });
         const activeJob = {
             version: 1,

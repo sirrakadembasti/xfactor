@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { db } from '../db.js';
 import { createProject, deleteProject, getProjectDir } from '../projectRepository.js';
 import { executeProjectTasks, computePlanHash } from '../engine/workflow.js';
@@ -9,6 +11,7 @@ import { normalizeManagerPlan } from '../agents/schemas.js';
 import { collectArtifactFiles } from '../artifactInventory.js';
 import { readControlledRepairContext } from '../engine/controlledRepairContext.js';
 import { inspectControlledRepairPlan, controlledRepairSourceHash } from '../engine/controlledRepairPlan.js';
+import { prepareRepairPublication, recoverRepairPublication } from '../engine/controlledRepairPublication.js';
 import { bindWorkerCheck } from '../verification/artifactEvidencePolicy.js';
 import { createCheck } from '../repositories/verificationRepository.js';
 import { readControlledLocaleObservation } from '../engine/controlledSemanticAuthority.js';
@@ -17,7 +20,7 @@ import { createProjectRouter } from '../routes/projectRoutes.js';
 import { digest } from '../verification/workerFailures.js';
 import { createTestHarness } from './testHarness.js';
 const { runAsyncTest, finish } = createTestHarness();
-async function fixture(test) {
+async function fixture(test, { twoTargets = false, createSecond = false } = {}) {
     const project = await createProject({title:'Controlled source repair fixture'}), dir=getProjectDir(project.id);
     try {
         const plan=normalizeManagerPlan({summary:'Preserve current Express implementation',talimatname:'# Existing scope',domains:[{name:'backend',prefix:'backend'}],
@@ -27,13 +30,17 @@ async function fixture(test) {
         const artifactPath=path.join(process.env.ARTIFACTS_ROOT,`${artifactId}.zip`);await fs.writeFile(artifactPath,'fixture');
         db.prepare("INSERT INTO project_contracts(id,project_id,revision,status,contract_json,contract_hash) VALUES(?,?,1,'approved',?,?)").run(contractId,project.id,json,contractHash);
         await fs.mkdir(path.join(dir,'src'),{recursive:true});await fs.writeFile(path.join(dir,'src/app.ts'),'export const original = true;');
+        if (twoTargets && !createSecond) await fs.writeFile(path.join(dir, 'src/helper.ts'), 'export const helper = true;');
         await fs.writeFile(path.join(dir,'package.json'),JSON.stringify({name:'controlled-fixture',version:'1.0.0',scripts:{test:'node --test'}}));
         await fs.writeFile(path.join(dir,'keep.txt'),'Keep unrelated bytes');
         db.prepare("INSERT INTO verification_runs(id,project_id,contract_id,status,policy_version,started_at,ended_at) VALUES(?,?,?,'failed','fixture',?,?)").run(runId,project.id,contractId,new Date().toISOString(),new Date().toISOString());
         db.prepare("INSERT INTO artifacts(id,project_id,contract_id,kind,path,sha256,size,manifest_json,status,verification_run_id) VALUES(?,?,?,'zip',?,?,0,'[]','rejected',?)").run(artifactId,project.id,contractId,artifactPath,'a'.repeat(64),runId);
         for(const file of await collectArtifactFiles(dir))db.prepare('INSERT INTO artifact_files(contract_id,artifact_id,path,sha256,size) VALUES(?,?,?,?,?)').run(contractId,artifactId,file.path,digest(file.content),file.content.length);
         db.prepare("INSERT INTO verification_checks(id,contract_id,run_id,gate_name,applicability,status,started_at,evidence_json) VALUES(?,?,?,'lint','MANDATORY','FAIL',?,'{\"reason\":\"Actual fixture error\"}')").run(checkId,contractId,runId,new Date().toISOString());
-        const proposal=inspectControlledRepairPlan({summary:'Correct only the current source',targets:[{path:'src/app.ts',create:false,requirementIds:['REQ-1'],checkIds:[checkId],instructions:'Preserve the public export and correct its value.',referencePaths:[]}]},await readControlledRepairContext(project.id));
+        const targets = [{ path:'src/app.ts', create:false, requirementIds:['REQ-1'], checkIds:[checkId],
+            instructions:'Preserve the public export and correct its value.', referencePaths:[] }];
+        if (twoTargets) targets.push({ ...targets[0], path: 'src/helper.ts', create: createSecond, referencePaths: ['src/app.ts'] });
+        const proposal=inspectControlledRepairPlan({summary:'Correct only the current source',targets},await readControlledRepairContext(project.id));
         const marker={stage:'generation_finished',contractId,contractHash,planHash:computePlanHash(plan)};
         const workflow={planHash:computePlanHash(plan),generationCompletion:marker,directorSpecs:{preserved:true},teamleaderPlans:{preserved:{tasks:[]}},controlledRepair:{phase:'proposed',proposal}};
         db.prepare("UPDATE projects SET status='implementing',workflow_state=? WHERE id=?").run(JSON.stringify(workflow),project.id);
@@ -43,6 +50,108 @@ async function fixture(test) {
         await test({project,dir,proposal,marker,workflow,lease});
     } finally {await deleteProject(project.id);}
 }
+const preparedChanges = [
+    { path: 'src/app.ts', content: 'export const original = false;' },
+    { path: 'src/helper.ts', content: 'export const helper = false;' }
+];
+const readLedger = projectId => JSON.parse(db.prepare('SELECT workflow_state FROM projects WHERE id = ?').get(projectId).workflow_state).controlledRepair;
+
+await runAsyncTest('a failure publishing the second file restores the first and prevents old evidence from reaching acceptance', () => fixture(async f => {
+    const before = controlledRepairSourceHash(await collectArtifactFiles(f.dir));
+    const rename = fsSync.renameSync;
+    let attemptedSecond = false;
+    fsSync.renameSync = (source, destination) => {
+        if (!attemptedSecond && destination === path.join(f.dir, 'src/helper.ts')) {
+            attemptedSecond = true;
+            assert.equal(fsSync.readFileSync(path.join(f.dir, 'src/app.ts'), 'utf8'), preparedChanges[0].content);
+            throw new Error('fixture publication interrupted');
+        }
+        return rename(source, destination);
+    };
+    const calls = [];
+    let preparedLock = false;
+    try {
+        await executeProjectTasks(f.project.id, null, f.lease.attempt.id, 'controlled-fixture', {
+            controlledRepairHash: f.proposal.planHash,
+            callAgent: async (role, prompt) => {
+                assert.equal(role, 'coder');
+                const file = preparedChanges[calls.length];
+                if (calls.length === 1) assert.ok(prompt.includes(preparedChanges[0].content));
+                calls.push(file.path);
+                return { files: [file] };
+            },
+            createExecutionClient: () => { preparedLock = true; throw new Error('Fixture must stop before package preparation'); }
+        });
+    } finally {
+        fsSync.renameSync = rename;
+    }
+    assert.deepEqual(calls, preparedChanges.map(file => file.path));
+    assert.equal(attemptedSecond, true);
+    assert.equal(preparedLock, false);
+    assert.equal(controlledRepairSourceHash(await collectArtifactFiles(f.dir)), before);
+    const ledger = readLedger(f.project.id);
+    assert.equal(ledger.pendingPublication, undefined);
+    assert.equal(ledger.outputSourceHash, undefined);
+    assert.ok(ledger.attempts.every(attempt => attempt.phase === 'proposed'));
+    assert.equal(db.prepare('SELECT count(*) AS n FROM completion_receipts WHERE project_id=?').get(f.project.id).n, 0);
+}, { twoTargets: true }));
+
+async function persistInterruptedPublication(f) {
+    const originals = await collectArtifactFiles(f.dir);
+    const sourceFence = { projectId: f.project.id, attemptId: f.lease.attempt.id, leaseOwner: 'controlled-fixture',
+        contractId: f.proposal.contractId, contractHash: f.proposal.contractHash };
+    const pendingPublication = await prepareRepairPublication({ projectDir: f.dir, changes: preparedChanges, originals, sourceFence });
+    const ledger = f.workflow.controlledRepair;
+    Object.assign(ledger, { phase: 'repairing', pendingPublication, attempts: preparedChanges.map(file => ({
+        target: file.path, phase: 'proposed', planHash: f.proposal.planHash,
+        sourceSha256: f.proposal.targets.find(target => target.path === file.path).sourceSha256,
+        proposedOutputSha256: digest(file.content)
+    })) });
+    db.prepare('UPDATE projects SET workflow_state = ? WHERE id = ?').run(JSON.stringify(f.workflow), f.project.id);
+    await fs.writeFile(path.join(f.dir, preparedChanges[0].path), preparedChanges[0].content);
+    return originals;
+}
+
+await runAsyncTest('a new backend process recovers a partially published repair and preserves unrelated edits', () => fixture(async f => {
+    const originals = await persistInterruptedPublication(f);
+    const old = Date.now() - 60_000;
+    db.prepare('UPDATE workflow_attempts SET heartbeat_at = ?, heartbeat_epoch = ? WHERE id = ?')
+        .run(new Date(old).toISOString(), old, f.lease.attempt.id);
+    await fs.writeFile(path.join(f.dir, 'keep.txt'), 'External edit must stay');
+    const restarted = spawnSync(process.execPath, ['--input-type=module', '-e', `
+        import { db, initializeDatabase } from './backend/db.js';
+        import { recoverInterruptedWorkflows } from './backend/maintenance.js';
+        initializeDatabase({ path: process.env.DB_PATH });
+        recoverInterruptedWorkflows({ database: db });
+    `], { cwd: path.resolve(import.meta.dirname, '../..'), encoding: 'utf8', timeout: 30_000 });
+    assert.equal(restarted.status, 0, restarted.error?.message || restarted.stderr);
+    for (const { path: target } of preparedChanges) {
+        assert.deepEqual(await fs.readFile(path.join(f.dir, target)), originals.find(file => file.path === target).content);
+    }
+    assert.equal(await fs.readFile(path.join(f.dir, 'keep.txt'), 'utf8'), 'External edit must stay');
+    assert.equal(readLedger(f.project.id).pendingPublication, undefined);
+    assert.equal(recoverRepairPublication(db, f.project.id), false);
+}, { twoTargets: true }));
+
+await runAsyncTest('rollback refuses to overwrite a newer write to an approved target', () => fixture(async f => {
+    await persistInterruptedPublication(f);
+    assert.equal(releaseWorkflowLease(f.lease.attempt.id, 'failed', { leaseOwner: 'controlled-fixture' }), true);
+    await fs.writeFile(path.join(f.dir, 'src/app.ts'), 'export const userChange = true;');
+    assert.throws(() => recoverRepairPublication(db, f.project.id), /dışarıdan değişmiş/);
+    assert.throws(() => acquireWorkflowLease(f.project.id, 'replacement-owner'), /kaynak geri dönüşü bekleniyor/);
+    assert.equal(await fs.readFile(path.join(f.dir, 'src/app.ts'), 'utf8'), 'export const userChange = true;');
+    assert.equal(await fs.readFile(path.join(f.dir, 'src/helper.ts'), 'utf8'), 'export const helper = true;');
+    assert.ok(readLedger(f.project.id).pendingPublication);
+}, { twoTargets: true }));
+await runAsyncTest('interrupted publication restores the original inventory when it had created an approved file', () => fixture(async f => {
+    const originals = await persistInterruptedPublication(f);
+    const created = path.join(f.dir, preparedChanges[1].path);
+    await fs.writeFile(created, preparedChanges[1].content, { flag: 'wx' });
+    assert.equal(releaseWorkflowLease(f.lease.attempt.id, 'failed', { leaseOwner: 'controlled-fixture' }), true);
+    assert.equal(recoverRepairPublication(db, f.project.id), true);
+    await assert.rejects(fs.stat(created), { code: 'ENOENT' });
+    assert.equal(controlledRepairSourceHash(await collectArtifactFiles(f.dir)), controlledRepairSourceHash(originals));
+}, { twoTargets: true, createSecond: true }));
 await runAsyncTest('controlled workflow uses the real fenced writer and fresh review/testing without scaffold, DAG or cache regeneration',()=>fixture(async f=>{
     const calls=[],llmOptions=[];let preparations=0;
     await executeProjectTasks(f.project.id,null,f.lease.attempt.id,'controlled-fixture',{

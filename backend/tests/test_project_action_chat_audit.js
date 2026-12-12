@@ -290,7 +290,8 @@ await runAsyncTest('resume and pause append exact canonical action pairs', async
     });
     assert.strictEqual(paused.status, 200, JSON.stringify(paused.body));
     const canonicalPause = getProject(pauseProject.id);
-    const { reverification, repairPreparation, repairSemanticReview, pendingContract, ...canonicalBody } = paused.body;
+    const { reverification, repairPreparation, repairSemanticReview, pendingContract, workerTermination, ...canonicalBody } = paused.body;
+    assert.strictEqual(workerTermination, null);
     assert.strictEqual(pendingContract, null);
     assert.deepStrictEqual(reverification, { available: false, contractId: null, revision: null });
     assert.deepStrictEqual(repairPreparation, { available: false, contractId: null, revision: null, latestRunId: null });
@@ -787,7 +788,7 @@ await runAsyncTest('pause audit failure preserves active worker and does not sig
     db.prepare("UPDATE projects SET status = 'implementing' WHERE id = ?").run(project.id);
     const lease = acquireWorkflowLease(project.id, 'test-pause-active-worker');
     const controller = new AbortController();
-    registerProjectAbortController(project.id, controller);
+    registerProjectAbortController(project.id, controller, { attemptId: lease.attempt.id, leaseOwner: lease.attempt.lease_owner });
     db.exec(`
         CREATE TRIGGER fail_pause_model_insert
         BEFORE INSERT ON chat_history
@@ -815,10 +816,10 @@ await runAsyncTest('pause audit failure preserves active worker and does not sig
 
 await runAsyncTest('successful pause commits audit before signaling active worker abort', async () => {
     const project = await createProject({ title: 'Pause Atomic Success Active Worker' });
-    db.prepare("UPDATE projects SET status = 'implementing' WHERE id = ?").run(project.id);
+    db.prepare("UPDATE projects SET status = 'verification_running' WHERE id = ?").run(project.id);
     const lease = acquireWorkflowLease(project.id, 'test-pause-success-worker');
     const controller = new AbortController();
-    registerProjectAbortController(project.id, controller);
+    registerProjectAbortController(project.id, controller, { attemptId: lease.attempt.id, leaseOwner: lease.attempt.lease_owner });
     try {
         const response = await postAction({
             projectId: project.id,
@@ -827,15 +828,42 @@ await runAsyncTest('successful pause commits audit before signaling active worke
         });
         assert.strictEqual(response.status, 200, JSON.stringify(response.body));
         assert.strictEqual(response.body.status, 'paused');
+        assert.strictEqual(response.body.workerTermination, 'unconfirmed');
         assert.deepStrictEqual(response.body.chatHistory.slice(-2).map(message => message.parts[0].text), [
             actionMessages.pause.user,
-            actionMessages.pause.model
+            'Süreç duraklatıldı. Çalışan Worker işi varsa kapanışı ayrıca izlenir.'
         ]);
         assert.strictEqual(controller.signal.aborted, true);
+        assert.strictEqual(db.prepare('SELECT status FROM workflow_attempts WHERE id = ?').get(lease.attempt.id).status, 'paused');
         assert.strictEqual(db.prepare('SELECT status FROM projects WHERE id = ?').get(project.id).status, 'paused');
     } finally {
         unregisterProjectAbortController(project.id);
         releaseWorkflowLease(lease.attempt.id, 'paused', { error: 'test cleanup', leaseOwner: 'test-pause-success-worker' });
+    }
+});
+
+await runAsyncTest('a rejected lease update rolls back pause and returns an error', async () => {
+    const project = await createProject({ title: 'Pause Lease Write Failure' });
+    db.prepare("UPDATE projects SET status = 'implementing' WHERE id = ?").run(project.id);
+    const { attempt } = acquireWorkflowLease(project.id, 'pause-rejection-worker');
+    const controller = new AbortController();
+    registerProjectAbortController(project.id, controller, { attemptId: attempt.id, leaseOwner: attempt.lease_owner });
+    db.exec(`
+        CREATE TRIGGER fail_pause_lease_update BEFORE UPDATE OF status ON workflow_attempts
+        WHEN NEW.status='paused' AND OLD.lease_owner='pause-rejection-worker'
+        BEGIN SELECT RAISE(ABORT, 'fixture lease write rejected'); END;
+    `);
+    try {
+        const response = await postAction({ projectId: project.id, kind: 'pause', actionId: 'pause-lease-rejected' });
+        assert.strictEqual(response.status, 500);
+        assert.strictEqual(db.prepare('SELECT status FROM projects WHERE id = ?').get(project.id).status, 'implementing');
+        assert.strictEqual(db.prepare('SELECT status FROM workflow_attempts WHERE id = ?').get(attempt.id).status, 'running');
+        assert.strictEqual(db.prepare("SELECT count(*) AS n FROM chat_history WHERE project_id = ? AND action_key IS NOT NULL").get(project.id).n, 0);
+        assert.strictEqual(controller.signal.aborted, false);
+    } finally {
+        db.exec('DROP TRIGGER fail_pause_lease_update');
+        unregisterProjectAbortController(project.id, controller);
+        releaseWorkflowLease(attempt.id, 'failed', { leaseOwner: attempt.lease_owner });
     }
 });
 

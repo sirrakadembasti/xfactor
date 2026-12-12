@@ -1,5 +1,9 @@
 import { db } from '../db.js';
-import { updateArtifactStatus } from './artifactRepository.js';
+import { withArtifactTransaction } from './artifactRepository.js';
+
+export function workflowVerificationRunId(attemptId) {
+    return `verification-${attemptId}`;
+}
 
 export function createRun({
     id,
@@ -38,14 +42,14 @@ function assertRunMutable(run, status) {
     }
 }
 
-export function updateRunStatus(runId, status, endedAt = new Date().toISOString()) {
-    const run = db.prepare('SELECT * FROM verification_runs WHERE id = ?').get(runId);
+export function updateRunStatus(runId, status, endedAt = new Date().toISOString(), database = db) {
+    const run = database.prepare('SELECT * FROM verification_runs WHERE id = ?').get(runId);
     assertRunMutable(run, status);
-    const result = db.prepare(`
+    const result = database.prepare(`
         UPDATE verification_runs SET status = ?, ended_at = ? WHERE id = ? AND status = ?
     `).run(status, RUN_TRANSITIONS[status].size === 0 ? endedAt : null, runId, run.status);
     if (result.changes !== 1) throw new Error(`Verification run ${runId} was not updated.`);
-    return db.prepare('SELECT * FROM verification_runs WHERE id = ?').get(runId);
+    return database.prepare('SELECT * FROM verification_runs WHERE id = ?').get(runId);
 }
 
 export function createCheck({ id, projectId: _projectId, status = 'BLOCKED', evidenceJson = null, ...options }) {
@@ -126,27 +130,24 @@ export function endCheck({
     return db.prepare('SELECT * FROM verification_checks WHERE id = ?').get(id);
 }
 
-// A pause or abort ends the attempt before the verifier may write its own
-// failure: the lease check in commitVerificationContext rejects the write and
-// the run stays open for good. Call this once the attempt has left 'running'.
-// Only a failed verdict is recorded; no check evidence is invented.
-export function closeInterruptedVerification(projectId) {
-    const open = db.prepare("SELECT id, contract_id FROM verification_runs WHERE project_id = ? AND status IN ('queued', 'running')").all(projectId);
-    for (const run of open) {
-        db.exec('BEGIN IMMEDIATE;');
-        try {
-            updateRunStatus(run.id, run.status === 'queued' ? 'blocked' : 'failed');
-            const artifacts = db.prepare("SELECT id FROM artifacts WHERE project_id = ? AND contract_id = ? AND verification_run_id = ? AND status = 'verification_pending'").all(projectId, run.contract_id, run.id);
-            for (const artifact of artifacts) {
-                updateArtifactStatus({ projectId, contractId: run.contract_id, artifactId: artifact.id, status: 'rejected', verificationRunId: run.id });
-            }
-            db.exec('COMMIT;');
-        } catch (error) {
-            try { db.exec('ROLLBACK;'); } catch {}
-            throw error;
-        }
-    }
-    return open.map(run => run.id);
+// The lease is already interrupted. A replacement may be running by now.
+export function closeInterruptedVerification({ projectId, attemptId, leaseOwner }, { database = db, inTransaction = false } = {}) {
+    const close = () => {
+        const run = database.prepare(`
+            SELECT v.id, v.contract_id, v.status
+            FROM verification_runs v JOIN workflow_attempts a ON a.project_id = v.project_id
+            WHERE v.project_id = ? AND v.id = ? AND v.status IN ('queued', 'running')
+              AND a.id = ? AND a.lease_owner = ? AND a.status NOT IN ('running', 'completed')
+        `).get(projectId, workflowVerificationRunId(attemptId), attemptId, leaseOwner);
+        if (!run) return [];
+        updateRunStatus(run.id, run.status === 'queued' ? 'blocked' : 'failed', undefined, database);
+        database.prepare(`
+            UPDATE artifacts SET status = 'rejected'
+            WHERE project_id = ? AND contract_id = ? AND verification_run_id = ? AND status = 'verification_pending'
+        `).run(projectId, run.contract_id, run.id);
+        return [run.id];
+    };
+    return inTransaction ? close() : withArtifactTransaction(close, database);
 }
 
 export function getRunEvidence(runId) {

@@ -3,6 +3,7 @@ import { Worker } from 'node:worker_threads';
 import { db, getDatabasePath, measureTransaction } from './db.js';
 import { logError, logWarning, writeStructuredLog } from './observability.js';
 import { WORKFLOW_STATUS } from './engine/stateMachine.js';
+import { closeInterruptedVerification } from './repositories/verificationRepository.js';
 
 // stale_terminated is written only by restart reconciliation, never by a lease holder.
 const RELEASABLE_STATUSES = new Set(Object.values(WORKFLOW_STATUS)
@@ -84,6 +85,16 @@ export function getActiveWorkflowAttempt(projectId, {
     return row;
 }
 
+export function assertRepairPublicationClear(database, projectId) {
+    const row = database.prepare(`
+        SELECT 1 FROM projects WHERE id = ? AND json_valid(workflow_state)
+          AND json_extract(workflow_state, '$.controlledRepair.pendingPublication') IS NOT NULL
+    `).get(projectId);
+    if (row) throw Object.assign(new Error('Kesilen sınırlı onarımın kaynak geri dönüşü bekleniyor.'), {
+        code: 'CONTROLLED_REPAIR_PUBLICATION_PENDING', status: 409
+    });
+}
+
 export function acquireWorkflowLease(projectId, leaseOwner, {
     heartbeatTtlSeconds = DEFAULT_HEARTBEAT_TTL_SECONDS,
     database = db
@@ -113,6 +124,7 @@ export function acquireWorkflowLease(projectId, leaseOwner, {
             transactionOpen = false;
             return { acquired: false, attempt: current };
         }
+        assertRepairPublicationClear(database, projectId);
 
         if (current) {
             const terminated = database.prepare(`
@@ -383,6 +395,7 @@ export function revokeProjectWorkflowLeases(projectId, reason = 'ABORTED', { dat
 
 export function reconcileStaleWorkflowAttempts({
     staleThresholdSeconds = DEFAULT_HEARTBEAT_TTL_SECONDS,
+    includeOrphanedProjects = true,
     database = db
 } = {}) {
     const now = Date.now();
@@ -412,7 +425,8 @@ export function reconcileStaleWorkflowAttempts({
         const updateProject = database.prepare(`
             UPDATE projects
             SET status = 'paused', revision = revision + 1
-            WHERE id = ? AND status IN ('implementing', 'implementation_finished')
+            WHERE id = ? AND status IN ('implementing', 'implementation_finished', 'verification_pending',
+                'verification_running', 'build_verified', 'runtime_verified', 'acceptance_verified', 'artifact_verified')
         `);
         const insertChat = database.prepare(
             'INSERT INTO chat_history (project_id, role, text_content, created_at) VALUES (?, ?, ?, ?)'
@@ -433,14 +447,14 @@ export function reconcileStaleWorkflowAttempts({
             }
         }
 
-        const orphanedRunningProjects = database.prepare(`
+        const orphanedRunningProjects = includeOrphanedProjects ? database.prepare(`
             SELECT id
             FROM projects
             WHERE status IN ('implementing', 'implementation_finished')
               AND id NOT IN (
                   SELECT project_id FROM workflow_attempts WHERE status = 'running'
               )
-        `).all();
+        `).all() : [];
         for (const project of orphanedRunningProjects) {
             const projectResult = updateProject.run(project.id);
             if (projectResult.changes === 1) {
@@ -451,6 +465,14 @@ export function reconcileStaleWorkflowAttempts({
                 }
             }
         }
+
+        const interruptedRuns = database.prepare(`
+            SELECT a.id AS attemptId, a.project_id AS projectId, a.lease_owner AS leaseOwner
+            FROM verification_runs v JOIN workflow_attempts a
+              ON a.project_id = v.project_id AND v.id = 'verification-' || a.id
+            WHERE v.status IN ('queued', 'running') AND a.status NOT IN ('running', 'completed')
+        `).all();
+        for (const owner of interruptedRuns) closeInterruptedVerification(owner, { database, inTransaction: true });
 
         database.exec('COMMIT;');
         transactionOpen = false;

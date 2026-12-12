@@ -1,4 +1,5 @@
 import { executeControlledRepairs } from './controlledRepairs.js';
+import { recoverRepairPublication } from './controlledRepairPublication.js';
 import { runControlledTypeProbe } from './controlledTypeProbe.js';
 import { loadRecordedDependencyLock } from '../verification/dependencyLockReuse.js';
 import { validateRuntimeConfig } from '../config.js';
@@ -247,14 +248,14 @@ export async function executeProjectTasks(projectId, wsHub = null, attemptId = n
                 const packageJson = files.find(file => file.path === 'package.json');
                 const recorded = packageJson && await loadRecordedDependencyLock({ projectId, contractId: approvedResumeContract.id, packageJsonBytes: packageJson.content });
                 if (!recorded) return null;
-                await workflowLogEvent(wsHub, projectId, 'System', 'start', '', 'Onarılan kaynaklar incelemeden önce TypeScript derleyicisiyle sınanıyor.', 'controlled-repair');
+                await workflowLogEvent(wsHub, projectId, 'System', 'start', '', 'Hazırlanan onarım çıktıları yayımlanmadan önce TypeScript derleyicisiyle sınanıyor.', 'controlled-repair');
                 return runControlledTypeProbe({ client: executionClientFactory(validateRuntimeConfig(process.env)), files, lockBytes: recorded.bytes,
                     projectId, contract: approvedResumeContract, signal: abortController.signal });
             };
             const onTypeProbe = summary => workflowLogEvent(wsHub, projectId, 'System', summary.status === 'failed' ? 'error' : 'finish', '',
                 summary.status === 'failed'
                     ? `TypeScript derleyicisi hata buldu; hedeflerde düzeltme isteniyor: ${summary.targets.join(', ') || 'yok'}.${summary.otherFiles?.length ? ` Hedef dışı dosyalarda da hata var: ${summary.otherFiles.join(', ')}.` : ''}`
-                    : summary.status === 'passed' ? 'TypeScript derleyicisi onarılan kaynaklarda hata bulmadı.'
+                    : summary.status === 'passed' ? 'TypeScript derleyicisi hazırlanan onarım çıktılarında hata bulmadı.'
                         : `TypeScript ön denetimi yapılamadı; tam doğrulama yine çalışacak.${summary.reason ? ` (${summary.reason})` : ''}`, 'controlled-repair');
             controlledSession = await executeControlledRepairs({ projectDir, contract: { ...approvedResumeContract, status: 'approved' },
                 workflow: state.workflow, sourceFence, persistWorkflow: () => workflowWriteState(projectId, state), callAgent,
@@ -932,8 +933,12 @@ export async function executeProjectTasks(projectId, wsHub = null, attemptId = n
             // The attempt no longer holds the lease, so any run it left open can
             // only be closed from here (the verifier's own write is fenced out).
             if (terminalStatus !== 'completed') {
-                try { closeInterruptedVerification(projectId); }
+                try { closeInterruptedVerification({ projectId, attemptId, leaseOwner: effectiveLeaseOwner }); }
                 catch (cleanupError) { logWarning('workflow.interrupted_verification_cleanup_failed', cleanupError, { projectId, attemptId }); }
+                if (controlledRepair && !controlledSemanticReview) {
+                    try { recoverRepairPublication(db, projectId); }
+                    catch (error) { logWarning('workflow.repair_publication_recovery_failed', error, { projectId, attemptId }); }
+                }
             }
         }
     }

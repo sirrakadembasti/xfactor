@@ -143,7 +143,7 @@ Duraklatılmış projede **Mevcut çalışmayı koruyan onarım önerisi hazırl
 - Süre sınırı 5 dakikadır.
 - Docker'da başarısız testin tam çıktısı saklanır.
 
-**Sınırlı onarımda orta seviye model desteği:** Kurala uymayan öneri, ret nedenleriyle modele en çok iki kez geri gönderilir. Coder çıktısı yazılmadan ayrıştırılır. TypeScript projelerinde inceleme öncesi worker'daki `typecheck_artifact` sondası (`tsc --noEmit`) hataları Coder'a bir kez geri verir; sonda kanıt üretmez. Uzun onarım geçmişi doğrulanmış bir kontrol noktasında toplanır.
+**Sınırlı onarımda orta seviye model desteği:** Kurala uymayan öneri, ret nedenleriyle modele en çok iki kez geri gönderilir. Coder çıktıları ayrıştırılır ve tüm onaylı hedefler için hazırlanır. TypeScript projelerinde yayımlama öncesi Worker sondası (`typecheck_artifact`, `tsc --noEmit`) hataları Coder'a bir kez geri verir. Kesilen yayımlama yalnız kayıtlı çıktı özeti hâlâ eşleşen dosyaları başlangıç hâline döndürür. Yayımlanan paket için yeni bağımsız inceleme ve doğrulama gerekir. Uzun onarım geçmişi doğrulanmış bir kontrol noktasında toplanır.
 
 **17 Kasım 2026 durumu:** Stok-takip, sözleşme 3 altında `paused`; sözleşme 4 taslağı reddedildi ve teslim edilmedi. Kaynağı en son doğrulayan koşu `76dccdd0` idi (83 PASS, 4 FAIL, 3 BLOCKED; servisler, smoke ve tarayıcı kapıları geçti, uygulamanın test süitinde iki tarayıcı testi kaldı). Ondan sonraki koşular kaynağı sınamadı veya kapanmadı:
 - `7aea86b1` (05:42 UTC): `tests/test-helper.ts(249,54) TS2345` ile typecheck ve build başarısız.
@@ -181,6 +181,10 @@ Yalnız tarayıcı kabul adımları revize edilirken Manager, onaylı sözleşme
 ---
 
 ## 🧪 Test Süiti & Güvenlik Doğrulaması
+
+Uygulama test kapısı başarılı süreç çıkışıyla birlikte kullanılan test çalıştırıcısına ait en az bir başarılı vaka kaydı arar. Salt toplam veya atlama özeti kapıyı geçirmez. `npm run artifacts:audit` tarihsel teslimlerin kayıt bağlantılarını, Worker kanıtını, çalışma profilini ve ZIP bütünlüğünü `deliveries` listesinde gösterir. İndirme kararı geçerli sözleşmenin ve güncel paket kanıtının denetimine bağlıdır.
+
+Duraklatma proje durumunu, sohbet kaydını ve etkin girişimin çalışma yetkisinin iptalini aynı SQLite işleminde kaydeder. Yeni doğrulama koşusu girişim kimliğine bağlıdır. Bakım, yeniden başlatmada korunan taze kalp atışlarını daha sonra yeniden değerlendirir ve süresi dolan girişimin açık koşusunu güvenli terminal duruma taşır.
 
 Platform, çekirdek motorları, güvenlik sınırlarını, MFA ve observabilite mekanizmalarını kapsayan backend test süitleri ile frontend birim testleri ve Chromium tabanlı E2E testlerine sahiptir. CI (`test` işi) bunların tamamını zorunlu kılar: backend/frontend `npm audit --audit-level=high` (60 sn sınır, engelleyici), `P8_REQUIRE_DOCKER_LIMITS=1` ile backend süitleri, `test:unit`, frontend build ve `test:e2e`.
 

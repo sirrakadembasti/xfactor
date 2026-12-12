@@ -22,7 +22,6 @@ const ALLOWED = [
     ['routes/projectRepairRoutes.js', 'await writeProjectState(id, state, { attemptId: lease.attempt.id, leaseOwner, inTransaction: true });', 1],
     ['routes/projectRoutes.js', 'await writeProjectState(projectId, state, { inTransaction: true, onTransaction: () => {', 1],
     ['routes/projectRoutes.js', 'await writeProjectState(id, state, {', 2],
-    ['routes/projectRoutes.js', 'await writeProjectState(', 1],
 ];
 
 function sourceFiles(dir) {
