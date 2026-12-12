@@ -3671,6 +3671,16 @@
       "provenance": "ast"
     },
     {
+      "id": "docs/revizyon-notu-stok-takip-1-2026-12-12.md",
+      "label": "revizyon-notu-stok-takip-1-2026-12-12.md",
+      "type": "Document",
+      "group": "docs",
+      "file": "docs/revizyon-notu-stok-takip-1-2026-12-12.md",
+      "description": "",
+      "val": 1,
+      "provenance": "ast"
+    },
+    {
       "id": "docs/rontgen-2026-11-05.md",
       "label": "rontgen-2026-11-05.md",
       "type": "Document",
