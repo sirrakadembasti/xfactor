@@ -306,6 +306,20 @@ describe('ChatView Component', () => {
       .toHaveAccessibleDescription(/Kaynaklar, görevler ve kontrol noktaları korunur/);
   });
 
+  test('a current infrastructure outage offers reverification without proposing source changes', () => {
+    const reverify = vi.fn();
+    render(<ChatView projectState={{ ...defaultProjectState, status: 'paused', resumeBlocked: true,
+      repairPreparation: { available: false, reason: 'Son doğrulama altyapı kesintisiyle durdu.' },
+      reverification: { available: true, contractId: 'approved-original', revision: 3 } }}
+      handlePrepareRepair={vi.fn()} handleReverify={reverify} handleResume={mockHandleResume}
+      chatInput="" setChatInput={mockSetChatInput} handleSendMessage={mockHandleSendMessage} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Son doğrulama altyapı kesintisiyle durdu.');
+    expect(screen.queryByRole('button', { name: /onarım önerisi hazırla/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Devam Et \(Resume\)/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Yalnız Yeniden Doğrula/i }));
+    expect(reverify).toHaveBeenCalledTimes(1);
+  });
+
   test('offers Resume when a quality gate leaves the project verification_failed', () => {
     render(
       <ChatView

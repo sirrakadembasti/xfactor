@@ -261,10 +261,6 @@ export async function verifyArtifact(
                 id: runId, projectId, contractId, status: 'queued',
                 policyVersion: options.policyVersion || ACTIVE_POLICY_VERSION
             });
-            // A fresh run supersedes earlier registry/network outages; a new failure opens a new record.
-            database.prepare(`UPDATE repair_issues SET status='resolved', resolved_at=CURRENT_TIMESTAMP
-                WHERE project_id=? AND contract_id=? AND status='open' AND origin='worker_rejection'
-                AND json_extract(detail_json,'$.classification')='infrastructure'`).run(projectId, contractId);
         });
         runCreated = true;
         runLeaseTransaction(database, assertLease, () => {
@@ -558,6 +554,10 @@ export async function verifyArtifact(
                     gateName: WORKER_RECEIPT_GATE, applicability: 'OPTIONAL', status: 'PASS',
                     evidenceJson: receipt, startedAt: new Date().toISOString(), endedAt: new Date().toISOString()
                 });
+                database.prepare(`UPDATE repair_issues SET status='resolved', resolved_at=CURRENT_TIMESTAMP,
+                    detail_json=json_set(detail_json,'$.resolutionRunId',?)
+                    WHERE project_id=? AND contract_id=? AND status='open' AND origin IN ('worker_rejection', 'verification_blocker')
+                    AND CASE WHEN json_valid(detail_json) THEN json_extract(detail_json,'$.classification') END='infrastructure'`).run(runId, projectId, contractId);
             }
             if (!passed) {
                 recordWorkerRejection(verificationContext(), {
@@ -598,7 +598,7 @@ export async function verifyArtifact(
                 // controller may durably record its own indeterminate failure.
                 const controllerContext = { ...verificationContext(), deadline: undefined };
                 commitVerificationContext(controllerContext, () => recordVerificationBlocker(controllerContext,
-                    { expectedIdentity: expected, reason: error.message }, database), database);
+                    { expectedIdentity: expected, reason: error.message, errorCode: error.code }, database), database);
             } catch {}
             try {
                 commitVerificationContext({ ...verificationContext(), deadline: undefined }, () => {

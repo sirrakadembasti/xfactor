@@ -9,7 +9,7 @@ import path from 'path';
 import { readProjectState, writeProjectState, executeProjectTasks, getProjectDir, normalizeWorkflowState, computePlanHash } from '../engine/index.js';
 import { resolveGenerationResume } from '../engine/resumeStage.js';
 import { normalizeManagerPlan } from '../agents/schemas.js';
-import { loadOpenWorkerRepairBatch } from '../verification/workerFailures.js';
+import { INFRASTRUCTURE_REVERIFY, latestRunInfrastructureIssue, loadOpenWorkerRepairBatch } from '../verification/workerFailures.js';
 import { buildRecordedVerificationAnswer } from './managerStatusAnswer.js';
 import { createProject, deleteProject, assertVerifiedArtifactEvidence, syncProjectsWithDisk, getAllProjects, updateProject, getProjectsRoot, rehydrateProjectLogsFromDisk, getProject, appendProjectActionMessages } from '../projectRepository.js';
 import { acquireWorkflowLease, assertRepairPublicationClear, getActiveWorkflowAttempt, releaseWorkflowLease, revokeProjectWorkflowLeases } from '../workflowAttempts.js';
@@ -153,21 +153,26 @@ function withPlanScopeReview(state) {
         && resolveGenerationResume(state.workflow?.generationCompletion, base, computePlanHash(normalizeManagerPlan(JSON.parse(base.contract_json)))));
     state = { ...state, reverification: { available, contractId: base?.id || null, revision: base?.revision || null } };
     const latestRun = base && db.prepare('SELECT id,status FROM verification_runs WHERE project_id=? AND contract_id=? ORDER BY started_at DESC,rowid DESC LIMIT 1').get(state.id, base.id);
+    const infrastructureIssue = latestRun?.status === 'failed' && latestRunInfrastructureIssue({ projectId: state.id,
+        contractId: base.id, contractHash: base.contract_hash });
+    if (infrastructureIssue) state = { ...state, resumeBlocked: true };
     if (state.workflow?.controlledRepair?.proposal && state.workflow.controlledRepair.phase === 'proposed') {
         const repair = state.workflow.controlledRepair;
         state = { ...state, workflow: { ...state.workflow, controlledRepair: { ...repair,
-            stale: repair.proposal.contractId !== base?.id || repair.proposal.baselineRunId !== latestRun?.id
+            stale: Boolean(infrastructureIssue) || repair.proposal.contractId !== base?.id || repair.proposal.baselineRunId !== latestRun?.id
         } } };
     }
-    state = { ...state, repairPreparation: { available: available && !active && latestRun?.status === 'failed',
-        contractId: base?.id || null, revision: base?.revision || null, latestRunId: latestRun?.id || null } };
+    state = { ...state, repairPreparation: { available: available && !active && latestRun?.status === 'failed' && !infrastructureIssue,
+        contractId: base?.id || null, revision: base?.revision || null, latestRunId: latestRun?.id || null,
+        ...(infrastructureIssue ? { reason: INFRASTRUCTURE_REVERIFY } : {}) } };
     const latestArtifact = base && db.prepare('SELECT id,sha256,verification_run_id FROM artifacts WHERE project_id=? AND contract_id=? ORDER BY created_at DESC,rowid DESC LIMIT 1').get(state.id, base.id);
     const eligibility = inspectControlledSemanticReviewEligibility({ workflow: rawWorkflow, latestArtifact, latestRun,
         currentSourceHash: rawWorkflow.controlledRepair?.outputSourceHash, contractId: base?.id });
-    const reviewReady = available && ['paused', 'verification_failed'].includes(state.status) && !active;
+    const reviewReady = available && ['paused', 'verification_failed'].includes(state.status) && !active && !infrastructureIssue;
     state = { ...state, repairSemanticReview: { available: Boolean(reviewReady && eligibility.eligible),
         planHash: eligibility.planHash, remainingReviews: eligibility.remainingReviews,
-        reason: active ? 'Başka bir yürütme sürüyor.' : !reviewReady ? 'Aynı onaylı sözleşmede tamamlanmış üretim ve duraklatılmış süreç gerekli.' : eligibility.reason } };
+        reason: active ? 'Başka bir yürütme sürüyor.' : infrastructureIssue ? INFRASTRUCTURE_REVERIFY
+            : !reviewReady ? 'Aynı onaylı sözleşmede tamamlanmış üretim ve duraklatılmış süreç gerekli.' : eligibility.reason } };
     // A draft can wait while the project is paused on its approved contract; expose it in every status.
     state = { ...state, pendingContract: getPendingContractRevision(state.id) };
     if (state.status !== PROJECT_STATUS.PENDING_APPROVAL) return state;
@@ -335,7 +340,8 @@ export function buildManagerChatContext(state, projectDir) {
         controlledRepair,
         pendingScopeReview,
         verificationFailuresTruncated: verificationFailures.length === 40,
-        recoveryAction: actions?.repairPreparation?.available ? 'prepare_controlled_repair'
+        recoveryAction: actions?.repairPreparation?.reason ? 'reverify_infrastructure'
+            : actions?.repairPreparation?.available ? 'prepare_controlled_repair'
             : recoveryRevisionRequired(state) ? 'manager_revision' : 'resume_or_diagnose',
         report: projectDir && state?.status === 'completed' ? bounded(readChatReport(path.join(projectDir, 'RAPOR.md'))) : '',
         logs: (state?.id ? getProjectLogs(state.id) : []).slice(0, 15).map(log => ({
@@ -375,6 +381,7 @@ export function buildManagerChatSystemPrompt() {
 - Sohbette dosya değiştirdiğini veya kod yazdığını iddia etme. Revizyon yapılandırılmış plan ve kullanıcı onayı gerektirir.
 - pending_approval durumunda mevcut plan onay bekler. recoveryAction=manager_revision ise aynı sözleşmeyle Resume önerme; repairPreparation.available=true değilse ve kullanıcı yeni plan revizyonu istiyorsa approvedPlan kapsamını/fixture'larını koruyan tam plan JSON revizyonu hazırla. Salt düzeltme sözü ilerleme sağlamaz. approvedPlanTruncated=true ise eksik kapsamı tamamlamadan tam revizyon iddia etme. Diğer paused/verification_failed durumlarında hataya göre Devam Ettir seçeneğini açıkla. implementing/running yalnız devam eden üretimdir.
 - repairPreparation.available=true ise ekranda “Mevcut çalışmayı koruyan onarım önerisi hazırla” seçeneği vardır. Mevcut çalışmasını korumak isteyen kullanıcıyı bu seçeneğe yönlendir; normal taslak onayı veya baştan üretim önerme, yeni mimari plan JSON'u üretme. Bu seçenek yalnız yapılacak sınırlı değişiklikleri listeler; dosyaları onarmaz, üretimi başlatmaz ve teslimi onaylamaz. controlledRepair.phase=proposed ve applied=false ise öneri henüz uygulanmamıştır. Yürütme için ayrı onarım aksiyonu gerekir; bu aksiyon arayüzde yoksa başlamış gibi konuşma veya varmış gibi düğme uydurma. Kullanıcıya teknik komut veya dosya değişikliği yaptırma.
+- recoveryAction=reverify_infrastructure ise son doğrulama altyapı kesintisiyle durmuştur. Yalnız Yeniden Doğrula işlemini açıkla. Eski bulguları güncel kaynak değişikliği gerekçesi olarak kullanma.
 - reverification.available=true ise altyapı değişikliği sonrasında mevcut üretimi koruyarak yeni kanıt almak için Yalnız Yeniden Doğrula eylemi vardır. Bu yol yeni taslağı onaylamaz, Coder/Director çalıştırmaz ve teslimi tek başına onaylamaz. Kullanıcı üretimi korumak istediğinde tekrar plan üretme. Yeni plan onayının görev önbelleğini sıfırlayıp DAG üretimini yeniden çalıştırabileceğini açıkla; aynı kapsam korunması aynı kaynakların korunması garantisi değildir.
 - controlledRepair.stale=true ise eski öneriyi hazır veya uygulanabilir diye sunma. Sohbet geçmişindeki önerileri güncel öneri yerine kullanma; varsa güncel onarım önerisi hazırlama eylemini göster.
 - completed iddiası yalnız sunucunun makbuz ve doğrulanmış ZIP kanıtına dayanır; Tester ve rapor metni tek başına tamamlanma kanıtı değildir.
@@ -989,6 +996,10 @@ export function createProjectRouter({
                 code: 'WORKFLOW_APPROVAL_REQUIRED',
                 error: 'Devam etmeden önce mimari planı onaylayın. Kayıtlı onaylı sözleşme bulunamadı.'
             });
+            if (latestRunInfrastructureIssue({ projectId: id, contractId: approvedResumeContract.id,
+                contractHash: approvedResumeContract.contract_hash })) {
+                return res.status(409).json({ code: 'WORKER_INFRASTRUCTURE_REVERIFY', error: INFRASTRUCTURE_REVERIFY });
+            }
             if (recoveryRevisionRequired(state)) return res.status(409).json({
                 code: 'MANAGER_REVISION_REQUIRED',
                 error: workflowRecoveryAdvice('Worker repair requires Manager revision:')

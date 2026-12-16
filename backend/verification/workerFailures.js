@@ -93,17 +93,28 @@ export function isWorkerInfrastructureError(error) {
 export function workerInfrastructureMessage(error) {
     return `Worker altyapı hatası nedeniyle doğrulama tamamlanamadı (${bounded(error, 160).text.trim()}). Kaynaklar değiştirilmedi; Devam Ettir veya Yalnız Yeniden Doğrula ile yeniden deneyin.`;
 }
+export const INFRASTRUCTURE_REVERIFY = 'Son doğrulama altyapı kesintisiyle durdu. Yalnız Yeniden Doğrula ile tekrar deneyin.';
+
 export function summarizeWorkerRejection({ identity, terminalStatus, rawChecks, records, artifactManifest, acceptanceBlockers = [], infrastructureFailure = null }) {
     const findings = [], blockers = [...acceptanceBlockers], infrastructureBlockers = infrastructureFailure ? [infrastructureFailure] : [];
     if (!['failed', 'completed'].includes(terminalStatus)) blockers.push(`Worker terminal status ${terminalStatus}.`);
     const manifest = new Map(artifactManifest.map(file => [file.path, file]));
-    const infrastructureReported = Boolean(infrastructureFailure) || rawChecks.some(check => check.evidence?.classification === 'infrastructure');
+    const knownInfrastructure = new Set();
     for (const check of rawChecks) {
         if (['passed', 'PASS', 'skipped', 'NOT_APPLICABLE'].includes(check.status)) continue;
-        if (check.evidence?.classification === 'infrastructure') {
-            infrastructureBlockers.push(`${check.gateName || check.name}: ${bounded(check.reason, 512).text}`);
-            continue;
+        const gate = check.gateName || check.name;
+        if (gate === 'clean_install' && check.timedOut === true) {
+            infrastructureBlockers.push('clean_install: Bağımlılık kurulumu süre sınırını aştı.');
+            knownInfrastructure.add(gate);
+        } else if (check.evidence?.classification === 'infrastructure') {
+            infrastructureBlockers.push(`${gate}: ${bounded(check.reason, 512).text}`);
+            knownInfrastructure.add(gate);
         }
+    }
+    const infrastructureReported = infrastructureBlockers.length > 0;
+    for (const check of rawChecks) {
+        if (['passed', 'PASS', 'skipped', 'NOT_APPLICABLE'].includes(check.status)) continue;
+        if (knownInfrastructure.has(check.gateName || check.name)) continue;
         // Gates downstream of a blocked infrastructure gate are blocked by it, not by the product.
         if (infrastructureReported && /^blocked$/i.test(check.status)) continue;
         const parsed = parseTypecheckDiagnostics({ check, log: normalizeWorkerCheckLog(check), artifactPaths: [...manifest.keys()] });
@@ -115,7 +126,7 @@ export function summarizeWorkerRejection({ identity, terminalStatus, rawChecks, 
     }
     if (!findings.length && !infrastructureBlockers.length) blockers.push('No safely routable product findings.');
     for (const record of records || []) {
-        if (!['FAIL', 'BLOCKED'].includes(record.status) || record.gateName === 'typecheck') continue;
+        if (!['FAIL', 'BLOCKED'].includes(record.status) || record.gateName === 'typecheck' || knownInfrastructure.has(record.gateName)) continue;
         // An infrastructure outage blocks the infrastructure gate itself and every
         // gate that depends on it; those BLOCKED rows are consequences, not findings.
         if (infrastructureBlockers.length && record.status === 'BLOCKED') continue;
@@ -156,14 +167,19 @@ export function recordWorkerRejection(context, { identity, terminalStatus, artif
             identity.runId, detail.fingerprint, JSON.stringify(detail), context.attemptId ?? null, context.leaseOwner ?? null);
     }
 }
-export function recordVerificationBlocker(context, { expectedIdentity, reason }, database = db) {
+export function recordVerificationBlocker(context, { expectedIdentity, reason, errorCode }, database = db) {
     assertVerificationContext(context, database);
     const fingerprint = digest([context.contractId, context.contractHash, String(reason)]);
+    const runId = ['WORKER_JOB_DEADLINE', 'WORKER_REQUEST_TIMEOUT'].includes(errorCode) && expectedIdentity?.runId
+        ? database.prepare('SELECT id FROM verification_runs WHERE id=? AND project_id=? AND contract_id=?')
+            .get(expectedIdentity.runId, context.projectId, context.contractId)?.id ?? null : null;
     const detail = { version: 1, kind: 'verification_controller_blocker', authenticatedWorker: false,
-        contractHash: context.contractHash, expectedIdentity, reason: bounded(reason, 2048).text };
-    database.prepare(`INSERT INTO repair_issues (id,project_id,contract_id,fingerprint,severity,status,detail_json,attempt_id,lease_owner,origin)
-        VALUES (?,?,?,?,'high','open',?,?,?,'verification_blocker') ON CONFLICT(id) DO NOTHING`).run(`repair-worker-${fingerprint}`, context.projectId,
-        context.contractId, fingerprint, JSON.stringify(detail), context.attemptId ?? null, context.leaseOwner ?? null);
+        contractHash: context.contractHash, expectedIdentity, reason: bounded(reason, 2048).text,
+        ...(runId ? { classification: 'infrastructure', errorCode } : {}) };
+    const id = `repair-worker-${runId ? digest([fingerprint, runId]) : fingerprint}`;
+    database.prepare(`INSERT INTO repair_issues (id,project_id,contract_id,run_id,fingerprint,severity,status,detail_json,attempt_id,lease_owner,origin)
+        VALUES (?,?,?,?,?,'high','open',?,?,?,'verification_blocker') ON CONFLICT(id) DO NOTHING`).run(id, context.projectId,
+        context.contractId, runId, fingerprint, JSON.stringify(detail), context.attemptId ?? null, context.leaseOwner ?? null);
 }
 export function loadOpenWorkerRepairBatch({ projectId, contractId, contractHash }, database = db) {
     const issues = [], infrastructureIssues = [];
@@ -181,10 +197,23 @@ export function loadOpenWorkerRepairBatch({ projectId, contractId, contractHash 
             const run = database.prepare('SELECT * FROM verification_runs WHERE id=? AND project_id=? AND contract_id=?').get(row.run_id, projectId, contractId);
             valid &&= Boolean(artifact && run?.status === 'failed' && artifact.sha256 === detail.artifactSha256 && artifact.verification_run_id === row.run_id);
             if (detail.kind === 'worker_product_failure') valid &&= Boolean(database.prepare("SELECT id FROM verification_checks WHERE id=? AND contract_id=? AND run_id=? AND status='FAIL'").get(detail.checkId, contractId, row.run_id));
-        } else valid &&= detail.kind === 'verification_controller_blocker';
+        } else {
+            valid &&= detail.kind === 'verification_controller_blocker' && row.origin === 'verification_blocker';
+            if (detail.classification === 'infrastructure') valid &&= Boolean(row.run_id && row.run_id === detail.expectedIdentity?.runId
+                && ['WORKER_JOB_DEADLINE', 'WORKER_REQUEST_TIMEOUT'].includes(detail.errorCode));
+        }
         const entry = { ...row, detail: valid ? detail : { kind: 'worker_verification_blocker', reason: 'Malformed worker repair provenance.' } };
         // Validated infrastructure outages never need a Manager revision or a source repair.
         (valid && detail.classification === 'infrastructure' ? infrastructureIssues : issues).push(entry);
     }
     return { issues, infrastructureIssues, batchFingerprint: digest([...new Set(issues.map(row => row.fingerprint))].sort()) };
+}
+
+export function latestRunInfrastructureIssue(context, database = db) {
+    const { projectId, contractId } = context;
+    const run = database.prepare('SELECT id,status FROM verification_runs WHERE project_id=? AND contract_id=? ORDER BY started_at DESC,rowid DESC LIMIT 1').get(projectId, contractId);
+    if (run?.status !== 'failed') return null;
+    const batch = loadOpenWorkerRepairBatch(context, database);
+    if (batch.issues.some(issue => (issue.run_id ?? issue.detail.expectedIdentity?.runId) === run.id)) return null;
+    return batch.infrastructureIssues.find(issue => issue.run_id === run.id) ?? null;
 }

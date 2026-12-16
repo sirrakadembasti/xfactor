@@ -1,8 +1,9 @@
 // Status questions use persisted facts, never an LLM reconstruction of history.
 import { readLatestAttemptObservation } from '../verification/attemptObservation.js';
+import { INFRASTRUCTURE_REVERIFY, latestRunInfrastructureIssue } from '../verification/workerFailures.js';
 export function buildRecordedVerificationAnswer(state, database) {
     if (!['paused', 'verification_failed', 'pending_approval'].includes(state.status)) return null;
-    const contract = database.prepare("SELECT id FROM project_contracts WHERE project_id=? AND status='approved' ORDER BY revision DESC LIMIT 1").get(state.id);
+    const contract = database.prepare("SELECT id,contract_hash FROM project_contracts WHERE project_id=? AND status='approved' ORDER BY revision DESC LIMIT 1").get(state.id);
     if (!contract) return null;
     const run = database.prepare('SELECT id,status,started_at,ended_at FROM verification_runs WHERE project_id=? AND contract_id=? ORDER BY started_at DESC,rowid DESC LIMIT 1')
         .get(state.id, contract.id);
@@ -13,6 +14,8 @@ export function buildRecordedVerificationAnswer(state, database) {
     const attemptWhen = newerFailure ? new Date(attempt.endedAt || attempt.startedAt).toLocaleString('tr-TR', {
         timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
     }) : null;
+    if (!newerFailure && latestRunInfrastructureIssue({ projectId: state.id, contractId: contract.id,
+        contractHash: contract.contract_hash }, database)) return `Uygulama henüz teslim edilmedi. ${INFRASTRUCTURE_REVERIFY}`;
     const rows = database.prepare('SELECT gate_name,status,evidence_json FROM verification_checks WHERE run_id=?').all(run.id);
     const passed = new Set(rows.filter(row => row.status === 'PASS').map(row => row.gate_name));
     const failed = new Set(rows.filter(row => ['FAIL', 'BLOCKED'].includes(row.status)).map(row => row.gate_name));

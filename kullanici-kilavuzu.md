@@ -194,6 +194,8 @@ Bu altı LLM rolünden sonra **bağımsız execution worker** gerçek komutları
 
 Worker, çalışma zamanı kontrollerinden sonra başlattığı servisleri kapatır. Uygulamanın test komutu sonraki aşamada kendi servislerini açabilir. Docker Worker, kapsayıcı içindeki servis süreçlerini de denetler. Temizlik doğrulanamadığında uygulama test komutu bloke olur. Docker profilinde bu akış için güncel Worker imajını kullanın.
 
+Son doğrulama yalnız altyapı kesintisiyle durmuşsa sohbet **Yalnız Yeniden Doğrula** seçeneğini gösterir. Registry 502 yanıtı, bağımlılık kurulum süresinin dolması ve Docker erişim hatası kendi koşularında kayıtlıdır. Eski ürün hataları inceleme geçmişinde görülebilir. Açık altyapı kaydı, aynı sözleşmenin bağımsız doğrulaması başarıyla sonuçlandığında kapanır.
+
 ---
 
 ## 4. Uçtan Uca Kullanım Adımları (A'dan Z'ye)

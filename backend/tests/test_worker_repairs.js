@@ -190,7 +190,7 @@ await runAsyncTest('normal Resume routes real rejected compiler findings and com
         if (f.db.prepare('SELECT status FROM projects WHERE id=?').get(f.project.id)?.status !== 'completed') await deleteProject(f.project.id);
     }
 });
-await runAsyncTest('a Docker timeout that ran no command is recorded as one infrastructure record without Resume veto', async () => {
+await runAsyncTest('a Docker timeout is recorded against the latest artifact and prevents a new source proposal', async () => {
     const f = await fixture({ jobError: 'Docker operation timed out' });
     try {
         assert.match(f.rejectedRun.error, /^Worker altyapı hatası nedeniyle doğrulama tamamlanamadı \(Docker operation timed out\)/);
@@ -201,6 +201,10 @@ await runAsyncTest('a Docker timeout that ran no command is recorded as one infr
         assert.equal(issue.detail.classification, 'infrastructure');
         assert.match(issue.detail.reason, /Docker operation timed out/);
         assert.equal(f.batch.issues.some(item => item.detail.kind !== 'worker_product_failure'), false);
+        const { readControlledRepairContext } = await import('../engine/controlledRepairContext.js');
+        await assert.rejects(readControlledRepairContext(f.project.id, { readFiles: () => {
+            throw new Error('Source must not be read for a new proposal');
+        } }), error => error.code === 'WORKER_INFRASTRUCTURE_REVERIFY');
     } finally {
         await (await import('../projectRepository.js')).deleteProject(f.project.id);
     }
@@ -216,9 +220,11 @@ await runAsyncTest('an unrecognised worker job error keeps the strict ambiguous 
         await (await import('../projectRepository.js')).deleteProject(f.project.id);
     }
 });
-await runAsyncTest('registry outage is recorded as infrastructure, keeps Resume open and is resolved by the next run', async () => {
+await runAsyncTest('registry outage is recorded as infrastructure and is resolved by explicit reverification', async () => {
     const f = await fixture({ infrastructure: true });
-    const { executeProjectTasks } = await import('../engine/workflow.js');
+    const { collectArtifactFiles } = await import('../artifactInventory.js');
+    const { createProjectZip } = await import('../utils/archive.js');
+    const { verifyArtifact } = await import('../verification/artifactVerifier.js');
     try {
         assert.equal(f.batch.issues.length, 0);
         assert.equal(f.batch.infrastructureIssues.length, 1);
@@ -226,21 +232,24 @@ await runAsyncTest('registry outage is recorded as infrastructure, keeps Resume 
         assert.equal(issue.origin, 'worker_rejection');
         assert.equal(issue.detail.classification, 'infrastructure');
         assert.match(issue.detail.reason, /clean_install: .*E502/);
-        // Exact predicate behind POST /resume's MANAGER_REVISION_REQUIRED veto.
         assert.equal(f.batch.issues.some(item => item.detail.kind !== 'worker_product_failure'), false);
-        await executeProjectTasks(f.project.id, null, f.sourceFence.attemptId, f.sourceFence.leaseOwner, {
-            callAgent: async role => {
-                assert.ok(['reviewer', 'tester'].includes(role), `No source rewrite expected, got ${role}`);
-                return { approved: true, summary: 'Fresh static review', issues: [] };
-            },
-            createExecutionClient: () => ({ prepareDependencies: async () => ({ status: 'completed', result: { packageLockBase64: Buffer.from('{}').toString('base64') } }),
-                verifyArtifact: async identity => {
-                    assert.equal(f.db.prepare('SELECT status FROM repair_issues WHERE id=?').get(issue.id).status, 'resolved');
-                    return { ...identity, status: 'completed', result: { ...identity, checks: f.passingChecks() } };
-                } })
+        const files = await collectArtifactFiles(f.projectDir);
+        files.push({ path: 'package-lock.json', content: '{"lockfileVersion":3,"packages":{}}' });
+        const artifact = await createProjectZip(f.project.id, f.contract.id, files);
+        const identity = { ...f.identity, artifactId: artifact.id, inputSha256: artifact.sha256,
+            runId: `${f.identity.runId}-retry`, jobId: `${f.identity.jobId}-retry`, nonce: `${f.identity.nonce}-retry` };
+        const result = await verifyArtifact({ projectId: f.project.id, contractId: f.contract.id, artifactId: artifact.id }, {
+            runId: identity.runId, activeJob: identity, archiveBase64: (await f.fs.readFile(artifact.path)).toString('base64'),
+            attemptId: f.sourceFence.attemptId, leaseOwner: f.sourceFence.leaseOwner, preserveGenerationRecords: true,
+            executionClient: { verifyArtifact: async current => {
+                    assert.equal(f.db.prepare('SELECT status FROM repair_issues WHERE id=?').get(issue.id).status, 'open');
+                    return { ...current, status: 'completed', result: { ...current, checks: f.passingChecks() } };
+                } }
         });
-        const project = f.db.prepare('SELECT * FROM projects WHERE id=?').get(f.project.id);
-        assert.equal(project.status, 'completed', project.last_error);
+        assert.equal(result.status, 'verified', result.error);
+        const closed = f.db.prepare('SELECT status,detail_json FROM repair_issues WHERE id=?').get(issue.id);
+        assert.equal(closed.status, 'resolved');
+        assert.equal(JSON.parse(closed.detail_json).resolutionRunId, result.runId);
     } finally {
         if (f.db.prepare('SELECT status FROM projects WHERE id=?').get(f.project.id)?.status !== 'completed') await (await import('../projectRepository.js')).deleteProject(f.project.id);
     }

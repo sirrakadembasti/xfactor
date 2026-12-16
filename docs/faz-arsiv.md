@@ -678,6 +678,12 @@ Y24 kapsamında bağımsız doğrulama, uygulamanın test komutundan önce başl
 
 Gerçek Docker kapsayıcısında çalışma zamanı servisi kapatıldıktan sonra aynı 3001 portu yeniden açıldı. Windows ve Docker, aynı CommonJS testinin gerçek `tsx@4.21.0` ile TypeScript yardımcı dosyasını yüklediğini, iki Node alt sürecinin ayrı portlarda çalıştığını ve portların kapanıştan sonra yeniden açılabildiğini doğruladı. Fikstür bu deneme için hazırlandı. MiniMax ve MiMo profillerine 4.096 çıktı tokenı ve 90 saniye sınırıyla aynı sentetik yardımcı dosya görevi gönderildi. MiniMax HTTP 402, MiMo HTTP 401 döndürdü. Sağlayıcı erişimi açıldığında çıktıların sözdizimi, hedef dosya kapsamı ve davranışı yeniden ölçülecek.
 
+### Halka 63 — 16–17 Aralık: son altyapı kesintisi ve geçmiş onarım bulguları
+
+Y25 kapsamında yalnız altyapı hatası taşıyan son koşu, yeni kaynak onarımı hazırlama ve başlatma yollarını durdurur. Sohbet aynı onaylı sözleşmede **Yalnız Yeniden Doğrula** yolunu gösterir. Ürün hatası da kaydedilmişse koşu karma kalır. Yeni koşunun açılması eski altyapı kaydını kapatmaz. Kapanış, aynı sözleşmede başarılı bağımsız doğrulamayla birlikte yazılır. Worker istemcisi, art arda gelen `running` durumları dahil, işin mutlak süre sınırında sona erer.
+
+Canlı stok takip kayıtları salt okunur incelendi. `942a3ae4…` koşusunda yalnız Docker zaman aşımı, aynı paketin `6348bcba…` koşusunda gerçek uygulama testi başarısızlığı görüldü. `fc6249ab…` bağımlılık kurulumu süre sınırında durdu. **110** açık bulgunun sözleşme, koşu ve mevcut kaynak kanıtı eşleştirildi. Aynı sözleşme, parmak izi ve doğrulanabilen özetle eşleşen **30** tekrar satırı var. [Bulgu envanteri](y25-stok-bulgu-kaydi-2026-12-16.md)
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 

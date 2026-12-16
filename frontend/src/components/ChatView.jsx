@@ -30,6 +30,7 @@ export default function ChatView({
   const repairStale = projectState?.workflow?.controlledRepair?.stale === true;
 
   const canPrepareRepair = projectState?.repairPreparation?.available && handlePrepareRepair;
+  const repairUnavailableReason = projectState?.repairPreparation?.reason;
   const canReviewRepair = projectState?.repairSemanticReview?.available
     && projectState?.workflow?.controlledRepair?.phase === 'patched' && handleReviewRepair;
   const canReverify = projectState?.reverification?.available && handleReverify;
@@ -63,8 +64,9 @@ export default function ChatView({
     <div className="flex-1 min-h-0 min-w-0 flex flex-col bg-cream-100/60 overflow-hidden h-full">
       <div role="region" aria-label="Proje işlemleri" tabIndex={0}
         className="shrink-0 max-h-[45%] overflow-y-auto overscroll-contain empty:hidden focus-visible:outline-indigo-600">
-      {(canPrepareRepair || repairProposal || canReviewRepair || canReverify) && (
+      {(canPrepareRepair || repairProposal || canReviewRepair || canReverify || repairUnavailableReason) && (
       <section aria-label="Onarım ve doğrulama" className="mx-3 sm:mx-6 mt-3 p-3 bg-white border border-cream-300 rounded-xl text-xs space-y-2">
+        {repairUnavailableReason && <p role="status" className="text-amber-900">{repairUnavailableReason}</p>}
         <div className="grid gap-2 sm:grid-cols-2">
           {canPrepareRepair && <div>
             <button type="button" onClick={handlePrepareRepair} disabled={isThinking}
@@ -94,7 +96,9 @@ export default function ChatView({
             <strong>{target.path}</strong><p>{target.instructions}</p>
           </li>)}</ul>
           {!repairProposal.ready && <p role="alert" className="mt-2 text-amber-900">Kapsam bağlantısı eksik: {repairProposal.uncoveredRequirementIds.join(', ')}. Öneri başlatılamaz.</p>}
-          {repairStale && <p role="status" className="mt-2 text-amber-900">Bu öneri yeni kontrol sonrası güncelliğini yitirdi. Son sonuçlara göre yeni bir onarım önerisi hazırlayın; eski öneri başlatılamaz.</p>}
+          {repairStale && <p role="status" className="mt-2 text-amber-900">{repairUnavailableReason
+            ? 'Bu öneri önceki bir doğrulama koşusuna ait.'
+            : 'Bu öneri yeni kontrol sonrası güncelliğini yitirdi. Son sonuçlara göre yeni bir onarım önerisi hazırlayın; eski öneri başlatılamaz.'}</p>}
           {!repairStale && repairProposal.ready && projectState.workflow.controlledRepair.phase === 'proposed' && handleStartRepair
             && ['paused', 'verification_failed', 'pending_approval'].includes(projectState.status) && (
               <button type="button" onClick={handleStartRepair} disabled={isThinking} aria-describedby="repair-start-effect"
@@ -197,7 +201,7 @@ export default function ChatView({
         </details>
       )}
 
-      {(projectState?.resumeBlocked || requiresManagerRevision(projectState?.last_error)) && projectState?.status === 'paused' && (
+      {!repairUnavailableReason && (projectState?.resumeBlocked || requiresManagerRevision(projectState?.last_error)) && projectState?.status === 'paused' && (
         <div className="mx-6 mt-3 p-3.5 bg-amber-50 border border-amber-300 rounded-xl text-sm text-amber-950">
           Aynı planı yeniden sürdürmek açık onarım engelini gidermez. Mevcut çalışmayı korumak için önce Manager ile kontrol sonuçlarını değerlendirin. Yalnız Yeniden Doğrula kaynakları değiştirmeden yeni kontrol yapar; hataları onarmaz. Yeni bir plan revizyonunu onaylamak kaynakların yeniden üretilmesine yol açabilir; onaydan önce yapılacak değişiklikleri değerlendirin.
         </div>

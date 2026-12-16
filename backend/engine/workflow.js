@@ -67,7 +67,7 @@ import { collectArtifactFiles } from '../artifactInventory.js';
 import { fingerprintArtifactFiles, resolveDependencyResume, resolveGenerationResume } from './resumeStage.js';
 import { createExecutionClient } from '../executionClient.js';
 import { projectContractTasks } from '../contracts/taskProjection.js';
-import { loadOpenWorkerRepairBatch, recordVerificationBlocker } from '../verification/workerFailures.js';
+import { INFRASTRUCTURE_REVERIFY, latestRunInfrastructureIssue, loadOpenWorkerRepairBatch, recordVerificationBlocker } from '../verification/workerFailures.js';
 import { commitVerificationContext } from '../verification/verificationContext.js';
 import { closeInterruptedVerification } from '../repositories/verificationRepository.js';
 import { executeWorkerRepairs, readWorkerSnapshotSync } from './workerRepairs.js';
@@ -219,6 +219,10 @@ export async function executeProjectTasks(projectId, wsHub = null, attemptId = n
             throw new Error('Sınırlı onarım önerisi bu yürütme için yetkilendirilmemiş veya değişmiş.');
         }
         state.plan = normalizeManagerPlan(JSON.parse(approvedResumeContract.contract_json));
+        if (!verificationOnly && latestRunInfrastructureIssue({ projectId, contractId: approvedResumeContract.id,
+            contractHash: approvedResumeContract.contract_hash })) {
+            throw Object.assign(new Error(INFRASTRUCTURE_REVERIFY), { code: 'WORKER_INFRASTRUCTURE_REVERIFY' });
+        }
         if (verificationOnly && !resolveGenerationResume(state.workflow.generationCompletion, approvedResumeContract, computePlanHash(state.plan))) {
             throw new Error('Yalnız yeniden doğrulama için aynı onaylı sözleşmeye ait tamamlanmış üretim kaydı gereklidir.');
         }

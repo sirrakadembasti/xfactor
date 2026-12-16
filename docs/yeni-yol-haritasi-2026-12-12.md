@@ -164,6 +164,8 @@ Numara önceliği belirtir. Bağımsız işler birbirini beklemek zorunda değil
 
 **Y24 uygulama kaydı (16 Aralık):** Servis temizliği ve portun yeniden kullanımı gerçek Docker kapsayıcısında, TypeScript yardımcı dosyası Windows ve Docker’da doğrulandı. Eşit bütçeli model denemesi MiniMax HTTP 402 ve MiMo HTTP 401 ile durdu. Çıktı ölçümü sağlayıcı erişimine bağlı açık kabul maddesidir. [Faz arşivi](faz-arsiv.md#halka-62--16-aralık-çalışma-zamanı-ve-uygulama-testi-aşamalarının-ayrılması)
 
+**Y25 uygulama kaydı (16–17 Aralık):** Son altyapı kesintisi yalnız yeniden doğrulama yolunu açar. Süre sınırı Worker durum sorgularını da kapsar. Canlı stok takip geçmişindeki 110 açık satırın kapanış gerekçeleri ve 30 tekrarı kayda alındı. [Bulgu envanteri](y25-stok-bulgu-kaydi-2026-12-16.md)
+
 ### Önceki planla farklar
 
 - [17 Kasım §6–7](yol-haritasi-2026-11-17.md) ve CLAUDE.md §5 tarihsel dal durumunu taşıyor. PR #13 birleşti. Y1, Y4, Y7 ve kalp atışı değişikliklerinin kodu incelenen ana dalda mevcut. B-1’in eski engellerle birlikte kullanıcıya yansıması açık. Y4 baş ve kuyruğu koruyor, ortayı kaybedebiliyor.
