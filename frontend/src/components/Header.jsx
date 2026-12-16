@@ -16,7 +16,6 @@ export default function Header({
   viewMode,
   setViewMode,
   fetchProjectState,
-  handleApprove,
   handlePause,
   handleResume,
   handleDownloadProjectZip,
@@ -35,7 +34,7 @@ export default function Header({
   };
 
   return (
-    <div className="h-14 bg-cream-50 border-b border-cream-300 px-6 flex items-center justify-between shadow-sm z-10">
+    <div className="shrink-0 bg-cream-50 border-b border-cream-300 px-3 sm:px-6 py-2 flex flex-col xl:flex-row xl:items-center justify-between gap-2 shadow-sm z-10">
       <div className="flex items-center gap-3 min-w-0">
         <h2 className="font-bold text-base text-gray-900 truncate">{projectState.title}</h2>
         <div>{projectState.executionMode === 'verification_only'
@@ -58,9 +57,9 @@ export default function Header({
       </div>
 
       {/* Action Buttons in Header */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 min-w-0 overflow-x-auto py-0.5 whitespace-nowrap">
         {/* View Mode Switcher (Sohbet / DAG Grafiği / Canlı Loglar) */}
-        <div className="flex bg-cream-200/60 p-0.5 rounded-lg border border-cream-300 mr-2">
+        <div className="flex shrink-0 bg-cream-200/60 p-0.5 rounded-lg border border-cream-300 mr-2">
           <button
             onClick={() => {
               selectView('chat');
@@ -98,14 +97,13 @@ export default function Header({
           </button>
         </div>
         {/* Pending Approval Button */}
-        {viewMode !== 'dashboard' && projectState.status === 'pending_approval' && (
+        {['flow', 'logs'].includes(viewMode) && projectState.status === 'pending_approval' && (
           <button
-            onClick={handleApprove}
-            disabled={projectState.planScopeReview?.valid === false}
-            title={projectState.planScopeReview?.valid === false ? 'Önce Manager ile onaylı kapsamı tamamlayın.' : undefined}
+            type="button"
+            onClick={() => selectView('chat')}
             className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-lg flex items-center gap-1.5 text-xs font-bold shadow-sm transition"
           >
-            <Play size={14} /> Planı Onayla ve Başlat
+            <Play size={14} /> Planı ve onay etkilerini incele
           </button>
         )}
 

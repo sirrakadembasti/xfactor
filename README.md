@@ -145,6 +145,8 @@ Duraklatılmış projede **Mevcut çalışmayı koruyan onarım önerisi hazırl
 
 **Sınırlı onarımda orta seviye model desteği:** Kurala uymayan öneri, ret nedenleriyle modele en çok iki kez geri gönderilir. Coder çıktıları ayrıştırılır ve tüm onaylı hedefler için hazırlanır. TypeScript projelerinde yayımlama öncesi Worker sondası (`typecheck_artifact`, `tsc --noEmit`) hataları Coder'a bir kez geri verir. Kesilen yayımlama yalnız kayıtlı çıktı özeti hâlâ eşleşen dosyaları başlangıç hâline döndürür. Yayımlanan paket için yeni bağımsız inceleme ve doğrulama gerekir. Uzun onarım geçmişi doğrulanmış bir kontrol noktasında toplanır.
 
+Sohbette onarım, inceleme ve yeniden doğrulama seçenekleri mesaj geçmişinin dışında yer alır. Onay etkileri sohbet kartında gösterilir. DAG ve Log sekmelerindeki onay kısayolu bu karta götürür.
+
 **17 Kasım 2026 durumu:** Stok-takip, sözleşme 3 altında `paused`; sözleşme 4 taslağı reddedildi ve teslim edilmedi. Kaynağı en son doğrulayan koşu `76dccdd0` idi (83 PASS, 4 FAIL, 3 BLOCKED; servisler, smoke ve tarayıcı kapıları geçti, uygulamanın test süitinde iki tarayıcı testi kaldı). Ondan sonraki koşular kaynağı sınamadı veya kapanmadı:
 - `7aea86b1` (05:42 UTC): `tests/test-helper.ts(249,54) TS2345` ile typecheck ve build başarısız.
 - `a0e40be7` (06:21 UTC): `npm ci` sırasında registry proxy'si 502 verdi; kaynak hiç sınanmadı. Bu hata türü artık bir kez yeniden deneniyor ve "Manager revizyonu" kilidi açmıyor (bkz. "Geçici ağ/registry hatası").

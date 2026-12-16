@@ -17,9 +17,7 @@ export default function ChatView({
   setViewMode,
   isThinking = false
 }) {
-  const messagesEndRef = useRef(null);
   const scrollContainerRef = useRef(null);
-  const isInitialMount = useRef(true);
   const [copiedIndex, setCopiedIndex] = useState(null);
 
   const chatHistory = projectState?.chatHistory || [];
@@ -31,18 +29,15 @@ export default function ChatView({
   const repairProposal = projectState?.workflow?.controlledRepair?.proposal;
   const repairStale = projectState?.workflow?.controlledRepair?.stale === true;
 
-  // Sekme açıldığında anında (animasyonsuz) en altta başla, sadece yeni mesaj gelince smooth kaydır
+  const canPrepareRepair = projectState?.repairPreparation?.available && handlePrepareRepair;
+  const canReviewRepair = projectState?.repairSemanticReview?.available
+    && projectState?.workflow?.controlledRepair?.phase === 'patched' && handleReviewRepair;
+  const canReverify = projectState?.reverification?.available && handleReverify;
+
   useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      if (scrollContainerRef.current) {
-        scrollContainerRef.current.scrollTop = scrollContainerRef.current.scrollHeight;
-      }
-      messagesEndRef.current?.scrollIntoView({ behavior: 'auto' });
-    } else {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [historyLength, lastMessageText, isThinking]);
+    const messages = scrollContainerRef.current;
+    if (messages) messages.scrollTop = messages.scrollHeight;
+  }, [projectState?.id, historyLength, lastMessageText, isThinking]);
 
   const handleCopy = (text, index) => {
     if (!text) return;
@@ -65,17 +60,33 @@ export default function ChatView({
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-cream-100/60 overflow-hidden h-full">
-      {/* ÜST SABİT BİLDİRİM VE AKSİYON ŞERİDİ */}
-      {projectState?.repairPreparation?.available && handlePrepareRepair && (
-        <div className="mx-6 mt-3 p-3 bg-amber-50 border border-amber-200 rounded-xl shrink-0 text-xs">
-          <p>Mevcut çalışmayı koruyarak eksikleri gidermek için önce değişecek dosyaları ve yapılacak işleri gösteren bir öneri hazırlayın. Bu adım kaynakları değiştirmez ve yeni taslağı onaylamaz.</p>
-          <button type="button" onClick={handlePrepareRepair} disabled={isThinking}
-            className="mt-2 px-3 py-2 rounded-lg bg-amber-800 text-white font-semibold disabled:opacity-50">Mevcut çalışmayı koruyan onarım önerisi hazırla</button>
+    <div className="flex-1 min-h-0 min-w-0 flex flex-col bg-cream-100/60 overflow-hidden h-full">
+      <div role="region" aria-label="Proje işlemleri" tabIndex={0}
+        className="shrink-0 max-h-[45%] overflow-y-auto overscroll-contain empty:hidden focus-visible:outline-indigo-600">
+      {(canPrepareRepair || repairProposal || canReviewRepair || canReverify) && (
+      <section aria-label="Onarım ve doğrulama" className="mx-3 sm:mx-6 mt-3 p-3 bg-white border border-cream-300 rounded-xl text-xs space-y-2">
+        <div className="grid gap-2 sm:grid-cols-2">
+          {canPrepareRepair && <div>
+            <button type="button" onClick={handlePrepareRepair} disabled={isThinking}
+              aria-describedby="repair-prepare-effect"
+              className="text-left px-3 py-2 rounded-lg bg-amber-800 text-white font-semibold disabled:opacity-50">Mevcut çalışmayı koruyan onarım önerisi hazırla</button>
+            <p id="repair-prepare-effect" className="mt-1 text-stone-700">Yalnız hedefleri ve gerekçeleri listeler.</p>
+          </div>}
+          {canReviewRepair && <div>
+            <button type="button" onClick={handleReviewRepair} disabled={isThinking}
+              aria-describedby="repair-review-effect"
+              className="text-left px-3 py-2 rounded-lg bg-amber-800 text-white font-semibold disabled:opacity-50">Mevcut düzeltmeleri incele ve yeniden kontrol et</button>
+            <p id="repair-review-effect" className="mt-1 text-stone-700">Mevcut dosyalar korunur. İnceleme ve yeni bağımsız kontroller çalışır.</p>
+          </div>}
+          {canReverify && <div>
+            <button type="button" onClick={handleReverify} disabled={isThinking}
+              aria-describedby="reverify-effect"
+              className="px-3 py-2 rounded-lg bg-sky-700 text-white font-semibold disabled:opacity-50">Yalnız Yeniden Doğrula</button>
+            <p id="reverify-effect" className="mt-1 text-stone-700">Onaylı sözleşme {projectState.reverification.revision} ile yalnız Worker doğrulaması yapar. Kaynaklar, görevler ve kontrol noktaları korunur.</p>
+          </div>}
         </div>
-      )}
       {repairProposal && (
-        <details open className="mx-6 mt-3 p-3 bg-white border border-amber-200 rounded-xl shrink-0 text-xs max-h-64 overflow-y-auto">
+        <details className="p-2 border border-amber-200 rounded-lg">
           <summary className="font-semibold cursor-pointer">{projectState.workflow.controlledRepair.phase === 'proposed' ? 'Sınırlı onarım önerisi — henüz uygulanmadı'
             : projectState.workflow.controlledRepair.phase === 'patched' ? 'Sınırlı kaynak onarımı — kontrol sonuçlarını inceleyin' : 'Sınırlı onarım süreci'}</summary>
           <p className="mt-2">{repairProposal.summary}</p>
@@ -86,28 +97,16 @@ export default function ChatView({
           {repairStale && <p role="status" className="mt-2 text-amber-900">Bu öneri yeni kontrol sonrası güncelliğini yitirdi. Son sonuçlara göre yeni bir onarım önerisi hazırlayın; eski öneri başlatılamaz.</p>}
           {!repairStale && repairProposal.ready && projectState.workflow.controlledRepair.phase === 'proposed' && handleStartRepair
             && ['paused', 'verification_failed', 'pending_approval'].includes(projectState.status) && (
-              <button type="button" onClick={handleStartRepair} disabled={isThinking}
+              <button type="button" onClick={handleStartRepair} disabled={isThinking} aria-describedby="repair-start-effect"
                 className="mt-3 px-3 py-2 rounded-lg bg-amber-800 text-white font-semibold disabled:opacity-50">Listelenen dosyaları onar ve yeniden kontrol et</button>
             )}
+          {!repairStale && repairProposal.ready && projectState.workflow.controlledRepair.phase === 'proposed' && <p id="repair-start-effect" className="mt-1 text-stone-700">Onaylanan hedeflere yazar ve ardından kontrolleri çalıştırır.</p>}
         </details>
       )}
-      {projectState?.repairSemanticReview?.available
-        && projectState?.workflow?.controlledRepair?.phase === 'patched' && handleReviewRepair && (
-        <div className="mx-6 mt-3 p-3 bg-amber-50 border border-amber-200 rounded-xl shrink-0 text-xs">
-          <p>Mevcut dosyalar korunur. Düzeltmeler incelenir ve yeni bağımsız kontroller çalışır. Teslim sonucu ayrıca belirlenir.</p>
-          <button type="button" onClick={handleReviewRepair} disabled={isThinking}
-            className="mt-2 px-3 py-2 rounded-lg bg-amber-800 text-white font-semibold disabled:opacity-50">Mevcut düzeltmeleri incele ve yeniden kontrol et</button>
-        </div>
-      )}
-      {projectState?.reverification?.available && handleReverify && (
-        <div className="mx-6 mt-3 p-3 bg-sky-50 border border-sky-200 rounded-xl shrink-0 text-xs">
-          <p>Onaylı sözleşme {projectState.reverification.revision} ile yeni worker doğrulaması çalışır. Kaynakları, görevleri ve checkpoint kayıtlarını değiştirmez; yeni taslağı onaylamaz. Teslim kabulü ayrı değerlendirilir.</p>
-          <button type="button" onClick={handleReverify} disabled={isThinking}
-            className="mt-2 px-3 py-2 rounded-lg bg-sky-700 text-white font-semibold disabled:opacity-50">Yalnız Yeniden Doğrula</button>
-        </div>
+      </section>
       )}
       {projectState?.status === 'pending_approval' && (
-        <div className="mx-6 mt-3 mb-1 p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl flex items-center justify-between shadow-sm shrink-0">
+        <div className="mx-3 sm:mx-6 mt-3 mb-1 p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl flex flex-wrap items-center justify-between gap-2 shadow-sm shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Play size={16} />
@@ -116,10 +115,10 @@ export default function ChatView({
               <h4 className="font-bold text-emerald-950 text-xs flex items-center gap-1.5">
                 {scopeBlocked ? 'Planın onaylı kapsamında eksik veya değişiklik var' : 'Mimari Plan Hazırlandı — Onayınız Bekleniyor'}
               </h4>
-              <p className="text-emerald-700 text-[11px] mt-0.5">
+              <p id="plan-approve-effect" className="text-emerald-700 text-[11px] mt-0.5">
                 {scopeBlocked ? 'Önce Manager ile aşağıdaki zorunlu gereksinimleri tamamlayın. Üretim başlatılamaz.'
                   : projectState?.reverification?.available ? 'Yeni plan onayı görev önbelleğini yeniler ve kaynakları yeniden üretebilir. Mevcut üretimi korumak için Yalnız Yeniden Doğrula seçeneğini kullanın.'
-                    : 'Plan doğrulandı. Düğmeyle veya “varsayımlarla devam et” yazarak üretimi başlatabilirsiniz.'}
+                    : 'Onay üretimi başlatır. Daha önce üretilmiş kaynaklar varsa yeniden üretilebilir.'}
               </p>
             </div>
           </div>
@@ -131,8 +130,10 @@ export default function ChatView({
               </button>
             )}
             <button
+              type="button"
+              aria-describedby="plan-approve-effect"
               onClick={handleApprove}
-              disabled={scopeBlocked}
+              disabled={scopeBlocked || isThinking}
               className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg font-bold text-xs shadow-sm flex items-center gap-2 transition shrink-0 cursor-pointer"
             >
               <Play size={14} /> Planı Onayla ve Başlat
@@ -233,8 +234,9 @@ export default function ChatView({
         </div>
       )}
 
-      {/* SOHBET MESAJ LİSTESİ */}
-      <div ref={scrollContainerRef} className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+      </div>
+      <div ref={scrollContainerRef} role="region" aria-label="Sohbet geçmişi" tabIndex={0}
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 sm:px-6 py-4 space-y-4 focus-visible:outline-indigo-600">
         {chatHistory.length === 0 && !isThinking && (
           <div className="flex gap-3 justify-start">
             <div className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm mt-1 text-xs">
@@ -367,7 +369,6 @@ export default function ChatView({
           </div>
         )}
 
-        <div ref={messagesEndRef} />
       </div>
 
       {/* SOHBET GİRİŞ ALANI (FLOATING ELEVATED CARD CHAT INPUT) */}
@@ -376,6 +377,7 @@ export default function ChatView({
           <div className="bg-cream-50 border border-cream-300 rounded-2xl shadow-lg p-2.5 px-3.5 transition-all duration-200 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20">
             <div className="flex flex-col gap-2">
               <textarea
+                aria-label="Manager mesajı"
                 value={chatInput}
                 onChange={e => setChatInput(e.target.value)}
                 onKeyDown={handleKeyDown}

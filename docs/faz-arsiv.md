@@ -668,6 +668,10 @@ Y22 kapsamında onaylanan hedefler yazımdan önce hazırlanır. Sonraki hedef, 
 
 Canlı veritabanı kontrolünde `stok-takip-1` duraklatılmıştı. Başarılı doğrulama koşusu ve teslim makbuzu yoktu. Y22 denemeleri izole test projelerinde yürütüldü.
 
+### Halka 61 — 12 Aralık: sohbet ve onarım işlemlerine klavye erişimi
+
+Y23 ile sohbet geçmişi yalnız kendi alanında kayar. Onarım ve doğrulama seçenekleri açıklamalarıyla birlikte ayrı bölümdedir ve önceki hedef listesi katlanır. Dar görünümde proje listesi klavyeyle açılıp kapanabilir. Taslak metin proje kimliğine bağlıdır. DAG ve Log kısayolu onay etkilerinin bulunduğu sohbet kartına gider. Onay isteği hata döndürürse mevcut DAG ve günlük geçmişi korunur. Önceki düzeltmelerin yeniden incelemesi yeni kaynak yazımı sayılmaz ve sonuç mesajı kaynak yazım sayısını bildirir.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 

@@ -697,7 +697,7 @@
       "group": "frontend",
       "file": "frontend/src/App.jsx",
       "description": "React 18 ana panel koordinatörü ve WebSocket canlı istemcisi",
-      "val": 29.5,
+      "val": 30,
       "provenance": "curated"
     },
     {
@@ -3748,6 +3748,16 @@
       "file": "docs/yol-haritasi-2026-11-17.md",
       "description": "",
       "val": 1,
+      "provenance": "ast"
+    },
+    {
+      "id": "e2e/chat-recovery.spec.js",
+      "label": "chat-recovery.spec.js",
+      "type": "SourceFile",
+      "group": "tests",
+      "file": "e2e/chat-recovery.spec.js",
+      "description": "",
+      "val": 2.5,
       "provenance": "ast"
     },
     {
@@ -10663,7 +10673,7 @@
       "line": 34
     },
     {
-      "id": "backend/engine/stages/acceptanceStage.js#Method:executionClient.onProgress@93",
+      "id": "backend/engine/stages/acceptanceStage.js#Method:executionClient.onProgress@97",
       "label": "executionClient.onProgress",
       "type": "Method",
       "group": "engine",
@@ -10671,10 +10681,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 93
+      "line": 97
     },
     {
-      "id": "backend/engine/stages/acceptanceStage.js#Method:workerReservation.persistWorkflow@100",
+      "id": "backend/engine/stages/acceptanceStage.js#Method:workerReservation.persistWorkflow@104",
       "label": "workerReservation.persistWorkflow",
       "type": "Method",
       "group": "engine",
@@ -10682,10 +10692,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 100
+      "line": 104
     },
     {
-      "id": "backend/engine/stages/acceptanceStage.js#Method:persistWorkflow@182",
+      "id": "backend/engine/stages/acceptanceStage.js#Method:persistWorkflow@186",
       "label": "persistWorkflow",
       "type": "Method",
       "group": "engine",
@@ -10693,10 +10703,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 182
+      "line": 186
     },
     {
-      "id": "backend/engine/stages/acceptanceStage.js#Method:completion.assertSemanticEvidence@252",
+      "id": "backend/engine/stages/acceptanceStage.js#Method:completion.assertSemanticEvidence@256",
       "label": "completion.assertSemanticEvidence",
       "type": "Method",
       "group": "engine",
@@ -10704,7 +10714,7 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 252
+      "line": 256
     },
     {
       "id": "backend/engine/stages/qualityStage.js#Function:runQualityStage@21",
@@ -17589,7 +17599,7 @@
       "line": 199
     },
     {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Method:callAgent@210",
+      "id": "backend/tests/test_controlled_repair_workflow.js#Method:callAgent@213",
       "label": "callAgent",
       "type": "Method",
       "group": "tests",
@@ -17597,10 +17607,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 210
+      "line": 213
     },
     {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Method:createExecutionClient@211",
+      "id": "backend/tests/test_controlled_repair_workflow.js#Method:createExecutionClient@214",
       "label": "createExecutionClient",
       "type": "Method",
       "group": "tests",
@@ -17608,10 +17618,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 211
+      "line": 214
     },
     {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Method:prepareDependencies@211",
+      "id": "backend/tests/test_controlled_repair_workflow.js#Method:prepareDependencies@214",
       "label": "prepareDependencies",
       "type": "Method",
       "group": "tests",
@@ -17619,10 +17629,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 211
+      "line": 214
     },
     {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Method:verifyArtifactAndProject@212",
+      "id": "backend/tests/test_controlled_repair_workflow.js#Method:verifyArtifactAndProject@215",
       "label": "verifyArtifactAndProject",
       "type": "Method",
       "group": "tests",
@@ -17630,55 +17640,11 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 212
+      "line": 215
     },
     {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Method:router.requireAuth@220",
+      "id": "backend/tests/test_controlled_repair_workflow.js#Method:router.requireAuth@223",
       "label": "router.requireAuth",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_controlled_repair_workflow.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 220
-    },
-    {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Method:router.projectAccess@220",
-      "label": "router.projectAccess",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_controlled_repair_workflow.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 220
-    },
-    {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Method:router.projectExecutor@221",
-      "label": "router.projectExecutor",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_controlled_repair_workflow.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 221
-    },
-    {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Function:request@222",
-      "label": "request",
-      "type": "Function",
-      "group": "tests",
-      "file": "backend/tests/test_controlled_repair_workflow.js",
-      "description": "",
-      "val": 2.5,
-      "provenance": "ast",
-      "line": 222
-    },
-    {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Method:req.get@223",
-      "label": "req.get",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_controlled_repair_workflow.js",
@@ -17688,19 +17654,19 @@
       "line": 223
     },
     {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Method:res.status@224",
-      "label": "res.status",
+      "id": "backend/tests/test_controlled_repair_workflow.js#Method:router.projectAccess@223",
+      "label": "router.projectAccess",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_controlled_repair_workflow.js",
       "description": "",
-      "val": 2,
+      "val": 1.5,
       "provenance": "ast",
-      "line": 224
+      "line": 223
     },
     {
-      "id": "backend/tests/test_controlled_repair_workflow.js#Method:res.json@224",
-      "label": "res.json",
+      "id": "backend/tests/test_controlled_repair_workflow.js#Method:router.projectExecutor@224",
+      "label": "router.projectExecutor",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_controlled_repair_workflow.js",
@@ -17708,6 +17674,50 @@
       "val": 1.5,
       "provenance": "ast",
       "line": 224
+    },
+    {
+      "id": "backend/tests/test_controlled_repair_workflow.js#Function:request@225",
+      "label": "request",
+      "type": "Function",
+      "group": "tests",
+      "file": "backend/tests/test_controlled_repair_workflow.js",
+      "description": "",
+      "val": 2.5,
+      "provenance": "ast",
+      "line": 225
+    },
+    {
+      "id": "backend/tests/test_controlled_repair_workflow.js#Method:req.get@226",
+      "label": "req.get",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_controlled_repair_workflow.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 226
+    },
+    {
+      "id": "backend/tests/test_controlled_repair_workflow.js#Method:res.status@227",
+      "label": "res.status",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_controlled_repair_workflow.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 227
+    },
+    {
+      "id": "backend/tests/test_controlled_repair_workflow.js#Method:res.json@227",
+      "label": "res.json",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_controlled_repair_workflow.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 227
     },
     {
       "id": "backend/tests/test_controlled_repairs.js#Method:result.assertCurrent@16",
@@ -31402,8 +31412,19 @@
       "group": "packages",
       "file": null,
       "description": "@playwright/test",
-      "val": 2.5,
+      "val": 3,
       "provenance": "ast"
+    },
+    {
+      "id": "e2e/chat-recovery.spec.js#Function:mockProjects@17",
+      "label": "mockProjects",
+      "type": "Function",
+      "group": "tests",
+      "file": "e2e/chat-recovery.spec.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 17
     },
     {
       "id": "e2e/production-operability.spec.js#Function:fail@31",
@@ -36766,7 +36787,18 @@
       "line": 27
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleNavigation@114",
+      "id": "frontend/src/App.jsx#Function:setChatInput@74",
+      "label": "setChatInput",
+      "type": "Function",
+      "group": "frontend",
+      "file": "frontend/src/App.jsx",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 74
+    },
+    {
+      "id": "frontend/src/App.jsx#Function:handleNavigation@119",
       "label": "handleNavigation",
       "type": "Function",
       "group": "frontend",
@@ -36774,10 +36806,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 114
+      "line": 119
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleOutsideClick@187",
+      "id": "frontend/src/App.jsx#Function:handleOutsideClick@193",
       "label": "handleOutsideClick",
       "type": "Function",
       "group": "frontend",
@@ -36785,10 +36817,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 187
+      "line": 193
     },
     {
-      "id": "frontend/src/App.jsx#Function:subscribeToActiveProject@347",
+      "id": "frontend/src/App.jsx#Function:subscribeToActiveProject@353",
       "label": "subscribeToActiveProject",
       "type": "Function",
       "group": "frontend",
@@ -36796,10 +36828,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 347
+      "line": 353
     },
     {
-      "id": "frontend/src/App.jsx#Function:connectWs@354",
+      "id": "frontend/src/App.jsx#Function:connectWs@360",
       "label": "connectWs",
       "type": "Function",
       "group": "frontend",
@@ -36807,10 +36839,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 354
+      "line": 360
     },
     {
-      "id": "frontend/src/App.jsx#Function:flushPendingLogs@377",
+      "id": "frontend/src/App.jsx#Function:flushPendingLogs@383",
       "label": "flushPendingLogs",
       "type": "Function",
       "group": "frontend",
@@ -36818,10 +36850,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 377
+      "line": 383
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleLogin@502",
+      "id": "frontend/src/App.jsx#Function:handleLogin@508",
       "label": "handleLogin",
       "type": "Function",
       "group": "frontend",
@@ -36829,10 +36861,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 502
+      "line": 508
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleLogout@526",
+      "id": "frontend/src/App.jsx#Function:handleLogout@532",
       "label": "handleLogout",
       "type": "Function",
       "group": "frontend",
@@ -36840,10 +36872,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 526
+      "line": 532
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleCreateProject@543",
+      "id": "frontend/src/App.jsx#Function:handleCreateProject@549",
       "label": "handleCreateProject",
       "type": "Function",
       "group": "frontend",
@@ -36851,10 +36883,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 543
+      "line": 549
     },
     {
-      "id": "frontend/src/App.jsx#Function:submitCreateProject@545",
+      "id": "frontend/src/App.jsx#Function:submitCreateProject@551",
       "label": "submitCreateProject",
       "type": "Function",
       "group": "frontend",
@@ -36862,10 +36894,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 545
+      "line": 551
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleTogglePin@557",
+      "id": "frontend/src/App.jsx#Function:handleTogglePin@563",
       "label": "handleTogglePin",
       "type": "Function",
       "group": "frontend",
@@ -36873,10 +36905,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 557
+      "line": 563
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleRenameProject@577",
+      "id": "frontend/src/App.jsx#Function:handleRenameProject@583",
       "label": "handleRenameProject",
       "type": "Function",
       "group": "frontend",
@@ -36884,10 +36916,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 577
+      "line": 583
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleDeleteProject@594",
+      "id": "frontend/src/App.jsx#Function:handleDeleteProject@600",
       "label": "handleDeleteProject",
       "type": "Function",
       "group": "frontend",
@@ -36895,10 +36927,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 594
+      "line": 600
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleDownloadProjectZip@610",
+      "id": "frontend/src/App.jsx#Function:handleDownloadProjectZip@616",
       "label": "handleDownloadProjectZip",
       "type": "Function",
       "group": "frontend",
@@ -36906,32 +36938,32 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 610
+      "line": 616
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleSendMessage@635",
+      "id": "frontend/src/App.jsx#Function:handleSendMessage@641",
       "label": "handleSendMessage",
       "type": "Function",
       "group": "frontend",
       "file": "frontend/src/App.jsx",
       "description": "",
-      "val": 2,
+      "val": 2.5,
       "provenance": "ast",
-      "line": 635
+      "line": 641
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleApprove@667",
+      "id": "frontend/src/App.jsx#Function:handleApprove@673",
       "label": "handleApprove",
       "type": "Function",
       "group": "frontend",
       "file": "frontend/src/App.jsx",
       "description": "",
-      "val": 3,
+      "val": 2.5,
       "provenance": "ast",
-      "line": 667
+      "line": 673
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleRejectDraft@691",
+      "id": "frontend/src/App.jsx#Function:handleRejectDraft@692",
       "label": "handleRejectDraft",
       "type": "Function",
       "group": "frontend",
@@ -36939,10 +36971,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 691
+      "line": 692
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleReverify@711",
+      "id": "frontend/src/App.jsx#Function:handleReverify@712",
       "label": "handleReverify",
       "type": "Function",
       "group": "frontend",
@@ -36950,10 +36982,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 711
+      "line": 712
     },
     {
-      "id": "frontend/src/App.jsx#Function:handlePrepareRepair@727",
+      "id": "frontend/src/App.jsx#Function:handlePrepareRepair@728",
       "label": "handlePrepareRepair",
       "type": "Function",
       "group": "frontend",
@@ -36961,10 +36993,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 727
+      "line": 728
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleStartRepair@743",
+      "id": "frontend/src/App.jsx#Function:handleStartRepair@744",
       "label": "handleStartRepair",
       "type": "Function",
       "group": "frontend",
@@ -36972,10 +37004,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 743
+      "line": 744
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleReviewRepair@757",
+      "id": "frontend/src/App.jsx#Function:handleReviewRepair@758",
       "label": "handleReviewRepair",
       "type": "Function",
       "group": "frontend",
@@ -36983,10 +37015,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 757
+      "line": 758
     },
     {
-      "id": "frontend/src/App.jsx#Function:isCurrentReview@765",
+      "id": "frontend/src/App.jsx#Function:isCurrentReview@766",
       "label": "isCurrentReview",
       "type": "Function",
       "group": "frontend",
@@ -36994,10 +37026,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 765
+      "line": 766
     },
     {
-      "id": "frontend/src/App.jsx#Function:handleResume@778",
+      "id": "frontend/src/App.jsx#Function:handleResume@779",
       "label": "handleResume",
       "type": "Function",
       "group": "frontend",
@@ -37005,10 +37037,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 778
+      "line": 779
     },
     {
-      "id": "frontend/src/App.jsx#Function:handlePause@796",
+      "id": "frontend/src/App.jsx#Function:handlePause@797",
       "label": "handlePause",
       "type": "Function",
       "group": "frontend",
@@ -37016,10 +37048,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 796
+      "line": 797
     },
     {
-      "id": "frontend/src/App.jsx#Function:getStatusBadge@813",
+      "id": "frontend/src/App.jsx#Function:getStatusBadge@814",
       "label": "getStatusBadge",
       "type": "Function",
       "group": "frontend",
@@ -37027,10 +37059,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 813
+      "line": 814
     },
     {
-      "id": "frontend/src/App.jsx#Function:getActionBadge@879",
+      "id": "frontend/src/App.jsx#Function:getActionBadge@880",
       "label": "getActionBadge",
       "type": "Function",
       "group": "frontend",
@@ -37038,7 +37070,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 879
+      "line": 880
     },
     {
       "id": "frontend/src/components/ChatView.jsx#Function:ChatView@5",
@@ -37052,7 +37084,7 @@
       "line": 5
     },
     {
-      "id": "frontend/src/components/ChatView.jsx#Function:handleCopy@47",
+      "id": "frontend/src/components/ChatView.jsx#Function:handleCopy@42",
       "label": "handleCopy",
       "type": "Function",
       "group": "frontend",
@@ -37060,10 +37092,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 47
+      "line": 42
     },
     {
-      "id": "frontend/src/components/ChatView.jsx#Function:handleKeyDown@58",
+      "id": "frontend/src/components/ChatView.jsx#Function:handleKeyDown@53",
       "label": "handleKeyDown",
       "type": "Function",
       "group": "frontend",
@@ -37071,7 +37103,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 58
+      "line": 53
     },
     {
       "id": "frontend/src/components/ConnectionStatus.jsx#Function:ConnectionStatus@21",
@@ -37294,7 +37326,7 @@
       "line": 13
     },
     {
-      "id": "frontend/src/components/Header.jsx#Function:selectView@31",
+      "id": "frontend/src/components/Header.jsx#Function:selectView@30",
       "label": "selectView",
       "type": "Function",
       "group": "frontend",
@@ -37302,7 +37334,7 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 31
+      "line": 30
     },
     {
       "id": "frontend/src/components/LoginView.jsx#Function:LoginView@2",
@@ -37831,7 +37863,7 @@
       "line": 27
     },
     {
-      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@102",
+      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@104",
       "label": "TestWebSocket",
       "type": "Class",
       "group": "tests",
@@ -37839,10 +37871,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 102
+      "line": 104
     },
     {
-      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@106",
+      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@108",
       "label": "TestWebSocket.close",
       "type": "Method",
       "group": "tests",
@@ -37850,10 +37882,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 106
+      "line": 108
     },
     {
-      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@107",
+      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@109",
       "label": "TestWebSocket.send",
       "type": "Method",
       "group": "tests",
@@ -37861,10 +37893,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 107
+      "line": 109
     },
     {
-      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Function:setupStatusProject@124",
+      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Function:setupStatusProject@126",
       "label": "setupStatusProject",
       "type": "Function",
       "group": "tests",
@@ -37872,10 +37904,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 124
+      "line": 126
     },
     {
-      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:close@128",
+      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:close@130",
       "label": "close",
       "type": "Method",
       "group": "tests",
@@ -37883,10 +37915,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 128
+      "line": 130
     },
     {
-      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:send@129",
+      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:send@131",
       "label": "send",
       "type": "Method",
       "group": "tests",
@@ -37894,10 +37926,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 129
+      "line": 131
     },
     {
-      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@194",
+      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@196",
       "label": "TestWebSocket",
       "type": "Class",
       "group": "tests",
@@ -37905,10 +37937,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 194
+      "line": 196
     },
     {
-      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@198",
+      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@200",
       "label": "TestWebSocket.close",
       "type": "Method",
       "group": "tests",
@@ -37916,10 +37948,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 198
+      "line": 200
     },
     {
-      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@199",
+      "id": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@201",
       "label": "TestWebSocket.send",
       "type": "Method",
       "group": "tests",
@@ -37927,7 +37959,7 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 199
+      "line": 201
     },
     {
       "id": "frontend/src/components/__tests__/P9ProjectIsolation.test.jsx#Function:deferred@21",
@@ -39044,7 +39076,7 @@
       "group": "frontend",
       "file": "frontend/src/utils/dagLayout.js",
       "description": "",
-      "val": 4,
+      "val": 3.5,
       "provenance": "ast",
       "line": 193
     },
@@ -51536,42 +51568,42 @@
     },
     {
       "source": "backend/engine/stages/acceptanceStage.js",
-      "target": "backend/engine/stages/acceptanceStage.js#Method:executionClient.onProgress@93",
+      "target": "backend/engine/stages/acceptanceStage.js#Method:executionClient.onProgress@97",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 93
+        "line": 97
       }
     },
     {
       "source": "backend/engine/stages/acceptanceStage.js",
-      "target": "backend/engine/stages/acceptanceStage.js#Method:workerReservation.persistWorkflow@100",
+      "target": "backend/engine/stages/acceptanceStage.js#Method:workerReservation.persistWorkflow@104",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 100
+        "line": 104
       }
     },
     {
       "source": "backend/engine/stages/acceptanceStage.js",
-      "target": "backend/engine/stages/acceptanceStage.js#Method:persistWorkflow@182",
+      "target": "backend/engine/stages/acceptanceStage.js#Method:persistWorkflow@186",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 182
+        "line": 186
       }
     },
     {
       "source": "backend/engine/stages/acceptanceStage.js",
-      "target": "backend/engine/stages/acceptanceStage.js#Method:completion.assertSemanticEvidence@252",
+      "target": "backend/engine/stages/acceptanceStage.js#Method:completion.assertSemanticEvidence@256",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 252
+        "line": 256
       }
     },
     {
@@ -62276,87 +62308,47 @@
     },
     {
       "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:callAgent@210",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:callAgent@213",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 210
+        "line": 213
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:createExecutionClient@211",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:createExecutionClient@214",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 211
+        "line": 214
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:prepareDependencies@211",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:prepareDependencies@214",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 211
+        "line": 214
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:verifyArtifactAndProject@212",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:verifyArtifactAndProject@215",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 212
+        "line": 215
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:router.requireAuth@220",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 220
-      }
-    },
-    {
-      "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:router.projectAccess@220",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 220
-      }
-    },
-    {
-      "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:router.projectExecutor@221",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 221
-      }
-    },
-    {
-      "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Function:request@222",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 222
-      }
-    },
-    {
-      "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:req.get@223",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:router.requireAuth@223",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -62366,7 +62358,17 @@
     },
     {
       "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:res.status@224",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:router.projectAccess@223",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_controlled_repair_workflow.js",
+        "line": 223
+      }
+    },
+    {
+      "source": "backend/tests/test_controlled_repair_workflow.js",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:router.projectExecutor@224",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -62376,12 +62378,42 @@
     },
     {
       "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:res.json@224",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Function:request@225",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 224
+        "line": 225
+      }
+    },
+    {
+      "source": "backend/tests/test_controlled_repair_workflow.js",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:req.get@226",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_controlled_repair_workflow.js",
+        "line": 226
+      }
+    },
+    {
+      "source": "backend/tests/test_controlled_repair_workflow.js",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:res.status@227",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_controlled_repair_workflow.js",
+        "line": 227
+      }
+    },
+    {
+      "source": "backend/tests/test_controlled_repair_workflow.js",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:res.json@227",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_controlled_repair_workflow.js",
+        "line": 227
       }
     },
     {
@@ -86035,6 +86067,26 @@
       }
     },
     {
+      "source": "e2e/chat-recovery.spec.js",
+      "target": "package:@playwright/test",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "e2e/chat-recovery.spec.js",
+        "line": 1
+      }
+    },
+    {
+      "source": "e2e/chat-recovery.spec.js",
+      "target": "e2e/chat-recovery.spec.js#Function:mockProjects@17",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "e2e/chat-recovery.spec.js",
+        "line": 17
+      }
+    },
+    {
       "source": "e2e/dashboard.spec.js",
       "target": "package:@playwright/test",
       "label": "imports_package",
@@ -93876,252 +93928,262 @@
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleNavigation@114",
+      "target": "frontend/src/App.jsx#Function:setChatInput@74",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 114
+        "line": 74
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleOutsideClick@187",
+      "target": "frontend/src/App.jsx#Function:handleNavigation@119",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 187
+        "line": 119
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:subscribeToActiveProject@347",
+      "target": "frontend/src/App.jsx#Function:handleOutsideClick@193",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 347
+        "line": 193
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:connectWs@354",
+      "target": "frontend/src/App.jsx#Function:subscribeToActiveProject@353",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 354
+        "line": 353
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:flushPendingLogs@377",
+      "target": "frontend/src/App.jsx#Function:connectWs@360",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 377
+        "line": 360
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleLogin@502",
+      "target": "frontend/src/App.jsx#Function:flushPendingLogs@383",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 502
+        "line": 383
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleLogout@526",
+      "target": "frontend/src/App.jsx#Function:handleLogin@508",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 526
+        "line": 508
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleCreateProject@543",
+      "target": "frontend/src/App.jsx#Function:handleLogout@532",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 543
+        "line": 532
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:submitCreateProject@545",
+      "target": "frontend/src/App.jsx#Function:handleCreateProject@549",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 545
+        "line": 549
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleTogglePin@557",
+      "target": "frontend/src/App.jsx#Function:submitCreateProject@551",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 557
+        "line": 551
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleRenameProject@577",
+      "target": "frontend/src/App.jsx#Function:handleTogglePin@563",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 577
+        "line": 563
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleDeleteProject@594",
+      "target": "frontend/src/App.jsx#Function:handleRenameProject@583",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 594
+        "line": 583
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleDownloadProjectZip@610",
+      "target": "frontend/src/App.jsx#Function:handleDeleteProject@600",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 610
+        "line": 600
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleSendMessage@635",
+      "target": "frontend/src/App.jsx#Function:handleDownloadProjectZip@616",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 635
+        "line": 616
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleApprove@667",
+      "target": "frontend/src/App.jsx#Function:handleSendMessage@641",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 667
+        "line": 641
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleRejectDraft@691",
+      "target": "frontend/src/App.jsx#Function:handleApprove@673",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 691
+        "line": 673
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleReverify@711",
+      "target": "frontend/src/App.jsx#Function:handleRejectDraft@692",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 711
+        "line": 692
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handlePrepareRepair@727",
+      "target": "frontend/src/App.jsx#Function:handleReverify@712",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 727
+        "line": 712
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleStartRepair@743",
+      "target": "frontend/src/App.jsx#Function:handlePrepareRepair@728",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 743
+        "line": 728
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleReviewRepair@757",
+      "target": "frontend/src/App.jsx#Function:handleStartRepair@744",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 757
+        "line": 744
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:isCurrentReview@765",
+      "target": "frontend/src/App.jsx#Function:handleReviewRepair@758",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 765
+        "line": 758
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handleResume@778",
+      "target": "frontend/src/App.jsx#Function:isCurrentReview@766",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 778
+        "line": 766
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:handlePause@796",
+      "target": "frontend/src/App.jsx#Function:handleResume@779",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 796
+        "line": 779
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:getStatusBadge@813",
+      "target": "frontend/src/App.jsx#Function:handlePause@797",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 813
+        "line": 797
       }
     },
     {
       "source": "frontend/src/App.jsx",
-      "target": "frontend/src/App.jsx#Function:getActionBadge@879",
+      "target": "frontend/src/App.jsx#Function:getStatusBadge@814",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 879
+        "line": 814
+      }
+    },
+    {
+      "source": "frontend/src/App.jsx",
+      "target": "frontend/src/App.jsx#Function:getActionBadge@880",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "frontend/src/App.jsx",
+        "line": 880
       }
     },
     {
@@ -94166,22 +94228,22 @@
     },
     {
       "source": "frontend/src/components/ChatView.jsx",
-      "target": "frontend/src/components/ChatView.jsx#Function:handleCopy@47",
+      "target": "frontend/src/components/ChatView.jsx#Function:handleCopy@42",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/ChatView.jsx",
-        "line": 47
+        "line": 42
       }
     },
     {
       "source": "frontend/src/components/ChatView.jsx",
-      "target": "frontend/src/components/ChatView.jsx#Function:handleKeyDown@58",
+      "target": "frontend/src/components/ChatView.jsx#Function:handleKeyDown@53",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/ChatView.jsx",
-        "line": 58
+        "line": 53
       }
     },
     {
@@ -94506,12 +94568,12 @@
     },
     {
       "source": "frontend/src/components/Header.jsx",
-      "target": "frontend/src/components/Header.jsx#Function:selectView@31",
+      "target": "frontend/src/components/Header.jsx#Function:selectView@30",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/Header.jsx",
-        "line": 31
+        "line": 30
       }
     },
     {
@@ -95456,132 +95518,132 @@
     },
     {
       "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@102",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@104",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 102
+        "line": 104
       }
     },
     {
       "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@106",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@108",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 106
+        "line": 108
       }
     },
     {
-      "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@102",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@106",
+      "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@104",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@108",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 106
-      }
-    },
-    {
-      "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@107",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 107
-      }
-    },
-    {
-      "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@102",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@107",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 107
+        "line": 108
       }
     },
     {
       "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Function:setupStatusProject@124",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@109",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 124
+        "line": 109
+      }
+    },
+    {
+      "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@104",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@109",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
+        "line": 109
       }
     },
     {
       "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:close@128",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Function:setupStatusProject@126",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 128
+        "line": 126
       }
     },
     {
       "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:send@129",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:close@130",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 129
+        "line": 130
       }
     },
     {
       "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@194",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:send@131",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 194
+        "line": 131
       }
     },
     {
       "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@198",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@196",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 198
-      }
-    },
-    {
-      "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@194",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@198",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 198
+        "line": 196
       }
     },
     {
       "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@199",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@200",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 199
+        "line": 200
       }
     },
     {
-      "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@194",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@199",
+      "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@196",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.close@200",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 199
+        "line": 200
+      }
+    },
+    {
+      "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@201",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
+        "line": 201
+      }
+    },
+    {
+      "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Class:TestWebSocket@196",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Method:TestWebSocket.send@201",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
+        "line": 201
       }
     },
     {
@@ -106451,7 +106513,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 63
+        "line": 66
       }
     },
     {
@@ -106461,7 +106523,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 64
+        "line": 67
       }
     },
     {
@@ -106471,7 +106533,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 90
+        "line": 94
       }
     },
     {
@@ -106481,22 +106543,12 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 92
+        "line": 96
       }
     },
     {
-      "source": "backend/engine/stages/acceptanceStage.js#Method:executionClient.onProgress@93",
+      "source": "backend/engine/stages/acceptanceStage.js#Method:executionClient.onProgress@97",
       "target": "backend/verification/executionProgress.js#Function:recordExecutionProgress@7",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 93
-      }
-    },
-    {
-      "source": "backend/engine/stages/acceptanceStage.js#Function:runAcceptanceStage@34",
-      "target": "backend/engine/workerRepairs.js#Function:reserveWorkerValidation@102",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -106506,12 +106558,22 @@
     },
     {
       "source": "backend/engine/stages/acceptanceStage.js#Function:runAcceptanceStage@34",
+      "target": "backend/engine/workerRepairs.js#Function:reserveWorkerValidation@102",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/stages/acceptanceStage.js",
+        "line": 101
+      }
+    },
+    {
+      "source": "backend/engine/stages/acceptanceStage.js#Function:runAcceptanceStage@34",
       "target": "backend/engine/workerRepairs.js#Function:snapshotHash@20",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 99
+        "line": 103
       }
     },
     {
@@ -106521,7 +106583,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 105
+        "line": 109
       }
     },
     {
@@ -106531,7 +106593,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 106
+        "line": 110
       }
     },
     {
@@ -106541,7 +106603,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 144
+        "line": 148
       }
     },
     {
@@ -106551,7 +106613,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 174
+        "line": 178
       }
     },
     {
@@ -106561,7 +106623,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 175
+        "line": 179
       }
     },
     {
@@ -106571,7 +106633,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 177
+        "line": 181
       }
     },
     {
@@ -106581,7 +106643,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 181
+        "line": 185
       }
     },
     {
@@ -106591,7 +106653,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 187
+        "line": 191
       }
     },
     {
@@ -106601,7 +106663,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 215
+        "line": 219
       }
     },
     {
@@ -106611,17 +106673,17 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 237
+        "line": 241
       }
     },
     {
-      "source": "backend/engine/stages/acceptanceStage.js#Method:completion.assertSemanticEvidence@252",
+      "source": "backend/engine/stages/acceptanceStage.js#Method:completion.assertSemanticEvidence@256",
       "target": "backend/engine/controlledSemanticAuthority.js#Function:assertPersistedControlledSemanticEvidence@83",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 252
+        "line": 256
       }
     },
     {
@@ -106631,7 +106693,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 263
+        "line": 267
       }
     },
     {
@@ -106641,7 +106703,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 268
+        "line": 272
       }
     },
     {
@@ -106651,7 +106713,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 280
+        "line": 284
       }
     },
     {
@@ -106661,7 +106723,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 285
+        "line": 290
       }
     },
     {
@@ -106671,7 +106733,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 295
+        "line": 304
       }
     },
     {
@@ -106681,7 +106743,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 304
+        "line": 313
       }
     },
     {
@@ -106691,7 +106753,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/engine/stages/acceptanceStage.js",
-        "line": 304
+        "line": 313
       }
     },
     {
@@ -117931,27 +117993,27 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 220
+        "line": 223
       }
     },
     {
-      "source": "backend/tests/test_controlled_repair_workflow.js#Function:request@222",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Method:res.status@224",
+      "source": "backend/tests/test_controlled_repair_workflow.js#Function:request@225",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Method:res.status@227",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 225
+        "line": 228
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_workflow.js",
-      "target": "backend/tests/test_controlled_repair_workflow.js#Function:request@222",
+      "target": "backend/tests/test_controlled_repair_workflow.js#Function:request@225",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_workflow.js",
-        "line": 227
+        "line": 230
       }
     },
     {
@@ -136335,6 +136397,16 @@
       }
     },
     {
+      "source": "e2e/chat-recovery.spec.js",
+      "target": "e2e/chat-recovery.spec.js#Function:mockProjects@17",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "e2e/chat-recovery.spec.js",
+        "line": 39
+      }
+    },
+    {
       "source": "e2e/dashboard.spec.js",
       "target": "env:E2E_DB_PATH",
       "label": "reads_env",
@@ -140321,7 +140393,7 @@
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 74
+        "line": 79
       }
     },
     {
@@ -140331,7 +140403,7 @@
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 229
+        "line": 235
       }
     },
     {
@@ -140341,7 +140413,7 @@
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 229
+        "line": 235
       }
     },
     {
@@ -140351,111 +140423,111 @@
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 330
+        "line": 336
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:connectWs@354",
+      "source": "frontend/src/App.jsx#Function:connectWs@360",
       "target": "frontend/src/services/api.js#Function:buildWebSocketUrl@118",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 361
+        "line": 367
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:connectWs@354",
-      "target": "frontend/src/App.jsx#Function:subscribeToActiveProject@347",
+      "source": "frontend/src/App.jsx#Function:connectWs@360",
+      "target": "frontend/src/App.jsx#Function:subscribeToActiveProject@353",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 372
+        "line": 378
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:flushPendingLogs@377",
+      "source": "frontend/src/App.jsx#Function:flushPendingLogs@383",
       "target": "frontend/src/utils/projectLogs.js#Function:mergeProjectLogs@2",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 393
+        "line": 399
       }
     },
     {
       "source": "frontend/src/App.jsx#Function:App@27",
-      "target": "frontend/src/App.jsx#Function:connectWs@354",
+      "target": "frontend/src/App.jsx#Function:connectWs@360",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 461
+        "line": 467
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleTogglePin@557",
+      "source": "frontend/src/App.jsx#Function:handleTogglePin@563",
       "target": "frontend/src/services/api.js#Function:buildActionRequestOptions@154",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 565
+        "line": 571
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleTogglePin@557",
+      "source": "frontend/src/App.jsx#Function:handleTogglePin@563",
       "target": "frontend/src/App.jsx#Function:createActionId@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 565
+        "line": 571
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleDownloadProjectZip@610",
+      "source": "frontend/src/App.jsx#Function:handleDownloadProjectZip@616",
       "target": "frontend/src/services/api.js#Function:requestVerifiedArtifactDownload@82",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 615
+        "line": 621
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleDownloadProjectZip@610",
+      "source": "frontend/src/App.jsx#Function:handleDownloadProjectZip@616",
       "target": "frontend/src/App.jsx#Function:createActionId@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 620
+        "line": 626
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleSendMessage@635",
+      "source": "frontend/src/App.jsx#Function:handleSendMessage@641",
+      "target": "frontend/src/App.jsx#Function:setChatInput@74",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "frontend/src/App.jsx",
+        "line": 646
+      }
+    },
+    {
+      "source": "frontend/src/App.jsx#Function:handleSendMessage@641",
       "target": "frontend/src/services/api.js#Function:formatChatError@3",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 655
+        "line": 661
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleApprove@667",
-      "target": "frontend/src/utils/dagLayout.js#Function:computeHierarchicalDAG@193",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "frontend/src/App.jsx",
-        "line": 671
-      }
-    },
-    {
-      "source": "frontend/src/App.jsx#Function:handleApprove@667",
+      "source": "frontend/src/App.jsx#Function:handleApprove@673",
       "target": "frontend/src/services/api.js#Function:buildActionRequestOptions@154",
       "label": "calls",
       "provenance": "ast",
@@ -140465,7 +140537,7 @@
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleApprove@667",
+      "source": "frontend/src/App.jsx#Function:handleApprove@673",
       "target": "frontend/src/App.jsx#Function:createActionId@25",
       "label": "calls",
       "provenance": "ast",
@@ -140475,108 +140547,88 @@
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleRejectDraft@691",
+      "source": "frontend/src/App.jsx#Function:handleRejectDraft@692",
       "target": "frontend/src/services/api.js#Function:buildActionRequestOptions@154",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 701
+        "line": 702
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleRejectDraft@691",
+      "source": "frontend/src/App.jsx#Function:handleRejectDraft@692",
       "target": "frontend/src/App.jsx#Function:createActionId@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 701
+        "line": 702
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleReverify@711",
+      "source": "frontend/src/App.jsx#Function:handleReverify@712",
       "target": "frontend/src/services/api.js#Function:buildActionRequestOptions@154",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 717
+        "line": 718
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleReverify@711",
+      "source": "frontend/src/App.jsx#Function:handleReverify@712",
       "target": "frontend/src/App.jsx#Function:createActionId@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 717
+        "line": 718
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handlePrepareRepair@727",
+      "source": "frontend/src/App.jsx#Function:handlePrepareRepair@728",
       "target": "frontend/src/services/api.js#Function:buildActionRequestOptions@154",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 734
+        "line": 735
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handlePrepareRepair@727",
+      "source": "frontend/src/App.jsx#Function:handlePrepareRepair@728",
       "target": "frontend/src/App.jsx#Function:createActionId@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 734
+        "line": 735
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleStartRepair@743",
+      "source": "frontend/src/App.jsx#Function:handleStartRepair@744",
       "target": "frontend/src/services/api.js#Function:buildActionRequestOptions@154",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 750
+        "line": 751
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleStartRepair@743",
+      "source": "frontend/src/App.jsx#Function:handleStartRepair@744",
       "target": "frontend/src/App.jsx#Function:createActionId@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 750
+        "line": 751
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleReviewRepair@757",
+      "source": "frontend/src/App.jsx#Function:handleReviewRepair@758",
       "target": "frontend/src/services/api.js#Function:buildActionRequestOptions@154",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "frontend/src/App.jsx",
-        "line": 769
-      }
-    },
-    {
-      "source": "frontend/src/App.jsx#Function:handleReviewRepair@757",
-      "target": "frontend/src/App.jsx#Function:createActionId@25",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "frontend/src/App.jsx",
-        "line": 769
-      }
-    },
-    {
-      "source": "frontend/src/App.jsx#Function:handleReviewRepair@757",
-      "target": "frontend/src/App.jsx#Function:isCurrentReview@765",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -140585,43 +140637,63 @@
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handleResume@778",
-      "target": "frontend/src/services/api.js#Function:buildActionRequestOptions@154",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "frontend/src/App.jsx",
-        "line": 785
-      }
-    },
-    {
-      "source": "frontend/src/App.jsx#Function:handleResume@778",
+      "source": "frontend/src/App.jsx#Function:handleReviewRepair@758",
       "target": "frontend/src/App.jsx#Function:createActionId@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 785
+        "line": 770
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handlePause@796",
+      "source": "frontend/src/App.jsx#Function:handleReviewRepair@758",
+      "target": "frontend/src/App.jsx#Function:isCurrentReview@766",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "frontend/src/App.jsx",
+        "line": 771
+      }
+    },
+    {
+      "source": "frontend/src/App.jsx#Function:handleResume@779",
       "target": "frontend/src/services/api.js#Function:buildActionRequestOptions@154",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 803
+        "line": 786
       }
     },
     {
-      "source": "frontend/src/App.jsx#Function:handlePause@796",
+      "source": "frontend/src/App.jsx#Function:handleResume@779",
       "target": "frontend/src/App.jsx#Function:createActionId@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/App.jsx",
-        "line": 803
+        "line": 786
+      }
+    },
+    {
+      "source": "frontend/src/App.jsx#Function:handlePause@797",
+      "target": "frontend/src/services/api.js#Function:buildActionRequestOptions@154",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "frontend/src/App.jsx",
+        "line": 804
+      }
+    },
+    {
+      "source": "frontend/src/App.jsx#Function:handlePause@797",
+      "target": "frontend/src/App.jsx#Function:createActionId@25",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "frontend/src/App.jsx",
+        "line": 804
       }
     },
     {
@@ -140631,7 +140703,7 @@
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/ChatView.jsx",
-        "line": 199
+        "line": 200
       }
     },
     {
@@ -140641,17 +140713,17 @@
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/ChatView.jsx",
-        "line": 204
+        "line": 205
       }
     },
     {
       "source": "frontend/src/components/ChatView.jsx#Function:ChatView@5",
-      "target": "frontend/src/components/ChatView.jsx#Function:handleCopy@47",
+      "target": "frontend/src/components/ChatView.jsx#Function:handleCopy@42",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/ChatView.jsx",
-        "line": 291
+        "line": 293
       }
     },
     {
@@ -140736,12 +140808,12 @@
     },
     {
       "source": "frontend/src/components/Header.jsx#Function:Header@13",
-      "target": "frontend/src/components/Header.jsx#Function:selectView@31",
+      "target": "frontend/src/components/Header.jsx#Function:selectView@30",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/Header.jsx",
-        "line": 66
+        "line": 65
       }
     },
     {
@@ -140751,7 +140823,7 @@
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/Header.jsx",
-        "line": 124
+        "line": 122
       }
     },
     {
@@ -140866,12 +140938,12 @@
     },
     {
       "source": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Function:setupStatusProject@124",
+      "target": "frontend/src/components/__tests__/P8UiStatus.test.jsx#Function:setupStatusProject@126",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "frontend/src/components/__tests__/P8UiStatus.test.jsx",
-        "line": 143
+        "line": 145
       }
     },
     {

@@ -92,10 +92,26 @@ describe('ChatView Component', () => {
     } } } };
     const props = { projectState: state, handleStartRepair: start, chatInput: '', setChatInput: mockSetChatInput };
     const { rerender } = render(<ChatView {...props} />);
+    fireEvent.click(screen.getByText('Sınırlı onarım önerisi — henüz uygulanmadı'));
     fireEvent.click(screen.getByRole('button', { name: 'Listelenen dosyaları onar ve yeniden kontrol et' }));
     expect(start).toHaveBeenCalledTimes(1);
     rerender(<ChatView {...props} projectState={{ ...state, status: 'implementing', workflow: { controlledRepair: { ...state.workflow.controlledRepair, phase: 'repairing' } } }} />);
     expect(screen.queryByRole('button', { name: 'Listelenen dosyaları onar ve yeniden kontrol et' })).not.toBeInTheDocument();
+  });
+
+  test('a long patched history keeps recovery actions outside message scrolling', () => {
+    const state = { ...defaultProjectState, id: 'patched-project', status: 'paused',
+      repairPreparation: { available: true }, repairSemanticReview: { available: true },
+      reverification: { available: true, revision: 3 },
+      workflow: { controlledRepair: { phase: 'patched', proposal: { summary: 'Son onarım', targets: [], ready: true } } } };
+    render(<ChatView projectState={state} chatInput="" setChatInput={mockSetChatInput}
+      handlePrepareRepair={vi.fn()} handleReviewRepair={vi.fn()} handleReverify={vi.fn()} />);
+    const history = screen.getByRole('region', { name: 'Sohbet geçmişi' });
+    const preparation = screen.getByRole('button', { name: 'Mevcut çalışmayı koruyan onarım önerisi hazırla' });
+    expect(history).not.toContainElement(preparation);
+    expect(history).not.toContainElement(screen.getByRole('textbox', { name: 'Manager mesajı' }));
+    expect(screen.getByText('Sınırlı kaynak onarımı — kontrol sonuçlarını inceleyin').closest('details')).not.toHaveAttribute('open');
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
   });
 
   test('an old proposal explains its stale state after a newer control and cannot start', () => {
@@ -286,7 +302,8 @@ describe('ChatView Component', () => {
     fireEvent.click(screen.getByRole('button', { name: /Yalnız Yeniden Doğrula/i }));
     expect(reverify).toHaveBeenCalledTimes(1);
     expect(mockHandleApprove).not.toHaveBeenCalled();
-    expect(screen.getByText(/kaynak.*değiştirmez/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Yalnız Yeniden Doğrula/i }))
+      .toHaveAccessibleDescription(/Kaynaklar, görevler ve kontrol noktaları korunur/);
   });
 
   test('offers Resume when a quality gate leaves the project verification_failed', () => {

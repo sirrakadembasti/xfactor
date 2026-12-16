@@ -1,6 +1,6 @@
 # XFactor | 12 Aralık 2026 bağımsız incelemesi ve yeni yol haritası
 
-**Y20, Y21 ve Y22 uygulama onayı aldı.** Diğer işler ve canlı koşu ayrı karar bekliyor. İncelenen kaynak `main@7ef80e9` (PR #13 birleşimi). Saatler TR (UTC+3). [17 Kasım yol haritası](yol-haritasi-2026-11-17.md) tarihsel kayıttır. Yeni işler Y20 ile başlıyor.
+**Y20–Y28 uygulama onayı aldı.** Kalan işler sıra ile yürütülür. Her görev doğrulandıktan sonra inceleme dalına commit edilir ve push edilir. İncelenen kaynak `main@7ef80e9` (PR #13 birleşimi). Saatler TR (UTC+3). [17 Kasım yol haritası](yol-haritasi-2026-11-17.md) tarihsel kayıttır.
 
 ## A. Yönetici özeti
 

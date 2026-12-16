@@ -759,6 +759,8 @@ CI otoritesi `.github/workflows/ci.yml` ve `backend/tests/test_p8_ci_contract.js
 
 ### Mevcut çalışmayı koruyarak sınırlı onarım
 
+**Onarım ve doğrulama** bölümündeki açıklamalar hangi eylemin hedeflere yazacağını gösterir. Önceki hedef listesini başlığına basarak açabilirsiniz. Dar ekranda **Projeler** düğmesi proje listesini açar. Mesaj taslağı yazıldığı projeye bağlıdır. DAG ve Log sekmelerindeki **Planı ve onay etkilerini incele** kısayolu sohbet kartına götürür. Başlatma isteği reddedildiğinde ekrandaki geçmiş korunur.
+
 Onaylı hedeflerin tamamı hazırlandıktan sonra kaynaklar yayımlanır. Hazırlama sırasında bir hedef hata verirse mevcut dosyalar korunur. Yayımlama kesildiğinde motor, kendi yazdığı içerikleri başlangıç özetleriyle karşılaştırarak geri alır. Bir hedefte farklı bir eşzamanlı değişiklik varsa yeni yürütme durur ve dosya korunur. Tamamlanan onarım yeni bağımsız inceleme ve doğrulama gerektirir.
 
 Kalite Paneli canlı komut durumunu yaklaşık 5 saniyede bir, kalıcı koşu ve kontrol geçmişini 15 saniyede bir yeniler. Yükleme hatasında bağlantı uyarısını, koşu yoksa boş geçmişi, çalışan koşuda kanıt henüz yazılmadıysa bekleme açıklamasını gösterir. Canlı komutun çıkış kodu, tek başına teslim kanıtı değildir.

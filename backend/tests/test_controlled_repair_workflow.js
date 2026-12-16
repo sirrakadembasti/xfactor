@@ -202,6 +202,9 @@ await runAsyncTest('explicit semantic continuation reviews authenticated snapsho
     assert.deepEqual(calls,['reviewer','tester']);assert.equal(workerCalls,1);assert.equal(controlledRepairSourceHash(await collectArtifactFiles(f.dir)),ledger.outputSourceHash);
     const saved=JSON.parse(db.prepare('SELECT workflow_state FROM projects WHERE id=?').get(f.project.id).workflow_state);
     assert.equal(saved.controlledRepair.semanticReviewHistory.length,1);assert.equal(saved.controlledRepair.validations.filter(row=>row.stage==='worker_verification').length,1);
+    const messages = db.prepare("SELECT text_content FROM chat_history WHERE project_id=? AND role='model'").all(f.project.id);
+    assert.ok(messages.some(row => row.text_content.includes('Bu incelemede 0 kaynak dosyası yazıldı.')));
+    assert.ok(messages.every(row => !row.text_content.includes('Listelenen dosyalara onarım uygulandı')));
 }));
 await runAsyncTest('source changes after fresh reviews cannot reach worker verification under those reviews',()=>fixture(async f=>{
     let verifications=0;

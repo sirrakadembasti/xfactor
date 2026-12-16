@@ -1,18 +1,18 @@
 # XFactor kaynak haritası
 
-Üretim tarihi: 2026-12-12T14:03:11.694Z
+Üretim tarihi: 2026-12-16T20:21:23.534Z
 
-- 478 kaynak ve belge dosyası
-- 3891 düğüm
-- 10351 ilişki
+- 479 kaynak ve belge dosyası
+- 3894 düğüm
+- 10355 ilişki
 
 ## Düğüm türleri
 
 | Tür | Adet |
 |---|---:|
-| Function | 1903 |
+| Function | 1905 |
 | Method | 1263 |
-| SourceFile | 351 |
+| SourceFile | 352 |
 | EnvVar | 84 |
 | Package | 55 |
 | HttpRoute | 54 |
@@ -29,9 +29,9 @@
 
 | Tür | Adet |
 |---|---:|
-| calls | 3682 |
-| contains | 3250 |
-| imports_package | 1197 |
+| calls | 3683 |
+| contains | 3252 |
+| imports_package | 1198 |
 | imports | 1070 |
 | dynamic_imports | 401 |
 | runs | 185 |
