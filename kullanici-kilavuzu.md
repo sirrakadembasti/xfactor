@@ -192,6 +192,8 @@ npm run dev
 
 Bu altı LLM rolünden sonra **bağımsız execution worker** gerçek komutları ve API/tarayıcı kontrollerini çalıştırır. Tamamlanma için zorunlu kapıların geçerli kanıtı ve kalıcı makbuz gerekir. Domainler ve Teamleader'lar sıralı dolaşılır; paralellik takımın DAG dalgası içindeki en fazla iki göreve uygulanır. Bu roller bağımsız kabuk yetkili süreçler değildir; dosya ve durum işlemlerini backend gerçekleştirir.
 
+Worker, çalışma zamanı kontrollerinden sonra başlattığı servisleri kapatır. Uygulamanın test komutu sonraki aşamada kendi servislerini açabilir. Docker Worker, kapsayıcı içindeki servis süreçlerini de denetler. Temizlik doğrulanamadığında uygulama test komutu bloke olur. Docker profilinde bu akış için güncel Worker imajını kullanın.
+
 ---
 
 ## 4. Uçtan Uca Kullanım Adımları (A'dan Z'ye)

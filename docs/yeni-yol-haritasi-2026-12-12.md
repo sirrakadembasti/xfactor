@@ -162,6 +162,8 @@ Numara önceliği belirtir. Bağımsız işler birbirini beklemek zorunda değil
 | Y27 | İşletim ölçümü ve test kararlılığı (V3, T5, İ2–5) | Yok | Yavaş disk ve 100 ms üstü gecikmede kapasite ve önbellek testleri koşula dayalı geçer. Yazım hatası görünür, kalıcılık yoksa başarı yok. Soğuk/sıcak kurulum, süre, RAM ve token kapsamı raporlanır. Yeniden bağlantıda eksik olaylar bir kez görünür. |
 | Y28 | Modül sorumlulukları ve işletim kılavuzu (M5–6, G2–3) | Y21, Y23, Y25 | Durum ve eylem kararları ortak örneklerle doğrulanır. Rol, CSRF, profil ve DB yolu kılavuzla eşleşir. Yedekten ayrı kopyada FK ve ZIP denetimi geçer. İşlem gecikmesi ölçülmeden yeni tablo önerilmez. |
 
+**Y24 uygulama kaydı (16 Aralık):** Servis temizliği ve portun yeniden kullanımı gerçek Docker kapsayıcısında, TypeScript yardımcı dosyası Windows ve Docker’da doğrulandı. Eşit bütçeli model denemesi MiniMax HTTP 402 ve MiMo HTTP 401 ile durdu. Çıktı ölçümü sağlayıcı erişimine bağlı açık kabul maddesidir. [Faz arşivi](faz-arsiv.md#halka-62--16-aralık-çalışma-zamanı-ve-uygulama-testi-aşamalarının-ayrılması)
+
 ### Önceki planla farklar
 
 - [17 Kasım §6–7](yol-haritasi-2026-11-17.md) ve CLAUDE.md §5 tarihsel dal durumunu taşıyor. PR #13 birleşti. Y1, Y4, Y7 ve kalp atışı değişikliklerinin kodu incelenen ana dalda mevcut. B-1’in eski engellerle birlikte kullanıcıya yansıması açık. Y4 baş ve kuyruğu koruyor, ortayı kaybedebiliyor.

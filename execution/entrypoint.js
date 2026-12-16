@@ -25,6 +25,42 @@ function checkWorkspacePath(value) {
   }
 }
 
+async function stopRuntimeProcesses(keeperPid) {
+  const { setTimeout: delay } = require('node:timers/promises');
+  const init = fs.readFileSync('/proc/1/cmdline', 'utf8').split('\0').filter(Boolean);
+  if (path.basename(init[0] || '') !== 'docker-init' || init.at(-2) !== '/opt/worker/entrypoint.js' || init.at(-1) !== 'serve') {
+    throw new Error('İş kapsamındaki Docker süreç alanı doğrulanamadı.');
+  }
+  if (!Number.isSafeInteger(keeperPid) || keeperPid <= 1 || keeperPid === process.pid) {
+    throw new Error('Geçersiz Worker kapsayıcısı süreç kimliği.');
+  }
+  const keeper = fs.readFileSync(`/proc/${keeperPid}/cmdline`, 'utf8').split('\0').filter(Boolean);
+  if (keeper.at(-2) !== '/opt/worker/entrypoint.js' || keeper.at(-1) !== 'serve') {
+    throw new Error('Worker kapsayıcısının ana süreci doğrulanamadı.');
+  }
+  const deadline = Date.now() + 2000;
+  while (Date.now() < deadline) {
+    let live = false;
+    for (const entry of fs.readdirSync('/proc')) {
+      if (!/^\d+$/.test(entry)) continue;
+      const pid = Number(entry);
+      if (pid <= 1 || pid === keeperPid || pid === process.pid) continue;
+      try {
+        const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
+        const state = stat[stat.lastIndexOf(')') + 2];
+        if (state === 'Z' || state === 'X') continue;
+        process.kill(pid, 'SIGKILL');
+        live = true;
+      } catch (error) {
+        if (error.code !== 'ENOENT' && error.code !== 'ESRCH') throw error;
+      }
+    }
+    if (!live) return;
+    await delay(25);
+  }
+  throw new Error('Worker kapsayıcısındaki servis süreçleri zamanında kapanmadı.');
+}
+
 if (mode === 'check-path') {
   try { checkWorkspacePath(process.argv[3]); process.exit(0); }
   catch (error) { console.error(error.message); process.exit(13); }
@@ -32,8 +68,13 @@ if (mode === 'check-path') {
 
 // Readiness probe / keep-alive mode
 if (mode === 'serve') {
-  console.log('READY');
+  console.log(`READY ${process.pid}`);
   setInterval(() => {}, 1000 * 60 * 60);
+} else if (mode === 'stop-runtime-processes') {
+  stopRuntimeProcesses(Number(process.argv[3])).catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
 } else {
   let executable = process.argv[2];
   if (executable && executable.endsWith('.cmd')) executable = executable.slice(0, -4);

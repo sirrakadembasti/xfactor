@@ -45,6 +45,38 @@ function inferRuntimeChecks(contract, service, files = [], services = []) {
             schemaPath: contract.database?.schemaPath || contract.schemaPath || schema?.path || 'prisma/schema.prisma' } : null
     };
 }
+
+async function stopRuntimeServices(handles, adapter, checks, issues) {
+    if (!handles.length) return true;
+    const services = handles.splice(0);
+    // Sample before teardown so the worker's own signals do not appear as a product crash.
+    for (const handle of services) {
+        const observation = handle.getObservation?.();
+        const check = checks.find(row => row.name === 'service_spawn' && row.evidence?.serviceId === handle.serviceId);
+        if (!check || !observation) continue;
+        check.evidence.processObservation = observation;
+        if (observation.exited) {
+            check.status = 'failed';
+            check.reason = `Service ${handle.serviceId} exited before runtime validation completed (exit ${observation.exitCode ?? 'unknown'}, signal ${observation.signal || 'none'}).`;
+            Object.assign(check, { stdout: observation.stdout, stderr: observation.stderr,
+                stdoutTruncated: observation.stdoutTruncated, stderrTruncated: observation.stderrTruncated });
+            issues.push(check.reason);
+        }
+    }
+    const cleanup = await Promise.allSettled(services.reverse().map(killService));
+    // The Docker CLI closing cannot prove that detached in-container children exited.
+    if (adapter?.finishServicePhase) {
+        try { await adapter.finishServicePhase(); }
+        catch (reason) { cleanup.push({ status: 'rejected', reason }); }
+    }
+    const failures = cleanup.filter(result => result.status === 'rejected');
+    for (const { reason } of failures) {
+        issues.push(`Service cleanup failed: ${reason?.message || 'unknown error'}`);
+        checks.push({ name: 'service_cleanup', status: 'failed', reason: reason?.message || 'Service cleanup failed.' });
+    }
+    return failures.length === 0;
+}
+
 export async function verifyProjectSmoke(projectDir, contract = {}, options = {}) {
     const checks = [];
     const issues = [];
@@ -166,12 +198,15 @@ export async function verifyProjectSmoke(projectDir, contract = {}, options = {}
             checks.push(...browser.checks);
             issues.push(...browser.issues);
         }
-        // The suite seeds and logs in with this run's demo accounts; their throwaway passwords
-        // pass the sandbox only through the explicit ephemeral channel, never the host env.
-        const tests = await verifyTestInfrastructure(projectDir, contract,
-            { ...common, ephemeralEnv: demoPasswordEnv(contract.management, demoPasswords) });
-        checks.push(...tests.checks);
-        issues.push(...tests.issues);
+        if (await stopRuntimeServices(handles, options.adapter, checks, issues)) {
+            // Tests may launch their own services on the manifest ports.
+            const tests = await verifyTestInfrastructure(projectDir, contract,
+                { ...common, ephemeralEnv: demoPasswordEnv(contract.management, demoPasswords) });
+            checks.push(...tests.checks);
+            issues.push(...tests.issues);
+        } else {
+            checks.push({ name: 'test_suite_execution', status: 'blocked', reason: 'Service cleanup could not be confirmed.' });
+        }
     } catch (error) {
         checks.push({
             name: 'smoke_runtime',
@@ -180,26 +215,7 @@ export async function verifyProjectSmoke(projectDir, contract = {}, options = {}
         });
         issues.push(error.message);
     } finally {
-        // Observe before operator cleanup so our own termination never becomes
-        // a product crash. Retain only bounded diagnostic tails.
-        for (const handle of handles) {
-            const observation=handle.getObservation?.();
-            const check=checks.find(row=>row.name==='service_spawn' && row.evidence?.serviceId===handle.serviceId);
-            if (!check || !observation) continue;
-            check.evidence.processObservation=observation;
-            if (observation.exited) {
-                check.status='failed';check.reason=`Service ${handle.serviceId} exited before runtime validation completed (exit ${observation.exitCode ?? 'unknown'}, signal ${observation.signal || 'none'}).`;
-                Object.assign(check,{stdout:observation.stdout,stderr:observation.stderr,stdoutTruncated:observation.stdoutTruncated,stderrTruncated:observation.stderrTruncated});
-                issues.push(check.reason);
-            }
-        }
-        const cleanup = await Promise.allSettled([...handles].reverse().map(handle => killService(handle)));
-        for (const result of cleanup) {
-            if (result.status === 'rejected') {
-                issues.push(`Service cleanup failed: ${result.reason?.message || 'unknown error'}`);
-                checks.push({ name: 'service_cleanup', status: 'failed', reason: result.reason?.message || 'Service cleanup failed.' });
-            }
-        }
+        await stopRuntimeServices(handles, options.adapter, checks, issues);
     }
 
     const passed = !issues.length && checks.every(check => ['passed', 'skipped'].includes(check.status));

@@ -15,9 +15,10 @@ try {
         await fs.writeFile(path.join(workspace,'package.json'),JSON.stringify({scripts:{test:'node --test test.js'}}));
         const child=new EventEmitter();child.pid=42;child.stdout=new EventEmitter();child.stderr=new EventEmitter();
         const adapter={id:'early-exit-fixture',getCapabilities:()=>({available:true,isolation:true,serviceSpawn:true}),spawn:async()=>child,kill:async()=>{},
-            request:async()=>({statusCode:200,rawBody:'<html>ready</html>'}),execute:async()=>{
+            request:async()=>{
                 child.stderr.emit('data',Buffer.from('actual service crash'));child.emit('close',1,null);
-                return {passed:true,exitCode:0,stdout:'# tests 1\n# pass 1',stderr:''};}};
+                return {statusCode:200,rawBody:'<html>ready</html>'};
+            },execute:async()=>({passed:true,exitCode:0,stdout:'# tests 1\n# pass 1',stderr:''})};
         const result=await verifyProjectSmoke(workspace,{}, {adapter,startupTimeoutMs:100});
         const observation=result.checks.find(check=>check.name==='service_spawn');
         assert.equal(observation.status,'failed');assert.match(observation.stderr,/actual service crash/);assert.equal(observation.evidence.processObservation.exitCode,1);
@@ -254,7 +255,7 @@ try {
         assert.equal(result.checks.find(check => check.name === 'browser_management_interaction')?.status, 'passed');
         assert.equal(interactions.length, 2);
     });
-    await runAsyncTest('8. mixed services each start and become ready with independent ports before web browser verification', async () => {
+    await runAsyncTest('8. runtime and application tests can use the same port in separate phases', async () => {
         const workspace = await createTempWorkspace();
         await fs.writeFile(path.join(workspace, 'service-manifest.json'), JSON.stringify({ services: {
             api: { type: 'express', command: 'npm', args: ['run', 'start:api'], port: 3001, healthEndpoint: '/api/health' },
@@ -281,7 +282,13 @@ try {
                 if (request.url.endsWith('/api/items')) return { statusCode: 200, data: [created] };
                 return { statusCode: 200, html: '<main>Dashboard</main>', rawBody: '<main>Dashboard</main>' };
             },
-            async execute() { return { passed: true, exitCode: 0, stdout: '# tests 1\n# pass 1', stderr: '' }; },
+            async execute(request) {
+                if (request.args?.includes('test')) {
+                    calls.push(['test']);
+                    if (running.has(3001)) return { passed: false, exitCode: 1, stderr: 'EADDRINUSE: 127.0.0.1:3001' };
+                }
+                return { passed: true, exitCode: 0, stdout: '# tests 1\n# pass 1', stderr: '' };
+            },
             async kill(pid) { calls.push(['kill', pid]); running.delete(pid); }
         };
         const result = await verifyProjectSmoke(workspace, {
@@ -300,6 +307,7 @@ try {
         assert.ok(calls.some(([kind, request]) => kind === 'request' && request.url === 'http://127.0.0.1:4173/'));
         assert.equal(result.baseUrl, 'http://127.0.0.1:4173');
         assert.deepEqual([...running.keys()], []);
+        assert.ok(calls.findLastIndex(([kind]) => kind === 'kill') < calls.findIndex(([kind]) => kind === 'test'));
         assert.equal(result.checks.filter(check => check.name === 'smoke_liveness_probe' && check.status === 'passed').length, 2);
         const repeat = await verifyProjectSmoke(workspace, {
             api: { domains: [{ prefix: 'items' }] },

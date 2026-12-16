@@ -672,6 +672,12 @@ Canlı veritabanı kontrolünde `stok-takip-1` duraklatılmıştı. Başarılı 
 
 Y23 ile sohbet geçmişi yalnız kendi alanında kayar. Onarım ve doğrulama seçenekleri açıklamalarıyla birlikte ayrı bölümdedir ve önceki hedef listesi katlanır. Dar görünümde proje listesi klavyeyle açılıp kapanabilir. Taslak metin proje kimliğine bağlıdır. DAG ve Log kısayolu onay etkilerinin bulunduğu sohbet kartına gider. Onay isteği hata döndürürse mevcut DAG ve günlük geçmişi korunur. Önceki düzeltmelerin yeniden incelemesi yeni kaynak yazımı sayılmaz ve sonuç mesajı kaynak yazım sayısını bildirir.
 
+### Halka 62 — 16 Aralık: çalışma zamanı ve uygulama testi aşamalarının ayrılması
+
+Y24 kapsamında bağımsız doğrulama, uygulamanın test komutundan önce başlattığı servisleri kapatır. Başlangıç denetimi hata verirse başlatılmış servislerin temizliği yine denenir. Docker Worker yalnız o işin kapsayıcısındaki süreçleri denetler. Temizlik doğrulanamazsa test komutu bloke olur. Coder talimatı, test yardımcılarının dışa aktarımlarını ve açık başlatma/kapatma akışını korur.
+
+Gerçek Docker kapsayıcısında çalışma zamanı servisi kapatıldıktan sonra aynı 3001 portu yeniden açıldı. Windows ve Docker, aynı CommonJS testinin gerçek `tsx@4.21.0` ile TypeScript yardımcı dosyasını yüklediğini, iki Node alt sürecinin ayrı portlarda çalıştığını ve portların kapanıştan sonra yeniden açılabildiğini doğruladı. Fikstür bu deneme için hazırlandı. MiniMax ve MiMo profillerine 4.096 çıktı tokenı ve 90 saniye sınırıyla aynı sentetik yardımcı dosya görevi gönderildi. MiniMax HTTP 402, MiMo HTTP 401 döndürdü. Sağlayıcı erişimi açıldığında çıktıların sözdizimi, hedef dosya kapsamı ve davranışı yeniden ölçülecek.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 

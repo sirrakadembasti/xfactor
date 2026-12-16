@@ -3637,7 +3637,7 @@
       "group": "backend",
       "file": "backend/verification/smokeVerifier.js",
       "description": "",
-      "val": 8.5,
+      "val": 9,
       "provenance": "ast"
     },
     {
@@ -3797,7 +3797,7 @@
       "group": "backend",
       "file": "execution/entrypoint.js",
       "description": "",
-      "val": 3,
+      "val": 4,
       "provenance": "ast"
     },
     {
@@ -3907,7 +3907,7 @@
       "group": "backend",
       "file": "execution/runtime.js",
       "description": "",
-      "val": 30.5,
+      "val": 31,
       "provenance": "ast"
     },
     {
@@ -9419,7 +9419,7 @@
       "line": 14
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@19",
+      "id": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@21",
       "label": "controlledSourceSyntaxError",
       "type": "Function",
       "group": "engine",
@@ -9427,10 +9427,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 19
+      "line": 21
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@34",
+      "id": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@36",
       "label": "controlledRepairContextOverflow",
       "type": "Function",
       "group": "engine",
@@ -9438,10 +9438,10 @@
       "description": "",
       "val": 3.5,
       "provenance": "ast",
-      "line": 34
+      "line": 36
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@48",
+      "id": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@50",
       "label": "controlledRepairBatchGrowth",
       "type": "Function",
       "group": "engine",
@@ -9449,10 +9449,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 48
+      "line": 50
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:controlledRepairContextBase@55",
+      "id": "backend/engine/controlledRepairs.js#Function:controlledRepairContextBase@57",
       "label": "controlledRepairContextBase",
       "type": "Function",
       "group": "engine",
@@ -9460,10 +9460,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 55
+      "line": 57
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@63",
+      "id": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@65",
       "label": "correctTypecheckErrors",
       "type": "Function",
       "group": "engine",
@@ -9471,10 +9471,10 @@
       "description": "",
       "val": 4,
       "provenance": "ast",
-      "line": 63
+      "line": 65
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@92",
+      "id": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@94",
       "label": "controlledCoderFormatRetry",
       "type": "Function",
       "group": "engine",
@@ -9482,10 +9482,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 92
+      "line": 94
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@95",
+      "id": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
       "label": "assertControlledPackagePolicy",
       "type": "Function",
       "group": "engine",
@@ -9493,10 +9493,10 @@
       "description": "",
       "val": 4,
       "provenance": "ast",
-      "line": 95
+      "line": 97
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:canonical@102",
+      "id": "backend/engine/controlledRepairs.js#Function:canonical@104",
       "label": "canonical",
       "type": "Function",
       "group": "engine",
@@ -9504,10 +9504,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 102
+      "line": 104
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
+      "id": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
       "label": "executeControlledRepairs",
       "type": "Function",
       "group": "engine",
@@ -9515,10 +9515,10 @@
       "description": "",
       "val": 9,
       "provenance": "ast",
-      "line": 122
+      "line": 124
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:assertCurrent@145",
+      "id": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
       "label": "assertCurrent",
       "type": "Function",
       "group": "engine",
@@ -9526,10 +9526,10 @@
       "description": "",
       "val": 4,
       "provenance": "ast",
-      "line": 145
+      "line": 147
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:callCoder@180",
+      "id": "backend/engine/controlledRepairs.js#Function:callCoder@184",
       "label": "callCoder",
       "type": "Function",
       "group": "engine",
@@ -9537,10 +9537,10 @@
       "description": "",
       "val": 4,
       "provenance": "ast",
-      "line": 180
+      "line": 184
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@252",
+      "id": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
       "label": "validateControlledRepairs",
       "type": "Function",
       "group": "engine",
@@ -9548,10 +9548,10 @@
       "description": "",
       "val": 4.5,
       "provenance": "ast",
-      "line": 252
+      "line": 256
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:validBinding@291",
+      "id": "backend/engine/controlledRepairs.js#Function:validBinding@295",
       "label": "validBinding",
       "type": "Function",
       "group": "engine",
@@ -9559,7 +9559,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 291
+      "line": 295
     },
     {
       "id": "backend/engine/controlledSemanticAuthority.js#Function:inspectControlledSemanticReviewEligibility@6",
@@ -21643,7 +21643,7 @@
       "line": 18
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@18",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@21",
       "label": "adapter.execute",
       "type": "Method",
       "group": "tests",
@@ -21651,22 +21651,11 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 18
+      "line": 21
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@33",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@34",
       "label": "adapter.getCapabilities",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_p1_b_smoke.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 33
-    },
-    {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@34",
-      "label": "adapter.execute",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21676,7 +21665,18 @@
       "line": 34
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@36",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@35",
+      "label": "adapter.execute",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_p1_b_smoke.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 35
+    },
+    {
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@37",
       "label": "adapter.request",
       "type": "Method",
       "group": "tests",
@@ -21684,22 +21684,11 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 36
+      "line": 37
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@76",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@77",
       "label": "adapter.getCapabilities",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_p1_b_smoke.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 76
-    },
-    {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@77",
-      "label": "adapter.spawn",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21709,19 +21698,19 @@
       "line": 77
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@85",
-      "label": "adapter.kill",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@78",
+      "label": "adapter.spawn",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 85
+      "line": 78
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@86",
-      "label": "adapter.request",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@86",
+      "label": "adapter.kill",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21731,7 +21720,18 @@
       "line": 86
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@90",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@87",
+      "label": "adapter.request",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_p1_b_smoke.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 87
+    },
+    {
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@91",
       "label": "adapter.execute",
       "type": "Method",
       "group": "tests",
@@ -21739,22 +21739,11 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 90
+      "line": 91
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@117",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@118",
       "label": "adapter.getCapabilities",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_p1_b_smoke.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 117
-    },
-    {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@118",
-      "label": "adapter.request",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21764,7 +21753,18 @@
       "line": 118
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@122",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@119",
+      "label": "adapter.request",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_p1_b_smoke.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 119
+    },
+    {
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@123",
       "label": "adapter.execute",
       "type": "Method",
       "group": "tests",
@@ -21772,22 +21772,11 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 122
+      "line": 123
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@144",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@145",
       "label": "adapter.getCapabilities",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_p1_b_smoke.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 144
-    },
-    {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@145",
-      "label": "adapter.request",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21797,8 +21786,8 @@
       "line": 145
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@146",
-      "label": "adapter.execute",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@146",
+      "label": "adapter.request",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21808,19 +21797,19 @@
       "line": 146
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@159",
-      "label": "adapter.getCapabilities",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@147",
+      "label": "adapter.execute",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 159
+      "line": 147
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@160",
-      "label": "adapter.request",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@160",
+      "label": "adapter.getCapabilities",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21830,8 +21819,8 @@
       "line": 160
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@161",
-      "label": "adapter.execute",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@161",
+      "label": "adapter.request",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21841,19 +21830,19 @@
       "line": 161
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@174",
-      "label": "adapter.getCapabilities",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@162",
+      "label": "adapter.execute",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 174
+      "line": 162
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@175",
-      "label": "adapter.request",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@175",
+      "label": "adapter.getCapabilities",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21863,18 +21852,7 @@
       "line": 175
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@179",
-      "label": "adapter.execute",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_p1_b_smoke.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 179
-    },
-    {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@231",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@176",
       "label": "adapter.request",
       "type": "Method",
       "group": "tests",
@@ -21882,11 +21860,22 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 231
+      "line": 176
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.interact@232",
-      "label": "adapter.interact",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@180",
+      "label": "adapter.execute",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_p1_b_smoke.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 180
+    },
+    {
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@232",
+      "label": "adapter.request",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21896,7 +21885,18 @@
       "line": 232
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@241",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.interact@233",
+      "label": "adapter.interact",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_p1_b_smoke.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 233
+    },
+    {
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@242",
       "label": "adapter.execute",
       "type": "Method",
       "group": "tests",
@@ -21904,22 +21904,11 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 241
+      "line": 242
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@267",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@268",
       "label": "adapter.getCapabilities",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_p1_b_smoke.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 267
-    },
-    {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@268",
-      "label": "adapter.spawn",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21929,7 +21918,18 @@
       "line": 268
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@273",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@269",
+      "label": "adapter.spawn",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_p1_b_smoke.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 269
+    },
+    {
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@274",
       "label": "adapter.request",
       "type": "Method",
       "group": "tests",
@@ -21937,22 +21937,11 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 273
+      "line": 274
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@284",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@285",
       "label": "adapter.execute",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_p1_b_smoke.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 284
-    },
-    {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@285",
-      "label": "adapter.kill",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
@@ -21962,40 +21951,7 @@
       "line": 285
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@320",
-      "label": "adapter.getCapabilities",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_p1_b_smoke.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 320
-    },
-    {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@321",
-      "label": "adapter.spawn",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_p1_b_smoke.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 321
-    },
-    {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@322",
-      "label": "adapter.request",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_p1_b_smoke.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 322
-    },
-    {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@323",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@292",
       "label": "adapter.kill",
       "type": "Method",
       "group": "tests",
@@ -22003,10 +21959,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 323
+      "line": 292
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@334",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@328",
       "label": "adapter.getCapabilities",
       "type": "Method",
       "group": "tests",
@@ -22014,10 +21970,21 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 334
+      "line": 328
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@335",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@329",
+      "label": "adapter.spawn",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_p1_b_smoke.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 329
+    },
+    {
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@330",
       "label": "adapter.request",
       "type": "Method",
       "group": "tests",
@@ -22025,21 +21992,21 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 335
+      "line": 330
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@336",
-      "label": "adapter.execute",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@331",
+      "label": "adapter.kill",
       "type": "Method",
       "group": "tests",
       "file": "backend/tests/test_p1_b_smoke.js",
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 336
+      "line": 331
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@370",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@342",
       "label": "adapter.getCapabilities",
       "type": "Method",
       "group": "tests",
@@ -22047,10 +22014,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 370
+      "line": 342
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@371",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@343",
       "label": "adapter.request",
       "type": "Method",
       "group": "tests",
@@ -22058,10 +22025,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 371
+      "line": 343
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@372",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@344",
       "label": "adapter.execute",
       "type": "Method",
       "group": "tests",
@@ -22069,7 +22036,40 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 372
+      "line": 344
+    },
+    {
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@378",
+      "label": "adapter.getCapabilities",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_p1_b_smoke.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 378
+    },
+    {
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@379",
+      "label": "adapter.request",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_p1_b_smoke.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 379
+    },
+    {
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@380",
+      "label": "adapter.execute",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_p1_b_smoke.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 380
     },
     {
       "id": "backend/tests/test_p1_b_test_infra.js#Function:createTempWorkspace@11",
@@ -29608,7 +29608,7 @@
       "group": "backend",
       "file": "backend/verification/processVerifier.js",
       "description": "",
-      "val": 3,
+      "val": 2.5,
       "provenance": "ast",
       "line": 31
     },
@@ -30691,7 +30691,18 @@
       "line": 12
     },
     {
-      "id": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "id": "backend/verification/smokeVerifier.js#Function:stopRuntimeServices@49",
+      "label": "stopRuntimeServices",
+      "type": "Function",
+      "group": "backend",
+      "file": "backend/verification/smokeVerifier.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 49
+    },
+    {
+      "id": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "label": "verifyProjectSmoke",
       "type": "Function",
       "group": "backend",
@@ -30699,7 +30710,7 @@
       "description": "",
       "val": 8,
       "provenance": "ast",
-      "line": 48
+      "line": 80
     },
     {
       "id": "backend/verification/testInfrastructureVerifier.js#Function:computeDigest@22",
@@ -31700,6 +31711,17 @@
       "val": 2,
       "provenance": "ast",
       "line": 7
+    },
+    {
+      "id": "execution/entrypoint.js#Function:stopRuntimeProcesses@28",
+      "label": "stopRuntimeProcesses",
+      "type": "Function",
+      "group": "backend",
+      "file": "execution/entrypoint.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 28
     },
     {
       "id": "execution/jobExecutor.js#Function:digest@10",
@@ -32849,7 +32871,7 @@
       "group": "backend",
       "file": "execution/runtime.js",
       "description": "",
-      "val": 6,
+      "val": 6.5,
       "provenance": "ast",
       "line": 72
     },
@@ -33041,7 +33063,7 @@
       "line": 199
     },
     {
-      "id": "execution/runtime.js#Function:abort@199",
+      "id": "execution/runtime.js#Function:abort@210",
       "label": "abort",
       "type": "Function",
       "group": "backend",
@@ -33049,10 +33071,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 199
+      "line": 210
     },
     {
-      "id": "execution/runtime.js#Function:captureChildOutput@200",
+      "id": "execution/runtime.js#Function:captureChildOutput@218",
       "label": "captureChildOutput",
       "type": "Function",
       "group": "backend",
@@ -33060,10 +33082,10 @@
       "description": "",
       "val": 3.5,
       "provenance": "ast",
-      "line": 200
+      "line": 218
     },
     {
-      "id": "execution/runtime.js#Function:snapshot@211",
+      "id": "execution/runtime.js#Function:snapshot@229",
       "label": "snapshot",
       "type": "Function",
       "group": "backend",
@@ -33071,10 +33093,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 211
+      "line": 229
     },
     {
-      "id": "execution/runtime.js#Function:sandboxCwd@219",
+      "id": "execution/runtime.js#Function:sandboxCwd@237",
       "label": "sandboxCwd",
       "type": "Function",
       "group": "backend",
@@ -33082,10 +33104,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 219
+      "line": 237
     },
     {
-      "id": "execution/runtime.js#Function:validateJobPaths@225",
+      "id": "execution/runtime.js#Function:validateJobPaths@243",
       "label": "validateJobPaths",
       "type": "Function",
       "group": "backend",
@@ -33093,10 +33115,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 225
+      "line": 243
     },
     {
-      "id": "execution/runtime.js#Function:executeJob@239",
+      "id": "execution/runtime.js#Function:executeJob@257",
       "label": "executeJob",
       "type": "Function",
       "group": "backend",
@@ -33104,21 +33126,21 @@
       "description": "",
       "val": 9.5,
       "provenance": "ast",
-      "line": 239
+      "line": 257
     },
     {
-      "id": "execution/runtime.js#Function:opts@270",
+      "id": "execution/runtime.js#Function:opts@288",
       "label": "opts",
       "type": "Function",
       "group": "backend",
       "file": "execution/runtime.js",
       "description": "",
-      "val": 3,
+      "val": 3.5,
       "provenance": "ast",
-      "line": 270
+      "line": 288
     },
     {
-      "id": "execution/runtime.js#Function:checkPaths@282",
+      "id": "execution/runtime.js#Function:checkPaths@302",
       "label": "checkPaths",
       "type": "Function",
       "group": "backend",
@@ -33126,10 +33148,10 @@
       "description": "",
       "val": 3.5,
       "provenance": "ast",
-      "line": 282
+      "line": 302
     },
     {
-      "id": "execution/runtime.js#Function:disconnectInstallNetworkHelper@287",
+      "id": "execution/runtime.js#Function:disconnectInstallNetworkHelper@307",
       "label": "disconnectInstallNetworkHelper",
       "type": "Function",
       "group": "backend",
@@ -33137,10 +33159,21 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 287
+      "line": 307
     },
     {
-      "id": "execution/runtime.js#Method:adapter.interact@297",
+      "id": "execution/runtime.js#Method:adapter.finishServicePhase@317",
+      "label": "adapter.finishServicePhase",
+      "type": "Method",
+      "group": "backend",
+      "file": "execution/runtime.js",
+      "description": "",
+      "val": 2.5,
+      "provenance": "ast",
+      "line": 317
+    },
+    {
+      "id": "execution/runtime.js#Method:adapter.interact@321",
       "label": "adapter.interact",
       "type": "Method",
       "group": "backend",
@@ -33148,10 +33181,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 297
+      "line": 321
     },
     {
-      "id": "execution/runtime.js#Method:adapter.getCapabilities@303",
+      "id": "execution/runtime.js#Method:adapter.getCapabilities@327",
       "label": "adapter.getCapabilities",
       "type": "Method",
       "group": "backend",
@@ -33159,10 +33192,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 303
+      "line": 327
     },
     {
-      "id": "execution/runtime.js#Method:adapter.execute@304",
+      "id": "execution/runtime.js#Method:adapter.execute@328",
       "label": "adapter.execute",
       "type": "Method",
       "group": "backend",
@@ -33170,10 +33203,10 @@
       "description": "",
       "val": 4.5,
       "provenance": "ast",
-      "line": 304
+      "line": 328
     },
     {
-      "id": "execution/runtime.js#Function:finish@336",
+      "id": "execution/runtime.js#Function:finish@360",
       "label": "finish",
       "type": "Function",
       "group": "backend",
@@ -33181,10 +33214,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 336
+      "line": 360
     },
     {
-      "id": "execution/runtime.js#Function:abort@340",
+      "id": "execution/runtime.js#Function:abort@364",
       "label": "abort",
       "type": "Function",
       "group": "backend",
@@ -33192,10 +33225,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 340
+      "line": 364
     },
     {
-      "id": "execution/runtime.js#Method:adapter.writeFile@361",
+      "id": "execution/runtime.js#Method:adapter.writeFile@385",
       "label": "adapter.writeFile",
       "type": "Method",
       "group": "backend",
@@ -33203,10 +33236,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 361
+      "line": 385
     },
     {
-      "id": "execution/runtime.js#Function:abort@367",
+      "id": "execution/runtime.js#Function:abort@391",
       "label": "abort",
       "type": "Function",
       "group": "backend",
@@ -33214,10 +33247,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 367
+      "line": 391
     },
     {
-      "id": "execution/runtime.js#Method:adapter.spawn@378",
+      "id": "execution/runtime.js#Method:adapter.spawn@402",
       "label": "adapter.spawn",
       "type": "Method",
       "group": "backend",
@@ -33225,10 +33258,10 @@
       "description": "",
       "val": 3.5,
       "provenance": "ast",
-      "line": 378
+      "line": 402
     },
     {
-      "id": "execution/runtime.js#Function:cleanup@399",
+      "id": "execution/runtime.js#Function:cleanup@423",
       "label": "cleanup",
       "type": "Function",
       "group": "backend",
@@ -33236,10 +33269,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 399
+      "line": 423
     },
     {
-      "id": "execution/runtime.js#Function:abort@400",
+      "id": "execution/runtime.js#Function:abort@424",
       "label": "abort",
       "type": "Function",
       "group": "backend",
@@ -33247,10 +33280,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 400
+      "line": 424
     },
     {
-      "id": "execution/runtime.js#Method:adapter.kill@407",
+      "id": "execution/runtime.js#Method:adapter.kill@431",
       "label": "adapter.kill",
       "type": "Method",
       "group": "backend",
@@ -33258,10 +33291,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 407
+      "line": 431
     },
     {
-      "id": "execution/runtime.js#Function:done@412",
+      "id": "execution/runtime.js#Function:done@436",
       "label": "done",
       "type": "Function",
       "group": "backend",
@@ -33269,10 +33302,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 412
+      "line": 436
     },
     {
-      "id": "execution/runtime.js#Method:adapter.killProcessTree@418",
+      "id": "execution/runtime.js#Method:adapter.killProcessTree@442",
       "label": "adapter.killProcessTree",
       "type": "Method",
       "group": "backend",
@@ -33280,7 +33313,7 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 418
+      "line": 442
     },
     {
       "id": "execution/runtimeSelector.js#Function:selectedRuntime@3",
@@ -49698,132 +49731,132 @@
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@19",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@21",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 19
+        "line": 21
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@34",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@36",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 34
+        "line": 36
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@48",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@50",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 48
+        "line": 50
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextBase@55",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextBase@57",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 55
+        "line": 57
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@63",
+      "target": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@65",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 63
+        "line": 65
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@92",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@94",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 92
+        "line": 94
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@95",
+      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 95
+        "line": 97
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:canonical@102",
+      "target": "backend/engine/controlledRepairs.js#Function:canonical@104",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 102
+        "line": 104
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
+      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 122
+        "line": 124
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@145",
+      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 145
+        "line": 147
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:callCoder@180",
+      "target": "backend/engine/controlledRepairs.js#Function:callCoder@184",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 180
+        "line": 184
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@252",
+      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 252
+        "line": 256
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:validBinding@291",
+      "target": "backend/engine/controlledRepairs.js#Function:validBinding@295",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 291
+        "line": 295
       }
     },
     {
@@ -69948,27 +69981,17 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@18",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@21",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 18
+        "line": 21
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@33",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 33
-      }
-    },
-    {
-      "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@34",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@34",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -69978,27 +70001,27 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@36",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@35",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 36
+        "line": 35
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@76",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@37",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 76
+        "line": 37
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@77",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@77",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70008,17 +70031,17 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@85",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@78",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 85
+        "line": 78
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@86",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@86",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70028,27 +70051,27 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@90",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@87",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 90
+        "line": 87
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@117",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@91",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 117
+        "line": 91
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@118",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@118",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70058,27 +70081,27 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@122",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@119",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 122
+        "line": 119
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@144",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@123",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 144
+        "line": 123
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@145",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@145",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70088,7 +70111,7 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@146",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@146",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70098,17 +70121,17 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@159",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@147",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 159
+        "line": 147
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@160",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@160",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70118,7 +70141,7 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@161",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@161",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70128,17 +70151,17 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@174",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@162",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 174
+        "line": 162
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@175",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@175",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70148,27 +70171,27 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@179",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@176",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 179
+        "line": 176
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@231",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@180",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 231
+        "line": 180
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.interact@232",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@232",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70178,27 +70201,27 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@241",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.interact@233",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 241
+        "line": 233
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@267",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@242",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 267
+        "line": 242
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@268",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@268",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70208,27 +70231,27 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@273",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@269",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 273
+        "line": 269
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@284",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@274",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 284
+        "line": 274
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@285",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@285",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -70238,102 +70261,112 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@320",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@292",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 320
+        "line": 292
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@321",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@328",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 321
+        "line": 328
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@322",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@329",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 322
+        "line": 329
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@323",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@330",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 323
+        "line": 330
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@334",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@331",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 334
+        "line": 331
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@335",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@342",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 335
+        "line": 342
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@336",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@343",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 336
+        "line": 343
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@370",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@344",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 370
+        "line": 344
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@371",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@378",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 371
+        "line": 378
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@372",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@379",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 372
+        "line": 379
+      }
+    },
+    {
+      "source": "backend/tests/test_p1_b_smoke.js",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@380",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_p1_b_smoke.js",
+        "line": 380
       }
     },
     {
@@ -85098,12 +85131,22 @@
     },
     {
       "source": "backend/verification/smokeVerifier.js",
-      "target": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "target": "backend/verification/smokeVerifier.js#Function:stopRuntimeServices@49",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/smokeVerifier.js",
-        "line": 48
+        "line": 49
+      }
+    },
+    {
+      "source": "backend/verification/smokeVerifier.js",
+      "target": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/verification/smokeVerifier.js",
+        "line": 80
       }
     },
     {
@@ -86424,6 +86467,16 @@
       "location": {
         "file": "execution/entrypoint.js",
         "line": 7
+      }
+    },
+    {
+      "source": "execution/entrypoint.js",
+      "target": "execution/entrypoint.js#Function:stopRuntimeProcesses@28",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/entrypoint.js",
+        "line": 28
       }
     },
     {
@@ -88238,222 +88291,232 @@
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:abort@199",
+      "target": "execution/runtime.js#Function:abort@210",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 199
+        "line": 210
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:captureChildOutput@200",
+      "target": "execution/runtime.js#Function:captureChildOutput@218",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 200
+        "line": 218
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:snapshot@211",
+      "target": "execution/runtime.js#Function:snapshot@229",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 211
+        "line": 229
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:sandboxCwd@219",
+      "target": "execution/runtime.js#Function:sandboxCwd@237",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 219
+        "line": 237
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:validateJobPaths@225",
+      "target": "execution/runtime.js#Function:validateJobPaths@243",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 225
+        "line": 243
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:executeJob@239",
+      "target": "execution/runtime.js#Function:executeJob@257",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 239
+        "line": 257
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:opts@270",
+      "target": "execution/runtime.js#Function:opts@288",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 270
+        "line": 288
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:checkPaths@282",
+      "target": "execution/runtime.js#Function:checkPaths@302",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 282
+        "line": 302
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:disconnectInstallNetworkHelper@287",
+      "target": "execution/runtime.js#Function:disconnectInstallNetworkHelper@307",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 287
+        "line": 307
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Method:adapter.interact@297",
+      "target": "execution/runtime.js#Method:adapter.finishServicePhase@317",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 297
+        "line": 317
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Method:adapter.getCapabilities@303",
+      "target": "execution/runtime.js#Method:adapter.interact@321",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 303
+        "line": 321
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Method:adapter.execute@304",
+      "target": "execution/runtime.js#Method:adapter.getCapabilities@327",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 304
+        "line": 327
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:finish@336",
+      "target": "execution/runtime.js#Method:adapter.execute@328",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 336
+        "line": 328
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:abort@340",
+      "target": "execution/runtime.js#Function:finish@360",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 340
+        "line": 360
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Method:adapter.writeFile@361",
+      "target": "execution/runtime.js#Function:abort@364",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 361
+        "line": 364
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:abort@367",
+      "target": "execution/runtime.js#Method:adapter.writeFile@385",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 367
+        "line": 385
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Method:adapter.spawn@378",
+      "target": "execution/runtime.js#Function:abort@391",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 378
+        "line": 391
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:cleanup@399",
+      "target": "execution/runtime.js#Method:adapter.spawn@402",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 399
+        "line": 402
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:abort@400",
+      "target": "execution/runtime.js#Function:cleanup@423",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 400
+        "line": 423
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Method:adapter.kill@407",
+      "target": "execution/runtime.js#Function:abort@424",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 407
+        "line": 424
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Function:done@412",
+      "target": "execution/runtime.js#Method:adapter.kill@431",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 412
+        "line": 431
       }
     },
     {
       "source": "execution/runtime.js",
-      "target": "execution/runtime.js#Method:adapter.killProcessTree@418",
+      "target": "execution/runtime.js#Function:done@436",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 418
+        "line": 436
+      }
+    },
+    {
+      "source": "execution/runtime.js",
+      "target": "execution/runtime.js#Method:adapter.killProcessTree@442",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 442
       }
     },
     {
@@ -104897,38 +104960,28 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@34",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@48",
+      "source": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@36",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@50",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 40
+        "line": 42
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@63",
-      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@145",
+      "source": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@65",
+      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 68
+        "line": 70
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@63",
-      "target": "backend/engine/controlledRepairs.js#Function:callCoder@180",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/controlledRepairs.js",
-        "line": 77
-      }
-    },
-    {
-      "source": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@63",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@19",
+      "source": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@65",
+      "target": "backend/engine/controlledRepairs.js#Function:callCoder@184",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -104937,48 +104990,48 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@63",
+      "source": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@65",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@21",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 81
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@65",
       "target": "backend/verification/workerFailures.js#Function:digest@6",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 80
+        "line": 82
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@95",
+      "source": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
       "target": "backend/engine/controlledRepairs.js#Function:stop@14",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 97
+        "line": 99
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@95",
-      "target": "backend/engine/controlledRepairs.js#Function:canonical@102",
+      "source": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
+      "target": "backend/engine/controlledRepairs.js#Function:canonical@104",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 104
+        "line": 106
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
       "target": "backend/engine/controlledRepairs.js#Function:stop@14",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/controlledRepairs.js",
-        "line": 127
-      }
-    },
-    {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
-      "target": "backend/verification/verificationContext.js#Function:assertVerificationContext@14",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -104987,48 +105040,38 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "target": "backend/verification/verificationContext.js#Function:assertVerificationContext@14",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 131
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
       "target": "backend/engine/workerRepairs.js#Function:readWorkerSnapshotSync@28",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 130
+        "line": 132
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
       "target": "backend/engine/controlledRepairPlan.js#Function:inspectControlledRepairPlan@65",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 138
+        "line": 140
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:assertCurrent@145",
+      "source": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
       "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/controlledRepairs.js",
-        "line": 147
-      }
-    },
-    {
-      "source": "backend/engine/controlledRepairs.js#Function:assertCurrent@145",
-      "target": "backend/engine/controlledRepairs.js#Function:stop@14",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/controlledRepairs.js",
-        "line": 147
-      }
-    },
-    {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
-      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@145",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105037,8 +105080,18 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@34",
+      "source": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
+      "target": "backend/engine/controlledRepairs.js#Function:stop@14",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 149
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105047,58 +105100,58 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@36",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 153
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
       "target": "backend/verification/workerFailures.js#Function:digest@6",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 166
+        "line": 168
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
       "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 166
+        "line": 168
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:callCoder@180",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@92",
+      "source": "backend/engine/controlledRepairs.js#Function:callCoder@184",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@94",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 183
+        "line": 187
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:callCoder@180",
-      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@145",
+      "source": "backend/engine/controlledRepairs.js#Function:callCoder@184",
+      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 184
+        "line": 188
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:callCoder@180",
+      "source": "backend/engine/controlledRepairs.js#Function:callCoder@184",
       "target": "backend/engine/controlledRepairs.js#Function:stop@14",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/controlledRepairs.js",
-        "line": 186
-      }
-    },
-    {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
-      "target": "backend/engine/controlledRepairs.js#Function:callCoder@180",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105107,73 +105160,83 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
-      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@95",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "target": "backend/engine/controlledRepairs.js#Function:callCoder@184",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 193
+        "line": 194
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@19",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 204
+        "line": 197
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
-      "target": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@63",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@21",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 226
+        "line": 208
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "target": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@65",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 230
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
       "target": "backend/engine/controlledRepairPublication.js#Function:discardRepairPublication@27",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 248
+        "line": 252
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@252",
+      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
       "target": "backend/engine/controlledRepairs.js#Function:stop@14",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 256
+        "line": 260
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@252",
+      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
       "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 258
+        "line": 262
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@252",
+      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
       "target": "backend/contracts/requirementAssertionBindings.js#Function:listRequirementAssertionCandidates@93",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 263
+        "line": 267
       }
     },
     {
@@ -106638,7 +106701,7 @@
     },
     {
       "source": "backend/engine/stages/acceptanceStage.js#Function:runAcceptanceStage@34",
-      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@252",
+      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107848,7 +107911,7 @@
     },
     {
       "source": "backend/engine/workflow.js#Function:executeProjectTasks@119",
-      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
+      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -111788,7 +111851,7 @@
     },
     {
       "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@34",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@36",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -111798,7 +111861,7 @@
     },
     {
       "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextBase@55",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextBase@57",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -111808,7 +111871,7 @@
     },
     {
       "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@48",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@50",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118038,7 +118101,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@252",
+      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118088,7 +118151,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@122",
+      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118128,7 +118191,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@19",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@21",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118138,7 +118201,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@95",
+      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118148,7 +118211,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js#Function:check@196",
-      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@95",
+      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118178,7 +118241,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@34",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@36",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118188,7 +118251,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@48",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@50",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118198,7 +118261,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextBase@55",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextBase@57",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118598,7 +118661,7 @@
     },
     {
       "source": "backend/tests/test_controlled_semantic_plan.js",
-      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@252",
+      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -123688,12 +123751,12 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "target": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 21
+        "line": 22
       }
     },
     {
@@ -135307,68 +135370,58 @@
       }
     },
     {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "target": "backend/verification/serviceManifestVerifier.js#Function:verifyServiceManifest@4",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/smokeVerifier.js",
-        "line": 57
+        "line": 89
       }
     },
     {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "target": "backend/verification/smokeVerifier.js#Function:inferRuntimeChecks@12",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/smokeVerifier.js",
-        "line": 73
+        "line": 105
       }
     },
     {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "target": "backend/verification/roleSessionAdapter.js#Function:prepareManagementDemoUsers@95",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/smokeVerifier.js",
-        "line": 92
+        "line": 124
       }
     },
     {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "target": "backend/verification/roleSessionAdapter.js#Function:createRoleSessionAdapter@105",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/smokeVerifier.js",
-        "line": 95
+        "line": 127
       }
     },
     {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "target": "backend/verification/processVerifier.js#Function:spawnService@48",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/smokeVerifier.js",
-        "line": 107
+        "line": 139
       }
     },
     {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "target": "backend/verification/healthProber.js#Function:probeServiceHealth@3",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/verification/smokeVerifier.js",
-        "line": 116
-      }
-    },
-    {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
-      "target": "backend/verification/databaseVerifier.js#Function:verifyDatabase@10",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -135377,53 +135430,63 @@
       }
     },
     {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
+      "target": "backend/verification/databaseVerifier.js#Function:verifyDatabase@10",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/verification/smokeVerifier.js",
+        "line": 180
+      }
+    },
+    {
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "target": "backend/verification/apiVerifier.js#Function:verifyAPIContract@342",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/smokeVerifier.js",
-        "line": 157
+        "line": 189
       }
     },
     {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "target": "backend/verification/browserVerifier.js#Function:verifyBrowserJourney@25",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/smokeVerifier.js",
-        "line": 163
+        "line": 195
       }
     },
     {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
+      "target": "backend/verification/smokeVerifier.js#Function:stopRuntimeServices@49",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/verification/smokeVerifier.js",
+        "line": 201
+      }
+    },
+    {
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "target": "backend/verification/testInfrastructureVerifier.js#Function:verifyTestInfrastructure@46",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/smokeVerifier.js",
-        "line": 171
+        "line": 203
       }
     },
     {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
+      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@80",
       "target": "backend/verification/roleSessionAdapter.js#Function:demoPasswordEnv@64",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/smokeVerifier.js",
-        "line": 172
-      }
-    },
-    {
-      "source": "backend/verification/smokeVerifier.js#Function:verifyProjectSmoke@48",
-      "target": "backend/verification/processVerifier.js#Function:killService@31",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/verification/smokeVerifier.js",
-        "line": 196
+        "line": 204
       }
     },
     {
@@ -136833,7 +136896,17 @@
       "provenance": "ast",
       "location": {
         "file": "execution/entrypoint.js",
-        "line": 29
+        "line": 65
+      }
+    },
+    {
+      "source": "execution/entrypoint.js",
+      "target": "execution/entrypoint.js#Function:stopRuntimeProcesses@28",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/entrypoint.js",
+        "line": 74
       }
     },
     {
@@ -136843,7 +136916,7 @@
       "provenance": "ast",
       "location": {
         "file": "execution/entrypoint.js",
-        "line": 45
+        "line": 86
       }
     },
     {
@@ -136853,7 +136926,7 @@
       "provenance": "ast",
       "location": {
         "file": "execution/entrypoint.js",
-        "line": 47
+        "line": 88
       }
     },
     {
@@ -138143,42 +138216,22 @@
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 199
+        "line": 203
       }
     },
     {
-      "source": "execution/runtime.js#Function:captureChildOutput@200",
+      "source": "execution/runtime.js#Function:captureChildOutput@218",
       "target": "execution/outputRetention.js#Function:createOutputRetainer@6",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 201
+        "line": 219
       }
     },
     {
-      "source": "execution/runtime.js#Function:captureChildOutput@200",
-      "target": "execution/runtime.js#Function:snapshot@211",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 216
-      }
-    },
-    {
-      "source": "execution/runtime.js#Function:sandboxCwd@219",
-      "target": "execution/runtime.js#Function:validateWorkspacePath@177",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 221
-      }
-    },
-    {
-      "source": "execution/runtime.js#Function:validateJobPaths@225",
-      "target": "execution/runtime.js#Function:validateWorkspacePath@177",
+      "source": "execution/runtime.js#Function:captureChildOutput@218",
+      "target": "execution/runtime.js#Function:snapshot@229",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -138187,28 +138240,28 @@
       }
     },
     {
-      "source": "execution/runtime.js#Function:executeJob@239",
+      "source": "execution/runtime.js#Function:sandboxCwd@237",
+      "target": "execution/runtime.js#Function:validateWorkspacePath@177",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 239
+      }
+    },
+    {
+      "source": "execution/runtime.js#Function:validateJobPaths@243",
+      "target": "execution/runtime.js#Function:validateWorkspacePath@177",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 252
+      }
+    },
+    {
+      "source": "execution/runtime.js#Function:executeJob@257",
       "target": "execution/runtime.js#Function:validateDependencySources@153",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 251
-      }
-    },
-    {
-      "source": "execution/runtime.js#Function:executeJob@239",
-      "target": "execution/runtime.js#Function:resourceNames@66",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 262
-      }
-    },
-    {
-      "source": "execution/runtime.js#Function:executeJob@239",
-      "target": "execution/runtime.js#Function:validateJobPaths@225",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -138217,148 +138270,148 @@
       }
     },
     {
-      "source": "execution/runtime.js#Function:executeJob@239",
+      "source": "execution/runtime.js#Function:executeJob@257",
+      "target": "execution/runtime.js#Function:resourceNames@66",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 280
+      }
+    },
+    {
+      "source": "execution/runtime.js#Function:executeJob@257",
+      "target": "execution/runtime.js#Function:validateJobPaths@243",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 287
+      }
+    },
+    {
+      "source": "execution/runtime.js#Function:executeJob@257",
       "target": "execution/commandDiagnostics.js#Function:createCommandReporter@29",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 271
+        "line": 289
       }
     },
     {
-      "source": "execution/runtime.js#Function:executeJob@239",
+      "source": "execution/runtime.js#Function:executeJob@257",
       "target": "execution/runtime.js#Function:docker@72",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 274
+        "line": 292
       }
     },
     {
-      "source": "execution/runtime.js#Function:executeJob@239",
-      "target": "execution/runtime.js#Function:opts@270",
+      "source": "execution/runtime.js#Function:executeJob@257",
+      "target": "execution/runtime.js#Function:opts@288",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 274
+        "line": 292
       }
     },
     {
-      "source": "execution/runtime.js#Function:executeJob@239",
+      "source": "execution/runtime.js#Function:executeJob@257",
       "target": "execution/runtime.js#Function:getIsolationArgs@30",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 276
+        "line": 294
       }
     },
     {
-      "source": "execution/runtime.js#Function:executeJob@239",
+      "source": "execution/runtime.js#Function:executeJob@257",
       "target": "execution/runtime.js#Function:waitForReadiness@199",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 281
+        "line": 301
       }
     },
     {
-      "source": "execution/runtime.js#Function:checkPaths@282",
+      "source": "execution/runtime.js#Function:checkPaths@302",
       "target": "execution/runtime.js#Function:docker@72",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 284
+        "line": 304
       }
     },
     {
-      "source": "execution/runtime.js#Function:checkPaths@282",
-      "target": "execution/runtime.js#Function:opts@270",
+      "source": "execution/runtime.js#Function:checkPaths@302",
+      "target": "execution/runtime.js#Function:opts@288",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 284
+        "line": 304
       }
     },
     {
-      "source": "execution/runtime.js#Function:disconnectInstallNetworkHelper@287",
+      "source": "execution/runtime.js#Function:disconnectInstallNetworkHelper@307",
       "target": "execution/runtime.js#Function:docker@72",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 290
+        "line": 310
       }
     },
     {
-      "source": "execution/runtime.js#Function:disconnectInstallNetworkHelper@287",
-      "target": "execution/runtime.js#Function:opts@270",
+      "source": "execution/runtime.js#Function:disconnectInstallNetworkHelper@307",
+      "target": "execution/runtime.js#Function:opts@288",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 290
+        "line": 310
       }
     },
     {
-      "source": "execution/runtime.js#Method:adapter.interact@297",
-      "target": "execution/runtime.js#Method:adapter.execute@304",
+      "source": "execution/runtime.js#Method:adapter.finishServicePhase@317",
+      "target": "execution/runtime.js#Function:docker@72",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 298
+        "line": 319
       }
     },
     {
-      "source": "execution/runtime.js#Method:adapter.execute@304",
-      "target": "execution/runtime.js#Function:checkPaths@282",
+      "source": "execution/runtime.js#Method:adapter.finishServicePhase@317",
+      "target": "execution/runtime.js#Function:opts@288",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 314
+        "line": 319
       }
     },
     {
-      "source": "execution/runtime.js#Method:adapter.execute@304",
-      "target": "execution/runtime.js#Function:sandboxCwd@219",
+      "source": "execution/runtime.js#Method:adapter.interact@321",
+      "target": "execution/runtime.js#Method:adapter.execute@328",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 316
+        "line": 322
       }
     },
     {
-      "source": "execution/runtime.js#Method:adapter.execute@304",
-      "target": "execution/runtime.js#Function:filterRuntimeEnvironment@11",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 317
-      }
-    },
-    {
-      "source": "execution/runtime.js#Method:adapter.execute@304",
-      "target": "execution/runtime.js#Function:commandTimeoutMs@105",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 329
-      }
-    },
-    {
-      "source": "execution/runtime.js#Method:adapter.execute@304",
-      "target": "execution/runtime.js#Function:captureChildOutput@200",
+      "source": "execution/runtime.js#Method:adapter.execute@328",
+      "target": "execution/runtime.js#Function:checkPaths@302",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -138367,8 +138420,38 @@
       }
     },
     {
-      "source": "execution/runtime.js#Method:adapter.writeFile@361",
-      "target": "execution/runtime.js#Function:checkPaths@282",
+      "source": "execution/runtime.js#Method:adapter.execute@328",
+      "target": "execution/runtime.js#Function:sandboxCwd@237",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 340
+      }
+    },
+    {
+      "source": "execution/runtime.js#Method:adapter.execute@328",
+      "target": "execution/runtime.js#Function:filterRuntimeEnvironment@11",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 341
+      }
+    },
+    {
+      "source": "execution/runtime.js#Method:adapter.execute@328",
+      "target": "execution/runtime.js#Function:commandTimeoutMs@105",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 353
+      }
+    },
+    {
+      "source": "execution/runtime.js#Method:adapter.execute@328",
+      "target": "execution/runtime.js#Function:captureChildOutput@218",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -138377,123 +138460,133 @@
       }
     },
     {
-      "source": "execution/runtime.js#Method:adapter.spawn@378",
-      "target": "execution/runtime.js#Function:sandboxCwd@219",
+      "source": "execution/runtime.js#Method:adapter.writeFile@385",
+      "target": "execution/runtime.js#Function:checkPaths@302",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 385
+        "line": 386
       }
     },
     {
-      "source": "execution/runtime.js#Method:adapter.spawn@378",
+      "source": "execution/runtime.js#Method:adapter.spawn@402",
+      "target": "execution/runtime.js#Function:sandboxCwd@237",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 409
+      }
+    },
+    {
+      "source": "execution/runtime.js#Method:adapter.spawn@402",
       "target": "execution/runtime.js#Function:filterRuntimeEnvironment@11",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 385
+        "line": 409
       }
     },
     {
-      "source": "execution/runtime.js#Method:adapter.spawn@378",
+      "source": "execution/runtime.js#Method:adapter.spawn@402",
       "target": "execution/runtime.js#Function:buildContainerExecArgs@111",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 391
+        "line": 415
       }
     },
     {
-      "source": "execution/runtime.js#Function:abort@400",
-      "target": "execution/runtime.js#Function:cleanup@399",
+      "source": "execution/runtime.js#Function:abort@424",
+      "target": "execution/runtime.js#Function:cleanup@423",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 400
+        "line": 424
       }
     },
     {
-      "source": "execution/runtime.js#Method:adapter.spawn@378",
-      "target": "execution/runtime.js#Function:cleanup@399",
+      "source": "execution/runtime.js#Method:adapter.spawn@402",
+      "target": "execution/runtime.js#Function:cleanup@423",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
-        "line": 403
+        "line": 427
       }
     },
     {
-      "source": "execution/runtime.js#Method:adapter.kill@407",
-      "target": "execution/runtime.js#Function:done@412",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 414
-      }
-    },
-    {
-      "source": "execution/runtime.js#Method:adapter.killProcessTree@418",
-      "target": "execution/runtime.js#Method:adapter.kill@407",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 418
-      }
-    },
-    {
-      "source": "execution/runtime.js#Function:executeJob@239",
-      "target": "execution/jobExecutor.js#Function:prepareDependencies@30",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 421
-      }
-    },
-    {
-      "source": "execution/runtime.js#Function:executeJob@239",
-      "target": "execution/runtime.js#Function:disconnectInstallNetworkHelper@287",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 423
-      }
-    },
-    {
-      "source": "execution/runtime.js#Function:executeJob@239",
-      "target": "execution/jobExecutor.js#Function:executeTypecheckJob@149",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 428
-      }
-    },
-    {
-      "source": "execution/runtime.js#Function:executeJob@239",
-      "target": "execution/jobExecutor.js#Function:executeVerificationJob@143",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/runtime.js",
-        "line": 429
-      }
-    },
-    {
-      "source": "execution/runtime.js#Function:executeJob@239",
-      "target": "execution/runtime.js#Function:cleanupOwned@190",
+      "source": "execution/runtime.js#Method:adapter.kill@431",
+      "target": "execution/runtime.js#Function:done@436",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/runtime.js",
         "line": 438
+      }
+    },
+    {
+      "source": "execution/runtime.js#Method:adapter.killProcessTree@442",
+      "target": "execution/runtime.js#Method:adapter.kill@431",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 442
+      }
+    },
+    {
+      "source": "execution/runtime.js#Function:executeJob@257",
+      "target": "execution/jobExecutor.js#Function:prepareDependencies@30",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 445
+      }
+    },
+    {
+      "source": "execution/runtime.js#Function:executeJob@257",
+      "target": "execution/runtime.js#Function:disconnectInstallNetworkHelper@307",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 447
+      }
+    },
+    {
+      "source": "execution/runtime.js#Function:executeJob@257",
+      "target": "execution/jobExecutor.js#Function:executeTypecheckJob@149",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 452
+      }
+    },
+    {
+      "source": "execution/runtime.js#Function:executeJob@257",
+      "target": "execution/jobExecutor.js#Function:executeVerificationJob@143",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 453
+      }
+    },
+    {
+      "source": "execution/runtime.js#Function:executeJob@257",
+      "target": "execution/runtime.js#Function:cleanupOwned@190",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/runtime.js",
+        "line": 462
       }
     },
     {
@@ -138528,7 +138621,7 @@
     },
     {
       "source": "execution/runtimeSelector.js#Function:executeJob@8",
-      "target": "execution/runtime.js#Function:executeJob@239",
+      "target": "execution/runtime.js#Function:executeJob@257",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -139728,7 +139821,7 @@
     },
     {
       "source": "execution/tests/runtime.integration.test.js",
-      "target": "execution/runtime.js#Function:executeJob@239",
+      "target": "execution/runtime.js#Function:executeJob@257",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -139788,7 +139881,7 @@
     },
     {
       "source": "execution/tests/runtime.test.js",
-      "target": "execution/runtime.js#Function:executeJob@239",
+      "target": "execution/runtime.js#Function:executeJob@257",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -139818,7 +139911,7 @@
     },
     {
       "source": "execution/tests/runtime.test.js",
-      "target": "execution/runtime.js#Function:captureChildOutput@200",
+      "target": "execution/runtime.js#Function:captureChildOutput@218",
       "label": "calls",
       "provenance": "ast",
       "location": {
