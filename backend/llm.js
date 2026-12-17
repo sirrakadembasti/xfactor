@@ -240,6 +240,9 @@ export async function generateLLMResponse(messages, options = {}) {
     // 1. GOOGLE GEMINI PROVIDER (Resmi SDK ve Yerel REST API Çağrısı)
     // =========================================================================
     if (provider === 'google') {
+        const generationConfig = { maxOutputTokens,
+            ...(/^gemini-[34](?:\.|-)/.test(aiModel) && options.googleThinkingLevel === 'low' && options.thinking !== 'enabled'
+                ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) };
         // Önce Resmi SDK'yı dene
         // Agent tasks already own a bounded retry loop. Use the native REST
         // path directly when its budget is explicit: SDK fallback would add
@@ -254,7 +257,7 @@ export async function generateLLMResponse(messages, options = {}) {
             const model = genAI.getGenerativeModel({
                 model: aiModel,
                 systemInstruction: systemInstruction,
-                generationConfig: { maxOutputTokens }
+                generationConfig
             });
 
             let contents = messages
@@ -308,14 +311,7 @@ export async function generateLLMResponse(messages, options = {}) {
                 contents = [{ role: 'user', parts: [{ text: systemMsg?.content || 'Lütfen görevi tamamlayınız.' }] }];
             }
 
-            const requestPayload = {
-                contents,
-                generationConfig: {
-                    maxOutputTokens,
-                    ...(/^gemini-3(?:\.|-)/.test(aiModel) && options.googleThinkingLevel === 'low'
-                        ? { thinkingConfig: { thinkingLevel: 'low' } } : {})
-                }
-            };
+            const requestPayload = { contents, generationConfig };
             if (systemMsg) {
                 requestPayload.systemInstruction = { parts: [{ text: systemMsg.content }] };
             }

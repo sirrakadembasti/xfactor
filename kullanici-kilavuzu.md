@@ -196,6 +196,8 @@ Worker, çalışma zamanı kontrollerinden sonra başlattığı servisleri kapat
 
 Son doğrulama yalnız altyapı kesintisiyle durmuşsa sohbet **Yalnız Yeniden Doğrula** seçeneğini gösterir. Registry 502 yanıtı, bağımlılık kurulum süresinin dolması ve Docker erişim hatası kendi koşularında kayıtlıdır. Eski ürün hataları inceleme geçmişinde görülebilir. Açık altyapı kaydı, aynı sözleşmenin bağımsız doğrulaması başarıyla sonuçlandığında kapanır.
 
+Proje sahibi `POST /api/projects/:id/repair-proposal` isteğinde `contractId` ile birlikte `diagnosticNotes` alanına `runId` ve kısa, maskelenmiş bir `text` ekleyebilir. Koşu kimliği güncel başarısız doğrulamayla eşleşmelidir. Manager bu gözlemlerle yeni bir öneri hazırlar. Kaynak değişikliği ayrı onarım işlemiyle başlar.
+
 ---
 
 ## 4. Uçtan Uca Kullanım Adımları (A'dan Z'ye)

@@ -1957,7 +1957,7 @@
       "group": "tests",
       "file": "backend/tests/test_controlled_repair_routes.js",
       "description": "",
-      "val": 33.5,
+      "val": 34.5,
       "provenance": "ast"
     },
     {
@@ -13757,7 +13757,7 @@
       "line": 62
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:failedCheckSourcePaths@83",
+      "id": "backend/routes/projectRepairRoutes.js#Function:failedCheckSourcePaths@91",
       "label": "failedCheckSourcePaths",
       "type": "Function",
       "group": "backend",
@@ -13765,10 +13765,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 83
+      "line": 91
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:namedIn@89",
+      "id": "backend/routes/projectRepairRoutes.js#Function:namedIn@97",
       "label": "namedIn",
       "type": "Function",
       "group": "backend",
@@ -13776,10 +13776,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 89
+      "line": 97
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@95",
+      "id": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@103",
       "label": "buildRepairSourceFacts",
       "type": "Function",
       "group": "backend",
@@ -13787,10 +13787,10 @@
       "description": "",
       "val": 4,
       "provenance": "ast",
-      "line": 95
+      "line": 103
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:reject@114",
+      "id": "backend/routes/projectRepairRoutes.js#Function:reject@122",
       "label": "reject",
       "type": "Function",
       "group": "backend",
@@ -13798,10 +13798,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 114
+      "line": 122
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:parseProposal@117",
+      "id": "backend/routes/projectRepairRoutes.js#Function:parseProposal@125",
       "label": "parseProposal",
       "type": "Function",
       "group": "backend",
@@ -13809,10 +13809,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 117
+      "line": 125
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "id": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "label": "registerProjectRepairRoutes",
       "type": "Function",
       "group": "backend",
@@ -13820,10 +13820,10 @@
       "description": "",
       "val": 14,
       "provenance": "ast",
-      "line": 122
+      "line": 130
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:callManager@158",
+      "id": "backend/routes/projectRepairRoutes.js#Function:callManager@173",
       "label": "callManager",
       "type": "Function",
       "group": "backend",
@@ -13831,10 +13831,10 @@
       "description": "",
       "val": 3.5,
       "provenance": "ast",
-      "line": 158
+      "line": 173
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:excerpt@189",
+      "id": "backend/routes/projectRepairRoutes.js#Function:excerpt@206",
       "label": "excerpt",
       "type": "Function",
       "group": "backend",
@@ -13842,10 +13842,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 189
+      "line": 206
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
+      "id": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
       "label": "registerControlledRepairExecutionRoutes",
       "type": "Function",
       "group": "backend",
@@ -13853,10 +13853,10 @@
       "description": "",
       "val": 10.5,
       "provenance": "ast",
-      "line": 286
+      "line": 304
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@319",
+      "id": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@337",
       "label": "assertBaseline",
       "type": "Function",
       "group": "backend",
@@ -13864,10 +13864,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 319
+      "line": 337
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@343",
+      "id": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@361",
       "label": "operation.cancel",
       "type": "Method",
       "group": "backend",
@@ -13875,10 +13875,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 343
+      "line": 361
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:stale@353",
+      "id": "backend/routes/projectRepairRoutes.js#Function:stale@371",
       "label": "stale",
       "type": "Function",
       "group": "backend",
@@ -13886,10 +13886,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 353
+      "line": 371
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:readApproved@356",
+      "id": "backend/routes/projectRepairRoutes.js#Function:readApproved@374",
       "label": "readApproved",
       "type": "Function",
       "group": "backend",
@@ -13897,10 +13897,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 356
+      "line": 374
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:readLatest@357",
+      "id": "backend/routes/projectRepairRoutes.js#Function:readLatest@375",
       "label": "readLatest",
       "type": "Function",
       "group": "backend",
@@ -13908,10 +13908,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 357
+      "line": 375
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@361",
+      "id": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@379",
       "label": "readSourceHash",
       "type": "Function",
       "group": "backend",
@@ -13919,10 +13919,10 @@
       "description": "",
       "val": 4,
       "provenance": "ast",
-      "line": 361
+      "line": 379
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@379",
+      "id": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@397",
       "label": "authorizedActive",
       "type": "Function",
       "group": "backend",
@@ -13930,10 +13930,10 @@
       "description": "",
       "val": 3.5,
       "provenance": "ast",
-      "line": 379
+      "line": 397
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@418",
+      "id": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@436",
       "label": "assertBaseline",
       "type": "Function",
       "group": "backend",
@@ -13941,10 +13941,10 @@
       "description": "",
       "val": 5,
       "provenance": "ast",
-      "line": 418
+      "line": 436
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@448",
+      "id": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@466",
       "label": "operation.cancel",
       "type": "Method",
       "group": "backend",
@@ -13952,10 +13952,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 448
+      "line": 466
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@505",
+      "id": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@523",
       "label": "operation.cancel",
       "type": "Method",
       "group": "backend",
@@ -13963,7 +13963,7 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 505
+      "line": 523
     },
     {
       "id": "backend/routes/projectRoutes.js#Function:getActionId@53",
@@ -17324,7 +17324,7 @@
       "line": 199
     },
     {
-      "id": "backend/tests/test_controlled_repair_routes.js#Function:file@220",
+      "id": "backend/tests/test_controlled_repair_routes.js#Function:file@229",
       "label": "file",
       "type": "Function",
       "group": "tests",
@@ -17332,10 +17332,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 220
+      "line": 229
     },
     {
-      "id": "backend/tests/test_controlled_repair_routes.js#Method:activeProfileTimeoutMs@250",
+      "id": "backend/tests/test_controlled_repair_routes.js#Method:activeProfileTimeoutMs@259",
       "label": "activeProfileTimeoutMs",
       "type": "Method",
       "group": "tests",
@@ -17343,10 +17343,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 250
+      "line": 259
     },
     {
-      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@251",
+      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@260",
       "label": "managerResponder",
       "type": "Method",
       "group": "tests",
@@ -17354,10 +17354,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 251
+      "line": 260
     },
     {
-      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@263",
+      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@273",
       "label": "managerResponder",
       "type": "Method",
       "group": "tests",
@@ -17365,10 +17365,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 263
+      "line": 273
     },
     {
-      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@272",
+      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@282",
       "label": "managerResponder",
       "type": "Method",
       "group": "tests",
@@ -17376,10 +17376,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 272
+      "line": 282
     },
     {
-      "id": "backend/tests/test_controlled_repair_routes.js#Method:loadContext@288",
+      "id": "backend/tests/test_controlled_repair_routes.js#Method:loadContext@298",
       "label": "loadContext",
       "type": "Method",
       "group": "tests",
@@ -17387,10 +17387,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 288
+      "line": 298
     },
     {
-      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@288",
+      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@298",
       "label": "managerResponder",
       "type": "Method",
       "group": "tests",
@@ -17398,29 +17398,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 288
-    },
-    {
-      "id": "backend/tests/test_controlled_repair_routes.js#Method:readState@299",
-      "label": "readState",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_controlled_repair_routes.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 299
-    },
-    {
-      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@300",
-      "label": "managerResponder",
-      "type": "Method",
-      "group": "tests",
-      "file": "backend/tests/test_controlled_repair_routes.js",
-      "description": "",
-      "val": 1.5,
-      "provenance": "ast",
-      "line": 300
+      "line": 298
     },
     {
       "id": "backend/tests/test_controlled_repair_routes.js#Method:readState@309",
@@ -17443,6 +17421,50 @@
       "val": 1.5,
       "provenance": "ast",
       "line": 310
+    },
+    {
+      "id": "backend/tests/test_controlled_repair_routes.js#Method:readState@327",
+      "label": "readState",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_controlled_repair_routes.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 327
+    },
+    {
+      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@328",
+      "label": "managerResponder",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_controlled_repair_routes.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 328
+    },
+    {
+      "id": "backend/tests/test_controlled_repair_routes.js#Method:readState@336",
+      "label": "readState",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_controlled_repair_routes.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 336
+    },
+    {
+      "id": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@337",
+      "label": "managerResponder",
+      "type": "Method",
+      "group": "tests",
+      "file": "backend/tests/test_controlled_repair_routes.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 337
     },
     {
       "id": "package:node:child_process",
@@ -40844,7 +40866,7 @@
       "line": 196
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-proposal@124",
+      "id": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-proposal@132",
       "label": "POST /:id/repair-proposal",
       "type": "HttpRoute",
       "group": "backend",
@@ -40852,10 +40874,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 124
+      "line": 132
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair@293",
+      "id": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair@311",
       "label": "POST /:id/repair",
       "type": "HttpRoute",
       "group": "backend",
@@ -40863,10 +40885,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 293
+      "line": 311
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-review@350",
+      "id": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-review@368",
       "label": "POST /:id/repair-review",
       "type": "HttpRoute",
       "group": "backend",
@@ -40874,10 +40896,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 350
+      "line": 368
     },
     {
-      "id": "backend/routes/projectRepairRoutes.js#route:POST /:id/reverify@465",
+      "id": "backend/routes/projectRepairRoutes.js#route:POST /:id/reverify@483",
       "label": "POST /:id/reverify",
       "type": "HttpRoute",
       "group": "backend",
@@ -40885,7 +40907,7 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 465
+      "line": 483
     },
     {
       "id": "backend/routes/projectRoutes.js#route:GET /@420",
@@ -56221,57 +56243,37 @@
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:failedCheckSourcePaths@83",
+      "target": "backend/routes/projectRepairRoutes.js#Function:failedCheckSourcePaths@91",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 83
+        "line": 91
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:namedIn@89",
+      "target": "backend/routes/projectRepairRoutes.js#Function:namedIn@97",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 89
+        "line": 97
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@95",
+      "target": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@103",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 95
+        "line": 103
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:reject@114",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 114
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:parseProposal@117",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 117
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "target": "backend/routes/projectRepairRoutes.js#Function:reject@122",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -56281,87 +56283,67 @@
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:callManager@158",
+      "target": "backend/routes/projectRepairRoutes.js#Function:parseProposal@125",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 158
+        "line": 125
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:excerpt@189",
+      "target": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 189
+        "line": 130
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
+      "target": "backend/routes/projectRepairRoutes.js#Function:callManager@173",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 286
+        "line": 173
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@319",
+      "target": "backend/routes/projectRepairRoutes.js#Function:excerpt@206",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 319
+        "line": 206
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@343",
+      "target": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 343
+        "line": 304
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:stale@353",
+      "target": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@337",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 353
+        "line": 337
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:readApproved@356",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 356
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:readLatest@357",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 357
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@361",
+      "target": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@361",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -56371,7 +56353,37 @@
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@379",
+      "target": "backend/routes/projectRepairRoutes.js#Function:stale@371",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 371
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js",
+      "target": "backend/routes/projectRepairRoutes.js#Function:readApproved@374",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 374
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js",
+      "target": "backend/routes/projectRepairRoutes.js#Function:readLatest@375",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 375
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js",
+      "target": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@379",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -56381,32 +56393,42 @@
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@418",
+      "target": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@397",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 418
+        "line": 397
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@448",
+      "target": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@436",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 448
+        "line": 436
       }
     },
     {
       "source": "backend/routes/projectRepairRoutes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@505",
+      "target": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@466",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 505
+        "line": 466
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js",
+      "target": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@523",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 523
       }
     },
     {
@@ -61921,92 +61943,72 @@
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/tests/test_controlled_repair_routes.js#Function:file@220",
+      "target": "backend/tests/test_controlled_repair_routes.js#Function:file@229",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 220
+        "line": 229
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/tests/test_controlled_repair_routes.js#Method:activeProfileTimeoutMs@250",
+      "target": "backend/tests/test_controlled_repair_routes.js#Method:activeProfileTimeoutMs@259",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 250
+        "line": 259
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@251",
+      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@260",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 251
+        "line": 260
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@263",
+      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@273",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 263
+        "line": 273
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@272",
+      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@282",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 272
+        "line": 282
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/tests/test_controlled_repair_routes.js#Method:loadContext@288",
+      "target": "backend/tests/test_controlled_repair_routes.js#Method:loadContext@298",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 288
+        "line": 298
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@288",
+      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@298",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 288
-      }
-    },
-    {
-      "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/tests/test_controlled_repair_routes.js#Method:readState@299",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 299
-      }
-    },
-    {
-      "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@300",
-      "label": "contains",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 300
+        "line": 298
       }
     },
     {
@@ -62027,6 +62029,46 @@
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
         "line": 310
+      }
+    },
+    {
+      "source": "backend/tests/test_controlled_repair_routes.js",
+      "target": "backend/tests/test_controlled_repair_routes.js#Method:readState@327",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_controlled_repair_routes.js",
+        "line": 327
+      }
+    },
+    {
+      "source": "backend/tests/test_controlled_repair_routes.js",
+      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@328",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_controlled_repair_routes.js",
+        "line": 328
+      }
+    },
+    {
+      "source": "backend/tests/test_controlled_repair_routes.js",
+      "target": "backend/tests/test_controlled_repair_routes.js#Method:readState@336",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_controlled_repair_routes.js",
+        "line": 336
+      }
+    },
+    {
+      "source": "backend/tests/test_controlled_repair_routes.js",
+      "target": "backend/tests/test_controlled_repair_routes.js#Method:managerResponder@337",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_controlled_repair_routes.js",
+        "line": 337
       }
     },
     {
@@ -109486,7 +109528,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/llm.js",
-        "line": 276
+        "line": 279
       }
     },
     {
@@ -109496,7 +109538,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/llm.js",
-        "line": 279
+        "line": 282
       }
     },
     {
@@ -109506,7 +109548,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/llm.js",
-        "line": 291
+        "line": 294
       }
     },
     {
@@ -109516,7 +109558,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/llm.js",
-        "line": 328
+        "line": 324
       }
     },
     {
@@ -109526,7 +109568,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/llm.js",
-        "line": 330
+        "line": 326
       }
     },
     {
@@ -109536,7 +109578,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/llm.js",
-        "line": 348
+        "line": 344
       }
     },
     {
@@ -109546,7 +109588,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/llm.js",
-        "line": 396
+        "line": 392
       }
     },
     {
@@ -111700,38 +111742,18 @@
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:failedCheckSourcePaths@83",
-      "target": "backend/routes/projectRepairRoutes.js#Function:namedIn@89",
+      "source": "backend/routes/projectRepairRoutes.js#Function:failedCheckSourcePaths@91",
+      "target": "backend/routes/projectRepairRoutes.js#Function:namedIn@97",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 93
+        "line": 101
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@95",
+      "source": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@103",
       "target": "backend/routes/projectRepairRoutes.js#Function:sourceFactRank@50",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 100
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@95",
-      "target": "backend/verification/workerFailures.js#Function:digest@6",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 104
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@95",
-      "target": "backend/observability.js#Function:redactSensitiveText@32",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -111740,38 +111762,28 @@
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:parseProposal@117",
-      "target": "backend/routes/projectRepairRoutes.js#Function:reject@114",
+      "source": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@103",
+      "target": "backend/verification/workerFailures.js#Function:digest@6",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 118
+        "line": 112
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-proposal@124",
-      "label": "registers_route",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 124
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/security.js#Function:asyncHandler@283",
+      "source": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@103",
+      "target": "backend/observability.js#Function:redactSensitiveText@32",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 124
+        "line": 116
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/routes/projectRepairRoutes.js#Function:reject@114",
+      "source": "backend/routes/projectRepairRoutes.js#Function:parseProposal@125",
+      "target": "backend/routes/projectRepairRoutes.js#Function:reject@122",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -111780,58 +111792,58 @@
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
+      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-proposal@132",
+      "label": "registers_route",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 132
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
+      "target": "backend/security.js#Function:asyncHandler@283",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 132
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
+      "target": "backend/routes/projectRepairRoutes.js#Function:reject@122",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 134
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/contracts/requirementAssertionBindings.js#Function:listRequirementAssertionCandidates@93",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 143
+        "line": 158
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/engine/controlledRepairPlan.js#Function:protectedSuccessfulRepairPaths@6",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 145
+        "line": 160
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 149
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/engine/controlledRepairPlan.js#Function:inspectControlledRepairPlan@65",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 154
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:callManager@158",
-      "target": "backend/routes/projectRepairRoutes.js#Function:repairProposalTimeoutMs@27",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 161
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:callManager@158",
-      "target": "llm-yonetimi/src/runtime.js#Function:classifyLLMError@14",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -111840,218 +111852,218 @@
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:callManager@158",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
+      "target": "backend/engine/controlledRepairPlan.js#Function:inspectControlledRepairPlan@65",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 169
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:callManager@173",
+      "target": "backend/routes/projectRepairRoutes.js#Function:repairProposalTimeoutMs@27",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 176
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:callManager@173",
+      "target": "llm-yonetimi/src/runtime.js#Function:classifyLLMError@14",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 180
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:callManager@173",
       "target": "backend/observability.js#Function:logError@113",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 165
+        "line": 181
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/observability.js#Function:redactSensitiveValue@70",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 178
+        "line": 194
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/engine/controlledRepairPlan.js#Function:requiredLintRepairPaths@54",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 187
+        "line": 204
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/routes/projectRepairRoutes.js#Function:failingTapBlocks@62",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 191
+        "line": 208
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/routes/projectRepairRoutes.js#Function:excerpt@189",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
+      "target": "backend/routes/projectRepairRoutes.js#Function:excerpt@206",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 193
+        "line": 210
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@95",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
+      "target": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@103",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 205
+        "line": 222
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/routes/projectRepairRoutes.js#Function:failedCheckSourcePaths@83",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
+      "target": "backend/routes/projectRepairRoutes.js#Function:failedCheckSourcePaths@91",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 206
+        "line": 223
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/routes/projectRepairRoutes.js#Function:callManager@158",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
+      "target": "backend/routes/projectRepairRoutes.js#Function:callManager@173",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 224
+        "line": 242
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
-      "target": "backend/routes/projectRepairRoutes.js#Function:parseProposal@117",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
+      "target": "backend/routes/projectRepairRoutes.js#Function:parseProposal@125",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 230
+        "line": 248
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@36",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 233
+        "line": 251
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextBase@57",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 237
+        "line": 255
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/engine/controlledRepairs.js#Function:controlledRepairBatchGrowth@50",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 243
+        "line": 261
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/observability.js#Function:logWarning@117",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 258
+        "line": 276
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/routes/projectRepairRoutes.js#Function:repairProposalCorrectionMessage@34",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 260
+        "line": 278
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/observability.js#Function:logError@113",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 274
+        "line": 292
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/observability.js#Function:buildErrorResponse@121",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 279
+        "line": 297
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "target": "backend/observability.js#Function:redactSensitiveText@32",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 279
+        "line": 297
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair@293",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair@311",
       "label": "registers_route",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 293
+        "line": 311
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
       "target": "backend/security.js#Function:asyncHandler@283",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 293
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/workflowAttempts.js#Function:getActiveWorkflowAttempt@61",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 300
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/engine/controlledRepairContext.js#Function:readControlledRepairContext@30",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 310
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/engine/controlledRepairPlan.js#Function:inspectControlledRepairPlan@65",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -112060,48 +112072,58 @@
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/workflowAttempts.js#Function:getActiveWorkflowAttempt@61",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 318
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/engine/controlledRepairContext.js#Function:readControlledRepairContext@30",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 328
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/engine/controlledRepairPlan.js#Function:inspectControlledRepairPlan@65",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 329
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
       "target": "backend/workflowAttempts.js#Function:acquireWorkflowLease@98",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 315
+        "line": 333
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@319",
+      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@337",
       "target": "backend/engine/controlledRepairContext.js#Function:assertControlledRepairBaseline@19",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 321
+        "line": 339
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@319",
+      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@337",
       "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 322
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@319",
-      "target": "backend/engine/workerRepairs.js#Function:readWorkerSnapshotSync@28",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 322
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/workflowAttempts.js#Function:releaseWorkflowLease@254",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -112110,68 +112132,48 @@
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@343",
-      "target": "backend/engine/cancellation.js#Function:abortProjectExecution@26",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 343
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/observability.js#Function:logError@113",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 345
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/projectRepository.js#Function:getProject@150",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 347
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-review@350",
-      "label": "registers_route",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 350
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@361",
-      "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 362
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@361",
+      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@337",
       "target": "backend/engine/workerRepairs.js#Function:readWorkerSnapshotSync@28",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 362
+        "line": 340
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@361",
-      "target": "backend/routes/projectRepairRoutes.js#Function:stale@353",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/workflowAttempts.js#Function:releaseWorkflowLease@254",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 358
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@361",
+      "target": "backend/engine/cancellation.js#Function:abortProjectExecution@26",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 361
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/observability.js#Function:logError@113",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 363
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/projectRepository.js#Function:getProject@150",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -112180,108 +112182,108 @@
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/routes/projectRepairRoutes.js#Function:readApproved@356",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-review@368",
+      "label": "registers_route",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 368
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@379",
+      "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 374
+        "line": 380
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/routes/projectRepairRoutes.js#Function:stale@353",
+      "source": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@379",
+      "target": "backend/engine/workerRepairs.js#Function:readWorkerSnapshotSync@28",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 376
+        "line": 380
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@379",
+      "source": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@379",
+      "target": "backend/routes/projectRepairRoutes.js#Function:stale@371",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 383
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/routes/projectRepairRoutes.js#Function:readApproved@374",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 392
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/routes/projectRepairRoutes.js#Function:stale@371",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 394
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@397",
       "target": "backend/projectRepository.js#Function:getProject@150",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 388
+        "line": 406
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@379",
-      "target": "backend/routes/projectRepairRoutes.js#Function:readApproved@356",
+      "source": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@397",
+      "target": "backend/routes/projectRepairRoutes.js#Function:readApproved@374",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 388
+        "line": 406
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@379",
+      "source": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@397",
       "target": "backend/workflowAttempts.js#Function:getActiveWorkflowAttempt@61",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 388
+        "line": 406
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@379",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/routes/projectRepairRoutes.js#Function:authorizedActive@397",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 397
+        "line": 415
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/routes/projectRepairRoutes.js#Function:readLatest@357",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 404
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@361",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 404
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/engine/controlledSemanticAuthority.js#Function:inspectControlledSemanticReviewEligibility@6",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 405
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@418",
-      "target": "backend/routes/projectRepairRoutes.js#Function:stale@353",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 419
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@418",
-      "target": "backend/routes/projectRepairRoutes.js#Function:readApproved@356",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/routes/projectRepairRoutes.js#Function:readLatest@375",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -112290,58 +112292,68 @@
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@418",
-      "target": "backend/engine/resumeStage.js#Function:resolveGenerationResume@27",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@379",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 429
+        "line": 422
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@418",
-      "target": "backend/agents/schemas.js#Function:normalizeManagerPlan@255",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 429
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@418",
-      "target": "backend/routes/projectRepairRoutes.js#Function:readLatest@357",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/routes/projectRepairRoutes.js",
-        "line": 430
-      }
-    },
-    {
-      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@418",
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
       "target": "backend/engine/controlledSemanticAuthority.js#Function:inspectControlledSemanticReviewEligibility@6",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 432
+        "line": 423
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@418",
-      "target": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@361",
+      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@436",
+      "target": "backend/routes/projectRepairRoutes.js#Function:stale@371",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 432
+        "line": 437
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@448",
-      "target": "backend/engine/cancellation.js#Function:abortProjectExecution@26",
+      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@436",
+      "target": "backend/routes/projectRepairRoutes.js#Function:readApproved@374",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 440
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@436",
+      "target": "backend/engine/resumeStage.js#Function:resolveGenerationResume@27",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 447
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@436",
+      "target": "backend/agents/schemas.js#Function:normalizeManagerPlan@255",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 447
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@436",
+      "target": "backend/routes/projectRepairRoutes.js#Function:readLatest@375",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -112350,23 +112362,53 @@
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
-      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/reverify@465",
-      "label": "registers_route",
+      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@436",
+      "target": "backend/engine/controlledSemanticAuthority.js#Function:inspectControlledSemanticReviewEligibility@6",
+      "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 465
+        "line": 450
       }
     },
     {
-      "source": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@505",
+      "source": "backend/routes/projectRepairRoutes.js#Function:assertBaseline@436",
+      "target": "backend/routes/projectRepairRoutes.js#Function:readSourceHash@379",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 450
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@466",
       "target": "backend/engine/cancellation.js#Function:abortProjectExecution@26",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/routes/projectRepairRoutes.js",
-        "line": 505
+        "line": 466
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
+      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/reverify@483",
+      "label": "registers_route",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 483
+      }
+    },
+    {
+      "source": "backend/routes/projectRepairRoutes.js#Method:operation.cancel@523",
+      "target": "backend/engine/cancellation.js#Function:abortProjectExecution@26",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/routes/projectRepairRoutes.js",
+        "line": 523
       }
     },
     {
@@ -112911,7 +112953,7 @@
     },
     {
       "source": "backend/routes/projectRoutes.js#Function:createProjectRouter@408",
-      "target": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "target": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -113561,7 +113603,7 @@
     },
     {
       "source": "backend/routes/projectRoutes.js#Function:createProjectRouter@408",
-      "target": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@286",
+      "target": "backend/routes/projectRepairRoutes.js#Function:registerControlledRepairExecutionRoutes@304",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -117731,7 +117773,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js#Function:exercise@19",
-      "target": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@122",
+      "target": "backend/routes/projectRepairRoutes.js#Function:registerProjectRepairRoutes@130",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -117811,7 +117853,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@95",
+      "target": "backend/routes/projectRepairRoutes.js#Function:buildRepairSourceFacts@103",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -117841,22 +117883,22 @@
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/routes/projectRepairRoutes.js#Function:failedCheckSourcePaths@83",
+      "target": "backend/routes/projectRepairRoutes.js#Function:failedCheckSourcePaths@91",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 214
+        "line": 223
       }
     },
     {
       "source": "backend/tests/test_controlled_repair_routes.js",
-      "target": "backend/tests/test_controlled_repair_routes.js#Function:file@220",
+      "target": "backend/tests/test_controlled_repair_routes.js#Function:file@229",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 222
+        "line": 231
       }
     },
     {
@@ -117866,7 +117908,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 243
+        "line": 252
       }
     },
     {
@@ -117876,7 +117918,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repair_routes.js",
-        "line": 291
+        "line": 301
       }
     },
     {
@@ -144543,25 +144585,25 @@
     },
     {
       "source": "frontend/src/services/api.js#request:POST /projects/:id/reverify@326",
-      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/reverify@465",
+      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/reverify@483",
       "label": "requests_route",
       "provenance": "inferred"
     },
     {
       "source": "frontend/src/services/api.js#request:POST /projects/:id/repair-proposal@331",
-      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-proposal@124",
+      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-proposal@132",
       "label": "requests_route",
       "provenance": "inferred"
     },
     {
       "source": "frontend/src/services/api.js#request:POST /projects/:id/repair@336",
-      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair@293",
+      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair@311",
       "label": "requests_route",
       "provenance": "inferred"
     },
     {
       "source": "frontend/src/services/api.js#request:POST /projects/:id/repair-review@341",
-      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-review@350",
+      "target": "backend/routes/projectRepairRoutes.js#route:POST /:id/repair-review@368",
       "label": "requests_route",
       "provenance": "inferred"
     },

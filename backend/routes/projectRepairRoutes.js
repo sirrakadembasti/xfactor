@@ -61,8 +61,8 @@ function sourceFactRank(path, failurePaths, testPaths) {
  */
 export function failingTapBlocks(output, { perTestChars = 1500, totalChars = 6000 } = {}) {
     if (typeof output !== 'string' || !/^\s*not ok \d+ - /m.test(output)) return [];
-    const blocks = [];
-    let total = 0;
+    const firstByFile = new Map();
+    const repeated = [];
     const lines = output.split('\n');
     for (let index = 0; index < lines.length; index++) {
         if (!/^not ok \d+ - /.test(lines[index])) continue;
@@ -71,7 +71,15 @@ export function failingTapBlocks(output, { perTestChars = 1500, totalChars = 600
             if (/^(?:not ok|ok) \d+ - |^# Subtest: |^\d+\.\.\d+/.test(lines[next])) break;
             block.push(lines[next]);
         }
-        const text = block.join('\n').slice(0, perTestChars);
+        const detail = block.join('\n');
+        const text = detail.slice(0, perTestChars);
+        const file = detail.match(/^\s*location:\s*['"]?(.+?):\d+:\d+['"]?\s*$/m)?.[1];
+        if (file && !firstByFile.has(file)) firstByFile.set(file, text);
+        else repeated.push(text);
+    }
+    const blocks = [];
+    let total = 0;
+    for (const text of [...firstByFile.values(), ...repeated]) {
         if (total + text.length > totalChars) break;
         blocks.push(text);
         total += text.length;
@@ -138,6 +146,13 @@ export function registerProjectRepairRoutes(router, deps) {
                 && item.phase === 'failed' && item.sourceHash === currentWorker.sourceHash && item.planHash === currentWorker.planHash)
                 .map(item => ({ stage: item.stage, summary: item.result?.summary })) : [];
             if (req.body?.contractId !== context.contract.id) reject('Onaylı sözleşme değişmiş; sayfayı yenileyin.');
+            const diagnosticNotes = req.body?.diagnosticNotes;
+            if (diagnosticNotes !== undefined) {
+                if (typeof diagnosticNotes?.text !== 'string' || !diagnosticNotes.text.trim() || diagnosticNotes.text.length > 3072) {
+                    reject('Tanı kaydı boş veya çok uzun.', 400);
+                }
+                if (diagnosticNotes.runId !== context.run.id) reject('Tanı kaydının doğrulama koşusu değişmiş.');
+            }
             const needsAssertionRepair = context.checks.some(check => ['requirement_assertions', 'requirement_traceability'].includes(check.gate_name)
                 && ['FAIL', 'BLOCKED'].includes(check.status));
             const assertionInventory = needsAssertionRepair ? listRequirementAssertionCandidates(context.files) : null;
@@ -145,7 +160,7 @@ export function registerProjectRepairRoutes(router, deps) {
             const protectedSourcePaths = protectedSuccessfulRepairPaths(context);
             const recordedPrevious = state.workflow?.controlledRepair?.proposal;
             const previous = recordedPrevious?.targets?.some(target => protectedSourcePaths.includes(target.path)) ? null : recordedPrevious;
-            let previousProposal = previous?.contractId === context.contract.id && previous?.baselineRunId === context.run.id
+            let previousProposal = !diagnosticNotes && previous?.contractId === context.contract.id && previous?.baselineRunId === context.run.id
                 && previous?.baselineSourceHash === controlledRepairSourceHash(context.files) ? previous : null;
             if (previousProposal && assertionInventory?.candidates.length === 0 && diagnosedTestPaths.length
                 && previousProposal.targets.length === 1 && diagnosedTestPaths.includes(previousProposal.targets[0].path)) previousProposal = null;
@@ -159,7 +174,8 @@ export function registerProjectRepairRoutes(router, deps) {
                 const startedAt = Date.now();
                 try {
                     return await managerResponder(conversation, { purpose: 'manager', timeoutMs: repairProposalTimeoutMs((deps.activeProfileTimeoutMs ?? activeProfileTimeoutMs)()),
-                        maxOutputTokens: 32768, onUsage: deps.onUsage ? usage => deps.onUsage(id, usage) : undefined });
+                        maxOutputTokens: 32768, googleThinkingLevel: 'low',
+                        onUsage: deps.onUsage ? usage => deps.onUsage(id, usage) : undefined });
                 } catch (cause) {
                     const failure = classifyLLMError(cause);
                     logError('repair.proposal_provider_failed', Object.assign(new Error(failure.error), { code: failure.code }), {
@@ -178,6 +194,7 @@ En fazla 12 hedef, her hedef tek dosya. Her başarısız zorunlu kontrolü ve me
                 { role: 'user', content: JSON.stringify(redactSensitiveValue({
                     contract: JSON.parse(context.contract.contract_json),
                     previousProposal,
+                    ...(diagnosticNotes ? { diagnosticNotes: { runId: context.run.id, text: diagnosticNotes.text.trim() } } : {}),
                     protectedSourcePaths,
                     rejectedReviews,
                     assertionScan: assertionInventory && { candidateCount: assertionInventory.candidates.length,
@@ -218,7 +235,8 @@ En fazla 12 hedef, her hedef tek dosya. Her başarısız zorunlu kontrolü ve me
             }
             // Google accepts one system instruction. Keep all proposal rules in it.
             let conversation = [
-                { role: 'system', content: messages.filter(message => message.role === 'system').map(message => message.content).join('\n\n') + '\nrequiredLintRepairPaths listesindeki her dosya kendi onarım hedefi olmalıdır.' },
+                { role: 'system', content: messages.filter(message => message.role === 'system').map(message => message.content).join('\n\n')
+                    + '\nrequiredLintRepairPaths listesindeki her dosya kendi onarım hedefi olmalıdır. diagnosticNotes varsa aynı koşuya bağlı salt okunur tanı gözlemleridir. Gözlemleri kaynak ve kontrol kanıtıyla karşılaştır. failingTests altındaki farklı dosyalarda bağımsız kök nedenleri kontrol et. Bir test doğrudan geçersiz girdi üretiyorsa testi ve çağırdığı doğrulamayı karşılaştır; test girdisi kusurunu yardımcıya genel bir yeniden yazma kuralı ekleyerek gizleme. Hedef başına somut onarımı en fazla üç kısa cümleyle belirt. Dosya içeriği veya JSON dışında açıklama yazma.' },
                 ...messages.filter(message => message.role !== 'system')
             ];
             let response = await callManager(conversation), payload, proposal;

@@ -684,6 +684,14 @@ Y25 kapsamında yalnız altyapı hatası taşıyan son koşu, yeni kaynak onarı
 
 Canlı stok takip kayıtları salt okunur incelendi. `942a3ae4…` koşusunda yalnız Docker zaman aşımı, aynı paketin `6348bcba…` koşusunda gerçek uygulama testi başarısızlığı görüldü. `fc6249ab…` bağımlılık kurulumu süre sınırında durdu. **110** açık bulgunun sözleşme, koşu ve mevcut kaynak kanıtı eşleştirildi. Aynı sözleşme, parmak izi ve doğrulanabilen özetle eşleşen **30** tekrar satırı var. [Bulgu envanteri](y25-stok-bulgu-kaydi-2026-12-16.md)
 
+### Halka 64 — 17 Aralık: stok sözleşme 3 ile kontrollü teslim denemesi
+
+İlk doğrulama `355d6904` sırasında Docker motor bağlantısı kesildi. İkinci doğrulama `c05a5a25`, 82 PASS, 5 FAIL ve 3 BLOCKED ile kapandı. 3001 portundaki Node servis süreci test aşamasına geçmeden kapandı. Kayıtlı ZIP’in gerçek ürün doğrulama katmanı, ağsız Docker’da 62–64 karakterlik test SKU’larına HTTP 400 döndürdü. Doğrulayıcı 50 karakter sınırını bildirdi. Örnek kısa SKU aynı doğrulamadan geçti.
+
+Manager önerisi token sınırında kesildiğinde aynı sağlayıcıda doğrulanmış düşük düşünme ayarı onarım çağrısına uygulandı. Öneri bağlamı farklı test dosyalarından ilk TAP hatalarına öncelik veriyor. Aynı koşuya bağlı maskelenmiş tanı isteğe eklenebiliyor. Kapsam ve kaynak doğrulamaları uygulanmaya devam ediyor.
+
+Yalnız XFactor’ın sınırlı onarım akışı `2864aad3…` önerisinin dört hedefini işledi. Yeni ZIP’i öncekiyle karşılaştırınca üç test dosyasının özeti değişti. Reviewer ve Tester geçti. Bağımsız `56141209` koşusu 83 PASS, 4 FAIL ve 3 BLOCKED ile kapandı. Uygulama testinde 39 vakanın 28’i geçti, 4’ü başarısız oldu, 7’si iptal edildi. Önceki SKU 400 ve port çakışması saklanan çıktıda görülmedi. Tarayıcı fikstüründe API alt süreci erken çıktı. `tests/repair-fixture.ts` gerçek tsx yüklemesinde CommonJS üst düzey `await` hatası verdi. Gereksinim ve Türkçe arayüz kanıtı açık. Bu koşu teslim makbuzu üretmedi.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 
