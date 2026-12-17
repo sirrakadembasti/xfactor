@@ -73,7 +73,7 @@ await runAsyncTest('2b. Run-generated demo passwords pass only through the expli
         ephemeralEnv: { XFACTOR_DEMO_PASSWORD_ADMIN: password, XFACTOR_DEMO_PASSWORD_WAREHOUSE_STAFF: 'b'.repeat(32) } });
     assert.deepStrictEqual(received, { DATABASE_URL: 'file:./dev.db', XFACTOR_DEMO_PASSWORD_ADMIN: password,
         XFACTOR_DEMO_PASSWORD_WAREHOUSE_STAFF: 'b'.repeat(32) }, 'host PASSWORD keys stay scrubbed; only the ephemeral values arrive');
-    for (const bad of [{ DB_PASSWORD: 'x'.repeat(32) }, { XFACTOR_DEMO_PASSWORD_ADMIN: 'short' },
+    for (const bad of [{ JWT_SECRET: 'short' }, { JWT_SECRET: 'z'.repeat(64) }, { DB_PASSWORD: 'x'.repeat(32) }, { XFACTOR_DEMO_PASSWORD_ADMIN: 'short' },
         { XFACTOR_DEMO_PASSWORD_ADMIN: 'x'.repeat(31) + '!' }, { xfactor_demo_password_admin: 'x'.repeat(32) }, { XFACTOR_DEMO_PASSWORD_ADMIN: 42 }]) {
         await assert.rejects(executeInSandbox('npm', ['test'], { adapter, workspace: 'w', ephemeralEnv: bad }),
             error => error.code === 'SANDBOX_UNAVAILABLE', JSON.stringify(bad));

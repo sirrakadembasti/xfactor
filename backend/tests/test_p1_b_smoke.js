@@ -284,7 +284,7 @@ try {
             },
             async execute(request) {
                 if (request.args?.includes('test')) {
-                    calls.push(['test']);
+                    calls.push(['test', request]);
                     if (running.has(3001)) return { passed: false, exitCode: 1, stderr: 'EADDRINUSE: 127.0.0.1:3001' };
                 }
                 return { passed: true, exitCode: 0, stdout: '# tests 1\n# pass 1', stderr: '' };
@@ -294,7 +294,7 @@ try {
         const result = await verifyProjectSmoke(workspace, {
             api: { domains: [{ prefix: 'items' }] },
             browser: { journey: { steps: [{ action: 'assert_element', selector: 'main' }] } }
-        }, { adapter, env: { PORT: '9999' }, startupTimeoutMs: 50,
+        }, { adapter, env: { PORT: '9999', JWT_SECRET: 'f'.repeat(64) }, startupTimeoutMs: 50,
             files: undefined });
         assert.equal(result.passed, true, JSON.stringify(result));
         assert.deepEqual(calls.filter(([kind]) => kind === 'spawn').map(([, request]) => [request.port, request.env.PORT]), [[3001, '3001'], [4173, '4173']]);
@@ -303,6 +303,10 @@ try {
         assert.equal(serviceEnvs[1].AUTH_SECRET, serviceEnvs[0].AUTH_SECRET);
         assert.equal(serviceEnvs[0].JWT_SECRET, serviceEnvs[0].AUTH_SECRET);
         assert.equal(serviceEnvs[0].NEXTAUTH_SECRET, serviceEnvs[0].AUTH_SECRET);
+        const suiteSecret = calls.find(([kind]) => kind === 'test')[1].env.JWT_SECRET;
+        assert.match(suiteSecret, /^[a-f0-9]{64}$/);
+        assert.notEqual(suiteSecret, 'f'.repeat(64));
+        assert.notEqual(suiteSecret, serviceEnvs[0].JWT_SECRET);
         assert.ok(calls.some(([kind, request]) => kind === 'request' && request.url === 'http://127.0.0.1:3001/api/health'));
         assert.ok(calls.some(([kind, request]) => kind === 'request' && request.url === 'http://127.0.0.1:4173/'));
         assert.equal(result.baseUrl, 'http://127.0.0.1:4173');
@@ -316,6 +320,7 @@ try {
         assert.equal(repeat.passed, true, JSON.stringify(repeat));
         const repeatedEnvs = calls.filter(([kind]) => kind === 'spawn').map(([, request]) => request.env);
         assert.notEqual(repeatedEnvs[2].AUTH_SECRET, serviceEnvs[0].AUTH_SECRET);
+        assert.notEqual(calls.findLast(([kind]) => kind === 'test')[1].env.JWT_SECRET, suiteSecret);
     });
     await runAsyncTest('9. every started service is cleaned after readiness failure even if another cleanup fails', async () => {
         const workspace = await createTempWorkspace();

@@ -22005,7 +22005,7 @@
       "line": 292
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@328",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@333",
       "label": "adapter.getCapabilities",
       "type": "Method",
       "group": "tests",
@@ -22013,10 +22013,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 328
+      "line": 333
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@329",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@334",
       "label": "adapter.spawn",
       "type": "Method",
       "group": "tests",
@@ -22024,10 +22024,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 329
+      "line": 334
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@330",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@335",
       "label": "adapter.request",
       "type": "Method",
       "group": "tests",
@@ -22035,10 +22035,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 330
+      "line": 335
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@331",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@336",
       "label": "adapter.kill",
       "type": "Method",
       "group": "tests",
@@ -22046,10 +22046,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 331
+      "line": 336
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@342",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@347",
       "label": "adapter.getCapabilities",
       "type": "Method",
       "group": "tests",
@@ -22057,10 +22057,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 342
+      "line": 347
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@343",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@348",
       "label": "adapter.request",
       "type": "Method",
       "group": "tests",
@@ -22068,10 +22068,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 343
+      "line": 348
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@344",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@349",
       "label": "adapter.execute",
       "type": "Method",
       "group": "tests",
@@ -22079,10 +22079,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 344
+      "line": 349
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@378",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@383",
       "label": "adapter.getCapabilities",
       "type": "Method",
       "group": "tests",
@@ -22090,10 +22090,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 378
+      "line": 383
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@379",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@384",
       "label": "adapter.request",
       "type": "Method",
       "group": "tests",
@@ -22101,10 +22101,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 379
+      "line": 384
     },
     {
-      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@380",
+      "id": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@385",
       "label": "adapter.execute",
       "type": "Method",
       "group": "tests",
@@ -22112,7 +22112,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 380
+      "line": 385
     },
     {
       "id": "backend/tests/test_p1_b_test_infra.js#Function:createTempWorkspace@11",
@@ -30459,7 +30459,7 @@
       "line": 29
     },
     {
-      "id": "backend/verification/sandboxRunner.js#Function:validateEphemeralEnv@48",
+      "id": "backend/verification/sandboxRunner.js#Function:validateEphemeralEnv@46",
       "label": "validateEphemeralEnv",
       "type": "Function",
       "group": "backend",
@@ -30467,7 +30467,7 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 48
+      "line": 46
     },
     {
       "id": "backend/verification/sandboxRunner.js#Function:getActiveSandboxAdapter@68",
@@ -70353,102 +70353,102 @@
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@328",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@333",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 328
+        "line": 333
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@329",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.spawn@334",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 329
+        "line": 334
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@330",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@335",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 330
+        "line": 335
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@331",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.kill@336",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 331
+        "line": 336
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@342",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@347",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 342
+        "line": 347
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@343",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@348",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 343
+        "line": 348
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@344",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@349",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 344
+        "line": 349
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@378",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.getCapabilities@383",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 378
+        "line": 383
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@379",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.request@384",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 379
+        "line": 384
       }
     },
     {
       "source": "backend/tests/test_p1_b_smoke.js",
-      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@380",
+      "target": "backend/tests/test_p1_b_smoke.js#Method:adapter.execute@385",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_p1_b_smoke.js",
-        "line": 380
+        "line": 385
       }
     },
     {
@@ -84833,12 +84833,12 @@
     },
     {
       "source": "backend/verification/sandboxRunner.js",
-      "target": "backend/verification/sandboxRunner.js#Function:validateEphemeralEnv@48",
+      "target": "backend/verification/sandboxRunner.js#Function:validateEphemeralEnv@46",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/verification/sandboxRunner.js",
-        "line": 48
+        "line": 46
       }
     },
     {
@@ -135333,7 +135333,7 @@
     },
     {
       "source": "backend/verification/sandboxRunner.js#Function:executeInSandbox@120",
-      "target": "backend/verification/sandboxRunner.js#Function:validateEphemeralEnv@48",
+      "target": "backend/verification/sandboxRunner.js#Function:validateEphemeralEnv@46",
       "label": "calls",
       "provenance": "ast",
       "location": {

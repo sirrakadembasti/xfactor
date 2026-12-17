@@ -692,6 +692,10 @@ Manager önerisi token sınırında kesildiğinde aynı sağlayıcıda doğrulan
 
 Yalnız XFactor’ın sınırlı onarım akışı `2864aad3…` önerisinin dört hedefini işledi. Yeni ZIP’i öncekiyle karşılaştırınca üç test dosyasının özeti değişti. Reviewer ve Tester geçti. Bağımsız `56141209` koşusu 83 PASS, 4 FAIL ve 3 BLOCKED ile kapandı. Uygulama testinde 39 vakanın 28’i geçti, 4’ü başarısız oldu, 7’si iptal edildi. Önceki SKU 400 ve port çakışması saklanan çıktıda görülmedi. Tarayıcı fikstüründe API alt süreci erken çıktı. `tests/repair-fixture.ts` gerçek tsx yüklemesinde CommonJS üst düzey `await` hatası verdi. Gereksinim ve Türkçe arayüz kanıtı açık. Bu koşu teslim makbuzu üretmedi.
 
+18 Aralık devralmasında `69a530dd` koşusunda tsx üst düzey `await` hatası saklanan çıktıda görülmedi. Tarayıcı fikstürünün canlı stderr kaydı, üretim modundaki API’nin `JWT_SECRET` eksikliğiyle çıktığını gösterdi. Worker, test komutuna yalnız o aşamaya özgü rastgele anahtar aktarıyor. Sandbox, ana makine değerini temizliyor ve açık geçici kanalın biçimini doğruluyor. Bu akış üç izole backend süitinde sınandı.
+
+`de60ea89` yeniden doğrulamasında uygulama test aşamasındaki API ve web portları dinliyordu. Üretim derlemesi ve servis hazırlama vakası ile anonim API erişim denetimi geçti. Saklanan çıktıda eksik `JWT_SECRET` hatası görülmedi. İki tarayıcı vakası 60 saniyelik sınırda, tüm test komutu da beş dakikalık sınırda durdu. Koşu 83 PASS, 4 FAIL ve 3 BLOCKED ile kapandı. Teslim makbuzu oluşmadı.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 

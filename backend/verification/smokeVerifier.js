@@ -201,7 +201,7 @@ export async function verifyProjectSmoke(projectDir, contract = {}, options = {}
         if (await stopRuntimeServices(handles, options.adapter, checks, issues)) {
             // Tests may launch their own services on the manifest ports.
             const tests = await verifyTestInfrastructure(projectDir, contract,
-                { ...common, ephemeralEnv: demoPasswordEnv(contract.management, demoPasswords) });
+                { ...common, ephemeralEnv: { ...demoPasswordEnv(contract.management, demoPasswords), JWT_SECRET: randomBytes(32).toString('hex') } });
             checks.push(...tests.checks);
             issues.push(...tests.issues);
         } else {
