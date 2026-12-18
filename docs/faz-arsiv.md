@@ -698,6 +698,8 @@ Yalnız XFactor’ın sınırlı onarım akışı `2864aad3…` önerisinin dör
 
 İzole Chromium tanısında `Page.enable`, `/json/version` ile bulunan tarayıcı bağlantısında `-32601` verdi ve `/json/list` ile bulunan sayfa bağlantısında geçti. XFactor üç test dosyasını değiştirdi. `a4bf5f66` koşusunda API, web ve tarayıcı başlangıcı geçti. Uygulama test komutu zaman aşımı olmadan sonuçlandı. 52 TAP vakasının 21’i geçti, 31’i başarısız oldu, iptal oluşmadı. Açık hatalar arasında seed öncesi eksik Prisma tablosu, geçersiz ürün test girdisi ve görünür DOM beklentileri var. `52f26ccc` sınırlı onarımı Coder bağlantı hatasıyla kaynak yayımından önce durdu. Sözleşme 3 korunuyor ve teslim makbuzu yok.
 
+18 Aralık akşamı XFactor’ın kısa profil denemesinde Gemini HTTP 429, MiniMax HTTP 402 ve MiMo HTTP 401 döndürdü. İsteklerde proje verisi kullanılmadı ve etkin profil değiştirilmedi. Docker Desktop normal kapanışından sonra yeniden başlatıldı. Motor 29.10.2 olarak erişilebilir durumdaydı ve Worker imajı `0b2ec198c34b` ile `xfactor-registry-cache` volume’u mevcuttu. Model erişimi sağlanamadığı için bu oturumda yeni onarım veya bağımsız doğrulama koşusu açılmadı. Canlı kayıtta proje `paused`, sözleşme 3 `approved`, teslim makbuzu yok.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 
