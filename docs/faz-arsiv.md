@@ -708,6 +708,8 @@ Bu ayarla Manager önerisi `30c694ce` olarak hazırlandı ve altı mevcut test d
 
 Ücretsiz model değişimi denemesinde `recursive/flint-v1.1:free` kısa testi geçti, Manager isteği 240 saniyede zaman aşımına uğradı. `google/gemma-4-31b-it:free` kısa testte HTTP 429 döndürdü. `nvidia/nemotron-3.5-lightning:free` kısa testi geçti ve etkinleştirildi. İlk Nemotron isteğinde Manager’ın üç önerisi aynı genel dosya hedefi hatasıyla reddedildi. Düzeltme isteği artık yinelenen dosya yolunu, envanterde olmayan mevcut hedefi veya hatalı `create` değerini ayrı ayrı bildirir. Geçerli hedef ve yayın koşulları korunur.
 
+Lightning’in yeni öneri isteği 240 saniyede zaman aşımına uğradı. `nvidia/nemotron-3-ultra-550b-a55b:free` kısa testi geçti ve etkinleştirildi. Uygulama dosyalarını değiştirmeyi ve göstermelik test eklemeyi öneren ilk Ultra planı uygulanmadı. Gerçek davranışa bağlı ikinci plan `00f35f21`, sözleşme 3 ile yalnız yedi mevcut test dosyasını hedefledi. `fcd2a4a0` onarımı 22.35 TR’de başladı. XFactor yedi hedefin değişikliklerini tek grup olarak yayımladı. Aynı girişime bağlı bağımsız koşu 23.24 TR’de 80 PASS, 6 FAIL ve 4 BLOCKED ile kapandı. TypeScript kontrolü, uygulama test komutu ve yönetici tarayıcı girişi süre sınırına ulaştı. Gereksinim izlenebilirliği ile Türkçe arayüz kanıtı tamamlanmadı. Proje `paused`, sözleşme 3 `approved`, teslim makbuzu yok.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 
