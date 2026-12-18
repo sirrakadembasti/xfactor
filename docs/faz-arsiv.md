@@ -704,6 +704,8 @@ OpenRouter `z-ai/glm-5.3:free` profili 18 Aralık akşamı kısa testi 3,579 san
 
 Bu ayarla Manager önerisi `30c694ce` olarak hazırlandı ve altı mevcut test dosyası için `76e64574` onarımı başladı. `tests/repair-fixture.ts` için ilk Coder isteği HTTP 429 döndürdü. Kaynak yayımlanmadı ve yeni bağımsız doğrulama açılmadı. OpenRouter kota API’si 50 ücretsiz isteğin 47’sinin kaldığını bildirdi. Aynı Coder ayarlarıyla gönderilen, proje verisi içermeyen küçük JSON isteği de Decart üzerinden HTTP 429 döndürdü. Canlı veritabanında proje `paused`, sözleşme 3 `approved`, teslim makbuzu yok.
 
+22.04 TR sonrasındaki tekrar tanıda Decart, proje verisi içermeyen 32.768 çıkış tokenı bütçeli isteğe HTTP 429 döndürdü. Bildirilen beş saniyelik beklemenin ardından 8.192 token bütçesiyle yapılan ikinci istek aynı hatayı aldı. Sağlayıcı yanıtı ücretsiz model için geçici üst sağlayıcı hız sınırı bildirdi. Yeni onarım girişimi başlatılmadı.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 
