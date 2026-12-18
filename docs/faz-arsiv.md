@@ -702,6 +702,8 @@ Yalnız XFactor’ın sınırlı onarım akışı `2864aad3…` önerisinin dör
 
 OpenRouter `z-ai/glm-5.3:free` profili 18 Aralık akşamı kısa testi 3,579 saniyede geçti ve etkinleştirildi. İlk Manager öneri isteği 240 saniyede zaman aşımına uğradı. OpenRouter GLM 5.3 çağrıları, profil düşünme ayarı otomatik olduğunda sınırlı onarımın düşük düşünme isteğini sağlayıcının `reasoning.effort: "low"` alanına aktarır. Çıkış bütçesi ve doğrulama kuralları korunur.
 
+Bu ayarla Manager önerisi `30c694ce` olarak hazırlandı ve altı mevcut test dosyası için `76e64574` onarımı başladı. `tests/repair-fixture.ts` için ilk Coder isteği HTTP 429 döndürdü. Kaynak yayımlanmadı ve yeni bağımsız doğrulama açılmadı. OpenRouter kota API’si 50 ücretsiz isteğin 47’sinin kaldığını bildirdi. Aynı Coder ayarlarıyla gönderilen, proje verisi içermeyen küçük JSON isteği de Decart üzerinden HTTP 429 döndürdü. Canlı veritabanında proje `paused`, sözleşme 3 `approved`, teslim makbuzu yok.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 
