@@ -706,6 +706,8 @@ Bu ayarla Manager önerisi `30c694ce` olarak hazırlandı ve altı mevcut test d
 
 22.04 TR sonrasındaki tekrar tanıda Decart, proje verisi içermeyen 32.768 çıkış tokenı bütçeli isteğe HTTP 429 döndürdü. Bildirilen beş saniyelik beklemenin ardından 8.192 token bütçesiyle yapılan ikinci istek aynı hatayı aldı. Sağlayıcı yanıtı ücretsiz model için geçici üst sağlayıcı hız sınırı bildirdi. Yeni onarım girişimi başlatılmadı.
 
+Ücretsiz model değişimi denemesinde `recursive/flint-v1.1:free` kısa testi geçti, Manager isteği 240 saniyede zaman aşımına uğradı. `google/gemma-4-31b-it:free` kısa testte HTTP 429 döndürdü. `nvidia/nemotron-3.5-lightning:free` kısa testi geçti ve etkinleştirildi. İlk Nemotron isteğinde Manager’ın üç önerisi aynı genel dosya hedefi hatasıyla reddedildi. Düzeltme isteği artık yinelenen dosya yolunu, envanterde olmayan mevcut hedefi veya hatalı `create` değerini ayrı ayrı bildirir. Geçerli hedef ve yayın koşulları korunur.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 

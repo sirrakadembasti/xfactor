@@ -50,6 +50,12 @@ runTest('rejection reasons name the target, the wrong ids and the valid failing 
     assert.throws(() => inspect(f => { f.payload.targets[0].checkIds = []; }), /src\/app\.ts checkIds: boş/);
     assert.throws(() => inspect(f => { f.payload.targets[1].referencePaths = ['package.json']; }), /\(tests\/app\.test\.js\)\. Test dışı bir uygulama kaynağı/);
 });
+runTest('target path corrections distinguish a duplicate, a missing file and incorrect create flags', () => {
+    assert.throws(() => inspect(f => { f.payload.targets[0].create = 'false'; }), /src\/app\.ts.*true veya false/);
+    assert.throws(() => inspect(f => { f.payload.targets[0].create = true; }), /src\/app\.ts.*create=false/);
+    assert.throws(() => inspect(f => { f.payload.targets[0].path = 'src/App.ts'; }), /src\/App\.ts.*envanterde yok/);
+    assert.throws(() => inspect(f => { f.payload.targets.push(f.payload.targets[0]); }), /src\/app\.ts.*bir kez/);
+});
 runTest('changing exact repair instructions changes the approval hash', () => {
     assert.notEqual(inspect().planHash, inspect(f => { f.payload.targets[0].instructions += ' Günlükleri koru.'; }).planHash);
 });

@@ -114,8 +114,10 @@ export function inspectControlledRepairPlan(payload, context) {
         record(target, ['path', 'create', 'requirementIds', 'checkIds', 'instructions', 'referencePaths']);
         const path = sourcePath(target.path, true), alias = path.toLowerCase();
         if (protectedSuccessfulRepairPaths(context).includes(path)) fail('Başarılı seed kaynağı kayıtlı seed hatası olmadan değiştirilemez; eksik gereksinimi gerçek davranış testinde kapsayın.');
-        if (targetAliases.has(alias) || typeof target.create !== 'boolean'
-            || (target.create ? aliases.has(alias) : !files.has(path))) fail('Hedef yeni/mevcut kaynakla eşleşmiyor veya yineleniyor.');
+        if (targetAliases.has(alias)) fail(`${path} onarım hedefi olarak yalnız bir kez listelenebilir.`);
+        if (typeof target.create !== 'boolean') fail(`${path} hedefinin create alanı true veya false olmalı.`);
+        if (target.create && aliases.has(alias)) fail(`${path} mevcut bir dosyayı işaret ediyor. create=false ve envanterdeki tam yolu kullan.`);
+        if (!target.create && !files.has(path)) fail(`${path} envanterde yok. Mevcut hedefin tam yolunu ve harf biçimini kontrol et.`);
         targetAliases.add(alias);
         const requirements = strings(target.requirementIds, 128, true, `${path} requirementIds`);
         const outOfScope = requirements.filter(id => !requirementIds.has(id));
