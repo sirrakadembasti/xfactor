@@ -387,8 +387,11 @@ export async function generateLLMResponse(messages, options = {}) {
     const mimoThinking = provider === 'xiaomi_mimo'
         ? (thinkingMode === 'auto' ? (options.purpose === 'manager' ? 'disabled' : null) : thinkingMode)
         : null;
+    const openRouterLowReasoning = provider === 'openrouter' && /^z-ai\/glm-5\.3(?::free)?$/i.test(aiModel)
+        && thinkingMode === 'auto' && options.googleThinkingLevel === 'low';
     const requestBody = JSON.stringify({ model: aiModel, messages: messages, ...tokenLimit,
         ...(['enabled', 'disabled'].includes(mimoThinking) ? { thinking: { type: mimoThinking } } : {}),
+        ...(openRouterLowReasoning ? { reasoning: { effort: 'low' } } : {}),
         ...(provider === 'minimax' ? minimaxReasoningControl(aiModel, thinkingMode, options.purpose, options.googleThinkingLevel) : {}) });
 
     let response;

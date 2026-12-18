@@ -700,6 +700,8 @@ Yalnız XFactor’ın sınırlı onarım akışı `2864aad3…` önerisinin dör
 
 18 Aralık akşamı XFactor’ın kısa profil denemesinde Gemini HTTP 429, MiniMax HTTP 402 ve MiMo HTTP 401 döndürdü. İsteklerde proje verisi kullanılmadı ve etkin profil değiştirilmedi. Docker Desktop normal kapanışından sonra yeniden başlatıldı. Motor 29.10.2 olarak erişilebilir durumdaydı ve Worker imajı `0b2ec198c34b` ile `xfactor-registry-cache` volume’u mevcuttu. Model erişimi sağlanamadığı için bu oturumda yeni onarım veya bağımsız doğrulama koşusu açılmadı. Canlı kayıtta proje `paused`, sözleşme 3 `approved`, teslim makbuzu yok.
 
+OpenRouter `z-ai/glm-5.3:free` profili 18 Aralık akşamı kısa testi 3,579 saniyede geçti ve etkinleştirildi. İlk Manager öneri isteği 240 saniyede zaman aşımına uğradı. OpenRouter GLM 5.3 çağrıları, profil düşünme ayarı otomatik olduğunda sınırlı onarımın düşük düşünme isteğini sağlayıcının `reasoning.effort: "low"` alanına aktarır. Çıkış bütçesi ve doğrulama kuralları korunur.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 

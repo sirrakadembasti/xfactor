@@ -109,6 +109,24 @@ test('MiniMax Manager auto asks for the least thinking each model accepts; enabl
   });
 });
 
+test('OpenRouter GLM 5.3 auto forwards the controlled repair reasoning level', async () => {
+  let body;
+  await withFetch(async (_url, init) => { body = JSON.parse(init.body); return ok(); }, async () => {
+    const profile = { ...defaults, provider: 'openrouter', model: 'z-ai/glm-5.3:free', thinking: 'auto' };
+    const repair = { ...profile, googleThinkingLevel: 'low', maxOutputTokens: 32768 };
+    await generateLLMResponse(messages, repair);
+    assert.deepEqual(body.reasoning, { effort: 'low' });
+    assert.equal(body.max_tokens, 32768);
+
+    await generateLLMResponse(messages, { ...repair, thinking: 'enabled' });
+    assert.equal(Object.hasOwn(body, 'reasoning'), false);
+    await generateLLMResponse(messages, { ...repair, model: 'other/model:free' });
+    assert.equal(Object.hasOwn(body, 'reasoning'), false);
+    await generateLLMResponse(messages, profile);
+    assert.equal(Object.hasOwn(body, 'reasoning'), false);
+  });
+});
+
 test('MiMo Manager auto disables thinking while production auto preserves the provider default', async () => {
   let body;
   await withFetch(async (_url, options) => { body = JSON.parse(options.body); return ok(); }, async () => {

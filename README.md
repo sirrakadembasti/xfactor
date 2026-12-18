@@ -278,4 +278,6 @@ LLM sayfası ve API artık depodaki `llm-yonetimi/` paketinden sunulur. Başka u
 
 Profilde yanıt süresi, çıktı token bütçesi ve düşünme ayarı düzenlenebilir. **Bağlantıyı sına** kısa erişim çağrısıdır; **Sohbeti sına** Manager benzeri bir istektir. Test türü, süre ve hata kodu ayrı kaydedilir. Profil değişirse sonuçlar geçersizleşir; eski ekran aynı profili kaydetmeye çalışırsa çakışma bildirilir.
 
+OpenRouter üzerinden GLM 5.3 kullanılırken otomatik düşünme ayarı, düşük düşünme isteyen sınırlı onarım çağrılarına `reasoning.effort: "low"` gönderir.
+
 MiMo için otomatik düşünme ayarı Manager sohbetinde düşünmeyi kapatır; üretim ajanlarında sağlayıcının varsayılanını korur. MiniMax'te otomatik ayar, Manager çağrılarında ve düşük düşünme isteyen çağrılarda (sınırlı onarım Coder'ı ile bağımsız incelemeler) en düşük düşünmeyi ister. `MiniMax-M3.1-Flash` düşünmeyi kapatamadığı için ona `reasoning_effort: "low"` gönderilir, diğer MiniMax modellerine `thinking: disabled`. Açıkça seçilen düşünme ayarı korunur. Süre aşımı, kota, sağlayıcı yetkisi, ağ ve kesilmiş yanıt hataları ayrı gösterilir. Token sınırında kesilmiş Manager yanıtı tamamlanmış plan sayılmaz. Model hızı, sağlayıcı yükü, kota, bölge ve ağ koşulları uygulama tarafından garanti edilemez. Uzun planlar daha fazla çıktı ve süre gerektirir.
