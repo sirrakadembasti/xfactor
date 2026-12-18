@@ -696,6 +696,8 @@ Yalnız XFactor’ın sınırlı onarım akışı `2864aad3…` önerisinin dör
 
 `de60ea89` yeniden doğrulamasında uygulama test aşamasındaki API ve web portları dinliyordu. Üretim derlemesi ve servis hazırlama vakası ile anonim API erişim denetimi geçti. Saklanan çıktıda eksik `JWT_SECRET` hatası görülmedi. İki tarayıcı vakası 60 saniyelik sınırda, tüm test komutu da beş dakikalık sınırda durdu. Koşu 83 PASS, 4 FAIL ve 3 BLOCKED ile kapandı. Teslim makbuzu oluşmadı.
 
+İzole Chromium tanısında `Page.enable`, `/json/version` ile bulunan tarayıcı bağlantısında `-32601` verdi ve `/json/list` ile bulunan sayfa bağlantısında geçti. XFactor üç test dosyasını değiştirdi. `a4bf5f66` koşusunda API, web ve tarayıcı başlangıcı geçti. Uygulama test komutu zaman aşımı olmadan sonuçlandı. 52 TAP vakasının 21’i geçti, 31’i başarısız oldu, iptal oluşmadı. Açık hatalar arasında seed öncesi eksik Prisma tablosu, geçersiz ürün test girdisi ve görünür DOM beklentileri var. `52f26ccc` sınırlı onarımı Coder bağlantı hatasıyla kaynak yayımından önce durdu. Sözleşme 3 korunuyor ve teslim makbuzu yok.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 
