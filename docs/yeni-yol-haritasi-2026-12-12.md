@@ -170,6 +170,8 @@ Numara önceliği belirtir. Bağımsız işler birbirini beklemek zorunda değil
 
 **Y26 yeniden doğrulama (19 Aralık, açık).** Yedi yayımlanmış dosyayı içeren aynı ZIP sözleşme 3 ile sınandı. TypeScript ve yönetim tarayıcı kontrolleri geçti. Uygulama testinin içindeki ikinci üretim derlemesi test süresini tüketti ve izole servisler başlatılamadı. Bağımsız gereksinim ve Türkçe arayüz kanıtları açık, teslim makbuzu yok. [Koşu ve süre ölçümleri](faz-arsiv.md#halka-64--17-aralık-stok-sözleşme-3-ile-kontrollü-teslim-denemesi)
 
+**Y26 izole tanı ve sınırlı onarım denemesi (19 Aralık, açık).** Tarayıcı testinin mevcut `.next` çıktısını dışlayıp yeniden derleme istediği ve iki derleme ortamında aynı API yönlendirmesini kullandığı doğrulandı. Tek dosyalık onarım Coder zaman aşımında durdu. Canlı yedi dosyanın özeti aynı. Yeni kaynak, onarım sonrası doğrulama ve makbuz oluşmadı. [İzole tanı ve girişimler](faz-arsiv.md#halka-64--17-aralık-stok-sözleşme-3-ile-kontrollü-teslim-denemesi)
+
 ### Önceki planla farklar
 
 - [17 Kasım §6–7](yol-haritasi-2026-11-17.md) ve CLAUDE.md §5 tarihsel dal durumunu taşıyor. PR #13 birleşti. Y1, Y4, Y7 ve kalp atışı değişikliklerinin kodu incelenen ana dalda mevcut. B-1’in eski engellerle birlikte kullanıcıya yansıması açık. Y4 baş ve kuyruğu koruyor, ortayı kaybedebiliyor.

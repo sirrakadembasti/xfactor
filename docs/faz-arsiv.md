@@ -718,6 +718,8 @@ Kalan zaman aşımının doğrudan nedeni `tests/browser-journey.test.js` içind
 
 Sözleşme 3 ile yalnız `tests/browser-journey.test.js` hedeflendi. `6283f706` girişiminde Coder ilk isteğe tek dosyalık JSON yerine düz JavaScript döndürdü. Biçim düzeltme isteği zaman aşımıyla kapanınca kaynak yayımlanmadı. İlk sınırlı Coder isteği artık düzeltme isteğiyle aynı tek dosyalık JSON örneğini içeriyor. Ayrıştırma, kapsam ve yayımlama kontrolleri korunuyor.
 
+Manager, daha geniş hedefli bir önerinin uygulanmamasının ardından önceki doğrulanmış tek dosyalık kapsamı yeni öneri kaydına aldı. `65f45591` girişimi bu kaydı kullandı. İlk Coder çağrısı 240 saniyede zaman aşımına uğradı ve kaynak yayımlanmadı. Kayıtlı ücretsiz GLM alternatifi HTTP 429 döndürdü. Yedi canlı dosyanın SHA-256 özeti `93dda310` koşusunun ZIP’ine tek tek uydu. Onarım sonrası doğrulama kaydı oluşmadı. Sözleşme 3 onaylı, proje `paused`, makbuz sayısı sıfır.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 
