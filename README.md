@@ -146,7 +146,7 @@ Duraklatılmış projede **Mevcut çalışmayı koruyan onarım önerisi hazırl
 - Süre sınırı 5 dakikadır.
 - Docker'da başarısız testin tam çıktısı saklanır.
 
-**Sınırlı onarımda orta seviye model desteği:** Kurala uymayan öneri, ret nedenleriyle modele en çok iki kez geri gönderilir. Coder çıktıları ayrıştırılır ve tüm onaylı hedefler için hazırlanır. TypeScript projelerinde yayımlama öncesi Worker sondası (`typecheck_artifact`, `tsc --noEmit`) hataları Coder'a bir kez geri verir. Kesilen yayımlama yalnız kayıtlı çıktı özeti hâlâ eşleşen dosyaları başlangıç hâline döndürür. Yayımlanan paket için yeni bağımsız inceleme ve doğrulama gerekir. Uzun onarım geçmişi doğrulanmış bir kontrol noktasında toplanır.
+**Sınırlı onarımda orta seviye model desteği:** Kurala uymayan öneri, ret nedenleriyle modele en çok iki kez geri gönderilir. İlk Coder isteği onaylı dosya yolunu içeren tek dosyalık JSON yanıt örneğini taşır. Coder çıktıları ayrıştırılır ve tüm onaylı hedefler için hazırlanır. TypeScript projelerinde yayımlama öncesi Worker sondası (`typecheck_artifact`, `tsc --noEmit`) hataları Coder'a bir kez geri verir. Kesilen yayımlama yalnız kayıtlı çıktı özeti hâlâ eşleşen dosyaları başlangıç hâline döndürür. Yayımlanan paket için yeni bağımsız inceleme ve doğrulama gerekir. Uzun onarım geçmişi doğrulanmış bir kontrol noktasında toplanır.
 
 Sohbette onarım, inceleme ve yeniden doğrulama seçenekleri mesaj geçmişinin dışında yer alır. Onay etkileri sohbet kartında gösterilir. DAG ve Log sekmelerindeki onay kısayolu bu karta götürür.
 

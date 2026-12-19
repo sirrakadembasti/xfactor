@@ -714,6 +714,10 @@ Lightning’in yeni öneri isteği 240 saniyede zaman aşımına uğradı. `nvid
 
 Kalan zaman aşımının doğrudan nedeni `tests/browser-journey.test.js` içindeki ilk hazırlık vakasının, Worker üretim derlemesini bitirmişken kendi izole ortamı için tekrar `npm run build` çalıştırması ve iki süre bütçesinin çakışmasıydı. Süreç örneğinde test süiti 4 dk 23 sn çalışmışken bu ikinci derleme 2 dk 31 sn'dir sürüyordu. Hazırlık vakası 295,9 saniyede başarısız oldu. İkinci derleme statik sayfa üretimine kadar ilerledi, servisler açılamadı ve sonraki iki HTTP vakası `fetch failed` verdi. Worker komut günlüğünde uygulama test süiti 300 saniyede kesildi. Kalan testler sonuç üretmedi. `repair-fixture.ts` ve onu alan `requirements-repair.test.js` ayrı ayrı kurulum kancası kaydediyor. Bu koşunun ilk kesintisi söz konusu dosyaların testlerinden önce oluştu. Gereksinim bağları ve Türkçe arayüz kanıtı açık kaldı. Proje `paused`, makbuz sayısı sıfır.
 
+19 Aralık gündüzünde aynı SHA-256 değerine sahip ZIP, Worker imajında ağ erişimi kapalı ve arşiv salt okunur bağlı olarak incelendi. Paketin `next.config.js` yönlendirmesi, `API_URL` ve `NEXT_PUBLIC_API_URL` verilmeden ve farklı değerlerle çalıştırıldığında aynı `/api/:path*` → `http://127.0.0.1:3001/api/:path*` eşlemesini döndürdü. Manifestte web 3000 ve API 3001. Testin kendi `createIsolatedWorkspace` işlevi, geçici örnekteki mevcut `.next/BUILD_ID` dosyasını kopya dışında bıraktı. Test kaynağı daha sonra açıkça `npm run build` çağırıyor. Ağsız tam denemede 479 paket önbellekten kuruldu ve Prisma istemcisi üretildi. Tam üretim derlemesi süre sınırına ulaştığı için o denemede derlenmiş çıktı üzerinden servis yanıtı ölçülmedi. Küçük deney yalnız paket yapılandırmasını ve kopyalama davranışını kanıtladı.
+
+Sözleşme 3 ile yalnız `tests/browser-journey.test.js` hedeflendi. `6283f706` girişiminde Coder ilk isteğe tek dosyalık JSON yerine düz JavaScript döndürdü. Biçim düzeltme isteği zaman aşımıyla kapanınca kaynak yayımlanmadı. İlk sınırlı Coder isteği artık düzeltme isteğiyle aynı tek dosyalık JSON örneğini içeriyor. Ayrıştırma, kapsam ve yayımlama kontrolleri korunuyor.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 

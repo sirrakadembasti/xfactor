@@ -1347,7 +1347,7 @@
       "group": "engine",
       "file": "backend/engine/controlledRepairs.js",
       "description": "",
-      "val": 16.5,
+      "val": 17,
       "provenance": "ast"
     },
     {
@@ -9484,18 +9484,29 @@
       "line": 65
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@94",
+      "id": "backend/engine/controlledRepairs.js#Function:controlledCoderJsonInstruction@92",
+      "label": "controlledCoderJsonInstruction",
+      "type": "Function",
+      "group": "engine",
+      "file": "backend/engine/controlledRepairs.js",
+      "description": "",
+      "val": 2.5,
+      "provenance": "ast",
+      "line": 92
+    },
+    {
+      "id": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@97",
       "label": "controlledCoderFormatRetry",
       "type": "Function",
       "group": "engine",
       "file": "backend/engine/controlledRepairs.js",
       "description": "",
-      "val": 2,
+      "val": 2.5,
       "provenance": "ast",
-      "line": 94
+      "line": 97
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
+      "id": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@99",
       "label": "assertControlledPackagePolicy",
       "type": "Function",
       "group": "engine",
@@ -9503,10 +9514,10 @@
       "description": "",
       "val": 4,
       "provenance": "ast",
-      "line": 97
+      "line": 99
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:canonical@104",
+      "id": "backend/engine/controlledRepairs.js#Function:canonical@106",
       "label": "canonical",
       "type": "Function",
       "group": "engine",
@@ -9514,21 +9525,21 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 104
+      "line": 106
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "id": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "label": "executeControlledRepairs",
       "type": "Function",
       "group": "engine",
       "file": "backend/engine/controlledRepairs.js",
       "description": "",
-      "val": 9,
+      "val": 9.5,
       "provenance": "ast",
-      "line": 124
+      "line": 126
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
+      "id": "backend/engine/controlledRepairs.js#Function:assertCurrent@149",
       "label": "assertCurrent",
       "type": "Function",
       "group": "engine",
@@ -9536,10 +9547,10 @@
       "description": "",
       "val": 4,
       "provenance": "ast",
-      "line": 147
+      "line": 149
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:callCoder@184",
+      "id": "backend/engine/controlledRepairs.js#Function:callCoder@187",
       "label": "callCoder",
       "type": "Function",
       "group": "engine",
@@ -9547,10 +9558,10 @@
       "description": "",
       "val": 4,
       "provenance": "ast",
-      "line": 184
+      "line": 187
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
+      "id": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@259",
       "label": "validateControlledRepairs",
       "type": "Function",
       "group": "engine",
@@ -9558,10 +9569,10 @@
       "description": "",
       "val": 4.5,
       "provenance": "ast",
-      "line": 256
+      "line": 259
     },
     {
-      "id": "backend/engine/controlledRepairs.js#Function:validBinding@295",
+      "id": "backend/engine/controlledRepairs.js#Function:validBinding@298",
       "label": "validBinding",
       "type": "Function",
       "group": "engine",
@@ -9569,7 +9580,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 295
+      "line": 298
     },
     {
       "id": "backend/engine/controlledSemanticAuthority.js#Function:inspectControlledSemanticReviewEligibility@6",
@@ -17950,7 +17961,7 @@
       "line": 38
     },
     {
-      "id": "backend/tests/test_controlled_repairs.js#Function:next@195",
+      "id": "backend/tests/test_controlled_repairs.js#Function:next@204",
       "label": "next",
       "type": "Function",
       "group": "tests",
@@ -17958,10 +17969,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 195
+      "line": 204
     },
     {
-      "id": "backend/tests/test_controlled_repairs.js#Function:check@196",
+      "id": "backend/tests/test_controlled_repairs.js#Function:check@205",
       "label": "check",
       "type": "Function",
       "group": "tests",
@@ -17969,10 +17980,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 196
+      "line": 205
     },
     {
-      "id": "backend/tests/test_controlled_repairs.js#Function:buildContext@207",
+      "id": "backend/tests/test_controlled_repairs.js#Function:buildContext@216",
       "label": "buildContext",
       "type": "Function",
       "group": "tests",
@@ -17980,10 +17991,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 207
+      "line": 216
     },
     {
-      "id": "backend/tests/test_controlled_repairs.js#Function:buildContext@219",
+      "id": "backend/tests/test_controlled_repairs.js#Function:buildContext@228",
       "label": "buildContext",
       "type": "Function",
       "group": "tests",
@@ -17991,10 +18002,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 219
+      "line": 228
     },
     {
-      "id": "backend/tests/test_controlled_repairs.js#Function:buildContext@236",
+      "id": "backend/tests/test_controlled_repairs.js#Function:buildContext@245",
       "label": "buildContext",
       "type": "Function",
       "group": "tests",
@@ -18002,7 +18013,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 236
+      "line": 245
     },
     {
       "id": "backend/tests/test_controlled_review_action.js#Function:sha@23",
@@ -49813,17 +49824,17 @@
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@94",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderJsonInstruction@92",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 94
+        "line": 92
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@97",
       "label": "contains",
       "provenance": "ast",
       "location": {
@@ -49833,62 +49844,72 @@
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:canonical@104",
+      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@99",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 104
+        "line": 99
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "target": "backend/engine/controlledRepairs.js#Function:canonical@106",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 124
+        "line": 106
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
+      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 147
+        "line": 126
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:callCoder@184",
+      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@149",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 184
+        "line": 149
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
+      "target": "backend/engine/controlledRepairs.js#Function:callCoder@187",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 256
+        "line": 187
       }
     },
     {
       "source": "backend/engine/controlledRepairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:validBinding@295",
+      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@259",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 295
+        "line": 259
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js",
+      "target": "backend/engine/controlledRepairs.js#Function:validBinding@298",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 298
       }
     },
     {
@@ -62763,52 +62784,52 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/tests/test_controlled_repairs.js#Function:next@195",
+      "target": "backend/tests/test_controlled_repairs.js#Function:next@204",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 195
+        "line": 204
       }
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/tests/test_controlled_repairs.js#Function:check@196",
+      "target": "backend/tests/test_controlled_repairs.js#Function:check@205",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 196
+        "line": 205
       }
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/tests/test_controlled_repairs.js#Function:buildContext@207",
+      "target": "backend/tests/test_controlled_repairs.js#Function:buildContext@216",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 207
+        "line": 216
       }
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/tests/test_controlled_repairs.js#Function:buildContext@219",
+      "target": "backend/tests/test_controlled_repairs.js#Function:buildContext@228",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 219
+        "line": 228
       }
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/tests/test_controlled_repairs.js#Function:buildContext@236",
+      "target": "backend/tests/test_controlled_repairs.js#Function:buildContext@245",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 236
+        "line": 245
       }
     },
     {
@@ -105053,7 +105074,7 @@
     },
     {
       "source": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@65",
-      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
+      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@149",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105063,7 +105084,7 @@
     },
     {
       "source": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@65",
-      "target": "backend/engine/controlledRepairs.js#Function:callCoder@184",
+      "target": "backend/engine/controlledRepairs.js#Function:callCoder@187",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105092,38 +105113,38 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
+      "source": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@97",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderJsonInstruction@92",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 98
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@99",
       "target": "backend/engine/controlledRepairs.js#Function:stop@14",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 99
+        "line": 101
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
-      "target": "backend/engine/controlledRepairs.js#Function:canonical@104",
+      "source": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@99",
+      "target": "backend/engine/controlledRepairs.js#Function:canonical@106",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 106
+        "line": 108
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "target": "backend/engine/controlledRepairs.js#Function:stop@14",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/controlledRepairs.js",
-        "line": 129
-      }
-    },
-    {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
-      "target": "backend/verification/verificationContext.js#Function:assertVerificationContext@14",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105132,48 +105153,38 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
+      "target": "backend/verification/verificationContext.js#Function:assertVerificationContext@14",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 133
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "target": "backend/engine/workerRepairs.js#Function:readWorkerSnapshotSync@28",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 132
+        "line": 134
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "target": "backend/engine/controlledRepairPlan.js#Function:inspectControlledRepairPlan@65",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 140
+        "line": 142
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
+      "source": "backend/engine/controlledRepairs.js#Function:assertCurrent@149",
       "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/controlledRepairs.js",
-        "line": 149
-      }
-    },
-    {
-      "source": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
-      "target": "backend/engine/controlledRepairs.js#Function:stop@14",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/controlledRepairs.js",
-        "line": 149
-      }
-    },
-    {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
-      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105182,8 +105193,18 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@36",
+      "source": "backend/engine/controlledRepairs.js#Function:assertCurrent@149",
+      "target": "backend/engine/controlledRepairs.js#Function:stop@14",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 151
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
+      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@149",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105192,48 +105213,48 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledRepairContextOverflow@36",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 155
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "target": "backend/verification/workerFailures.js#Function:digest@6",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 168
+        "line": 170
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 168
+        "line": 170
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:callCoder@184",
-      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@94",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderJsonInstruction@92",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 187
+        "line": 181
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:callCoder@184",
-      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@147",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/engine/controlledRepairs.js",
-        "line": 188
-      }
-    },
-    {
-      "source": "backend/engine/controlledRepairs.js#Function:callCoder@184",
-      "target": "backend/engine/controlledRepairs.js#Function:stop@14",
+      "source": "backend/engine/controlledRepairs.js#Function:callCoder@187",
+      "target": "backend/engine/controlledRepairs.js#Function:controlledCoderFormatRetry@97",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105242,18 +105263,28 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
-      "target": "backend/engine/controlledRepairs.js#Function:callCoder@184",
+      "source": "backend/engine/controlledRepairs.js#Function:callCoder@187",
+      "target": "backend/engine/controlledRepairs.js#Function:assertCurrent@149",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 194
+        "line": 191
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
-      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
+      "source": "backend/engine/controlledRepairs.js#Function:callCoder@187",
+      "target": "backend/engine/controlledRepairs.js#Function:stop@14",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 193
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
+      "target": "backend/engine/controlledRepairs.js#Function:callCoder@187",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105262,63 +105293,73 @@
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
+      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@99",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/engine/controlledRepairs.js",
+        "line": 200
+      }
+    },
+    {
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "target": "backend/engine/controlledRepairs.js#Function:controlledSourceSyntaxError@21",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 208
+        "line": 211
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "target": "backend/engine/controlledRepairs.js#Function:correctTypecheckErrors@65",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 230
+        "line": 233
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "source": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "target": "backend/engine/controlledRepairPublication.js#Function:discardRepairPublication@27",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 252
+        "line": 255
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
+      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@259",
       "target": "backend/engine/controlledRepairs.js#Function:stop@14",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 260
+        "line": 263
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
+      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@259",
       "target": "backend/engine/controlledRepairPlan.js#Function:controlledRepairSourceHash@12",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 262
+        "line": 265
       }
     },
     {
-      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
+      "source": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@259",
       "target": "backend/contracts/requirementAssertionBindings.js#Function:listRequirementAssertionCandidates@93",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/engine/controlledRepairs.js",
-        "line": 267
+        "line": 270
       }
     },
     {
@@ -106783,7 +106824,7 @@
     },
     {
       "source": "backend/engine/stages/acceptanceStage.js#Function:runAcceptanceStage@34",
-      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
+      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@259",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -108003,7 +108044,7 @@
     },
     {
       "source": "backend/engine/workflow.js#Function:executeProjectTasks@119",
-      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118243,7 +118284,7 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
+      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@259",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118293,12 +118334,12 @@
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@124",
+      "target": "backend/engine/controlledRepairs.js#Function:executeControlledRepairs@126",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 41
+        "line": 50
       }
     },
     {
@@ -118308,7 +118349,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 45
+        "line": 54
       }
     },
     {
@@ -118318,7 +118359,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 67
+        "line": 76
       }
     },
     {
@@ -118328,7 +118369,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 133
+        "line": 142
       }
     },
     {
@@ -118338,22 +118379,12 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 178
-      }
-    },
-    {
-      "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "backend/tests/test_controlled_repairs.js",
         "line": 187
       }
     },
     {
-      "source": "backend/tests/test_controlled_repairs.js#Function:check@196",
-      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@97",
+      "source": "backend/tests/test_controlled_repairs.js",
+      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@99",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118362,23 +118393,33 @@
       }
     },
     {
-      "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/tests/test_controlled_repairs.js#Function:check@196",
+      "source": "backend/tests/test_controlled_repairs.js#Function:check@205",
+      "target": "backend/engine/controlledRepairs.js#Function:assertControlledPackagePolicy@99",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 197
+        "line": 205
       }
     },
     {
       "source": "backend/tests/test_controlled_repairs.js",
-      "target": "backend/tests/test_controlled_repairs.js#Function:next@195",
+      "target": "backend/tests/test_controlled_repairs.js#Function:check@205",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 197
+        "line": 206
+      }
+    },
+    {
+      "source": "backend/tests/test_controlled_repairs.js",
+      "target": "backend/tests/test_controlled_repairs.js#Function:next@204",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/tests/test_controlled_repairs.js",
+        "line": 206
       }
     },
     {
@@ -118388,7 +118429,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 210
+        "line": 219
       }
     },
     {
@@ -118398,7 +118439,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 225
+        "line": 234
       }
     },
     {
@@ -118408,7 +118449,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_controlled_repairs.js",
-        "line": 237
+        "line": 246
       }
     },
     {
@@ -118803,7 +118844,7 @@
     },
     {
       "source": "backend/tests/test_controlled_semantic_plan.js",
-      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@256",
+      "target": "backend/engine/controlledRepairs.js#Function:validateControlledRepairs@259",
       "label": "calls",
       "provenance": "ast",
       "location": {

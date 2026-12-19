@@ -38,7 +38,16 @@ function fixture() {
     return {files,context,proposal,workflow,options,services,stop:()=>{active=false;},get calls(){return calls;},get writes(){return writes;},get persists(){return persists;}};
 }
 await runAsyncTest('controlled repair dispatches one Coder and writes only its explicit target, preserving generation metadata and unrelated bytes',async()=>{
-    const f=fixture(),before=structuredClone(f.workflow.generationCompletion);const session=await executeControlledRepairs(f.options);
+    const f=fixture(),before=structuredClone(f.workflow.generationCompletion);
+    const respond=f.options.callAgent;
+    f.options.callAgent=async(role,prompt,options)=>{
+        const beforeSource=prompt.split('Current target')[0];
+        const schema='{"files":[{"path":"src/app.ts","content":';
+        assert.ok(beforeSource.includes(schema),'the initial request states the exact single-file JSON shape');
+        assert.ok(options.formatRetryMessage.includes(schema));
+        return respond(role,prompt,options);
+    };
+    const session=await executeControlledRepairs(f.options);
     assert.equal(f.calls,1);assert.equal(f.writes,1);assert.ok(f.persists>=3);assert.equal(f.files[1].content,'keep all other source');
     assert.deepEqual(f.workflow.generationCompletion,before);assert.equal(f.workflow.controlledRepair.phase,'patched');
     assert.equal(f.workflow.controlledRepair.attempts[0].outputSha256,digest('export const repaired = true;'));
