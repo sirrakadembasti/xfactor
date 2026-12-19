@@ -168,6 +168,8 @@ Numara önceliği belirtir. Bağımsız işler birbirini beklemek zorunda değil
 
 **Y26 uygulama kaydı (17 Aralık, açık):** Sözleşme 3 ile port temizliği ve SKU sınırı kanıtlandı. Sınırlı onarımın ardından bağımsız koşu 83 PASS, 4 FAIL, 3 BLOCKED ile kapandı. Kalan API fikstürü, tsx yüklemesi ve kaynak bağlı kabul kanıtları üzerinde çalışılıyor. Teslim makbuzu henüz yok. [Faz arşivi](faz-arsiv.md#halka-64--17-aralık-stok-sözleşme-3-ile-kontrollü-teslim-denemesi)
 
+**Y26 yeniden doğrulama (19 Aralık, açık).** Yedi yayımlanmış dosyayı içeren aynı ZIP sözleşme 3 ile sınandı. TypeScript ve yönetim tarayıcı kontrolleri geçti. Uygulama testinin içindeki ikinci üretim derlemesi test süresini tüketti ve izole servisler başlatılamadı. Bağımsız gereksinim ve Türkçe arayüz kanıtları açık, teslim makbuzu yok. [Koşu ve süre ölçümleri](faz-arsiv.md#halka-64--17-aralık-stok-sözleşme-3-ile-kontrollü-teslim-denemesi)
+
 ### Önceki planla farklar
 
 - [17 Kasım §6–7](yol-haritasi-2026-11-17.md) ve CLAUDE.md §5 tarihsel dal durumunu taşıyor. PR #13 birleşti. Y1, Y4, Y7 ve kalp atışı değişikliklerinin kodu incelenen ana dalda mevcut. B-1’in eski engellerle birlikte kullanıcıya yansıması açık. Y4 baş ve kuyruğu koruyor, ortayı kaybedebiliyor.
