@@ -147,7 +147,7 @@
       "group": "agents",
       "file": "backend/agents/schemas.js",
       "description": "JSON kurtarıcı, regex parser ve şema doğrulayıcıları",
-      "val": 32.5,
+      "val": 33,
       "provenance": "curated"
     },
     {
@@ -5329,7 +5329,18 @@
       "line": 734
     },
     {
-      "id": "backend/agents/schemas.js#Function:normalizeReviewResult@771",
+      "id": "backend/agents/schemas.js#Function:reviewIssueText@769",
+      "label": "reviewIssueText",
+      "type": "Function",
+      "group": "agents",
+      "file": "backend/agents/schemas.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 769
+    },
+    {
+      "id": "backend/agents/schemas.js#Function:normalizeReviewResult@785",
       "label": "normalizeReviewResult",
       "type": "Function",
       "group": "agents",
@@ -5337,10 +5348,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 771
+      "line": 785
     },
     {
-      "id": "backend/agents/schemas.js#Function:validateReviewResult@787",
+      "id": "backend/agents/schemas.js#Function:validateReviewResult@802",
       "label": "validateReviewResult",
       "type": "Function",
       "group": "agents",
@@ -5348,10 +5359,10 @@
       "description": "",
       "val": 3,
       "provenance": "ast",
-      "line": 787
+      "line": 802
     },
     {
-      "id": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "id": "backend/agents/schemas.js#Function:validateTaskDependencies@821",
       "label": "validateTaskDependencies",
       "type": "Function",
       "group": "agents",
@@ -5359,10 +5370,10 @@
       "description": "",
       "val": 5,
       "provenance": "ast",
-      "line": 806
+      "line": 821
     },
     {
-      "id": "backend/agents/schemas.js#Function:dependsOn@892",
+      "id": "backend/agents/schemas.js#Function:dependsOn@907",
       "label": "dependsOn",
       "type": "Function",
       "group": "agents",
@@ -5370,10 +5381,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 892
+      "line": 907
     },
     {
-      "id": "backend/agents/schemas.js#Function:escapePromptDelimiters@932",
+      "id": "backend/agents/schemas.js#Function:escapePromptDelimiters@947",
       "label": "escapePromptDelimiters",
       "type": "Function",
       "group": "agents",
@@ -5381,10 +5392,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 932
+      "line": 947
     },
     {
-      "id": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@942",
+      "id": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@957",
       "label": "formatUntrustedPromptContext",
       "type": "Function",
       "group": "agents",
@@ -5392,7 +5403,7 @@
       "description": "",
       "val": 3.5,
       "provenance": "ast",
-      "line": 942
+      "line": 957
     },
     {
       "id": "backend/agents/teamleader.js#Function:buildTeamleaderPrompt@5",
@@ -44458,62 +44469,72 @@
     },
     {
       "source": "backend/agents/schemas.js",
-      "target": "backend/agents/schemas.js#Function:normalizeReviewResult@771",
+      "target": "backend/agents/schemas.js#Function:reviewIssueText@769",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/agents/schemas.js",
-        "line": 771
+        "line": 769
       }
     },
     {
       "source": "backend/agents/schemas.js",
-      "target": "backend/agents/schemas.js#Function:validateReviewResult@787",
+      "target": "backend/agents/schemas.js#Function:normalizeReviewResult@785",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/agents/schemas.js",
-        "line": 787
+        "line": 785
       }
     },
     {
       "source": "backend/agents/schemas.js",
-      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "target": "backend/agents/schemas.js#Function:validateReviewResult@802",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/agents/schemas.js",
-        "line": 806
+        "line": 802
       }
     },
     {
       "source": "backend/agents/schemas.js",
-      "target": "backend/agents/schemas.js#Function:dependsOn@892",
+      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@821",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/agents/schemas.js",
-        "line": 892
+        "line": 821
       }
     },
     {
       "source": "backend/agents/schemas.js",
-      "target": "backend/agents/schemas.js#Function:escapePromptDelimiters@932",
+      "target": "backend/agents/schemas.js#Function:dependsOn@907",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/agents/schemas.js",
-        "line": 932
+        "line": 907
       }
     },
     {
       "source": "backend/agents/schemas.js",
-      "target": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@942",
+      "target": "backend/agents/schemas.js#Function:escapePromptDelimiters@947",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "backend/agents/schemas.js",
-        "line": 942
+        "line": 947
+      }
+    },
+    {
+      "source": "backend/agents/schemas.js",
+      "target": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@957",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "backend/agents/schemas.js",
+        "line": 957
       }
     },
     {
@@ -98648,7 +98669,7 @@
     },
     {
       "source": "backend/agents/manager.js#Function:buildManagerPrompt@5",
-      "target": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@942",
+      "target": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@957",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -98708,7 +98729,7 @@
     },
     {
       "source": "backend/agents/reviewer.js#Function:parseReviewerResponse@26",
-      "target": "backend/agents/schemas.js#Function:normalizeReviewResult@771",
+      "target": "backend/agents/schemas.js#Function:normalizeReviewResult@785",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -98957,33 +98978,33 @@
       }
     },
     {
-      "source": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "source": "backend/agents/schemas.js#Function:validateTaskDependencies@821",
       "target": "backend/engine/dag.js#Function:canonicalizeTaskDependencies@13",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/agents/schemas.js",
-        "line": 828
+        "line": 843
       }
     },
     {
-      "source": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
-      "target": "backend/agents/schemas.js#Function:dependsOn@892",
+      "source": "backend/agents/schemas.js#Function:validateTaskDependencies@821",
+      "target": "backend/agents/schemas.js#Function:dependsOn@907",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/agents/schemas.js",
-        "line": 914
+        "line": 929
       }
     },
     {
-      "source": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@942",
-      "target": "backend/agents/schemas.js#Function:escapePromptDelimiters@932",
+      "source": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@957",
+      "target": "backend/agents/schemas.js#Function:escapePromptDelimiters@947",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "backend/agents/schemas.js",
-        "line": 944
+        "line": 959
       }
     },
     {
@@ -99728,7 +99749,7 @@
     },
     {
       "source": "backend/agents/tester.js#Function:parseTesterResponse@1264",
-      "target": "backend/agents/schemas.js#Function:normalizeReviewResult@771",
+      "target": "backend/agents/schemas.js#Function:normalizeReviewResult@785",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -105988,7 +106009,7 @@
     },
     {
       "source": "backend/engine/stages/repairStage.js#Function:executeTesterAdvisoryRepairs@247",
-      "target": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@942",
+      "target": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@957",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107088,7 +107109,7 @@
     },
     {
       "source": "backend/engine/workflow.js#Method:resolution.validateCandidate@416",
-      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@821",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -107138,7 +107159,7 @@
     },
     {
       "source": "backend/engine/workflow.js#Function:executeProjectTasks@118",
-      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@821",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -114788,7 +114809,7 @@
     },
     {
       "source": "backend/tests/test_agent_contract_schemas.js#Function:runTests@25",
-      "target": "backend/agents/schemas.js#Function:validateReviewResult@787",
+      "target": "backend/agents/schemas.js#Function:validateReviewResult@802",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -114798,7 +114819,7 @@
     },
     {
       "source": "backend/tests/test_agent_contract_schemas.js#Function:runTests@25",
-      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@821",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -114808,7 +114829,7 @@
     },
     {
       "source": "backend/tests/test_agent_contract_schemas.js#Function:runTests@25",
-      "target": "backend/agents/schemas.js#Function:escapePromptDelimiters@932",
+      "target": "backend/agents/schemas.js#Function:escapePromptDelimiters@947",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -114818,7 +114839,7 @@
     },
     {
       "source": "backend/tests/test_agent_contract_schemas.js#Function:runTests@25",
-      "target": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@942",
+      "target": "backend/agents/schemas.js#Function:formatUntrustedPromptContext@957",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -117688,7 +117709,7 @@
     },
     {
       "source": "backend/tests/test_deep_verification.js",
-      "target": "backend/agents/schemas.js#Function:validateReviewResult@787",
+      "target": "backend/agents/schemas.js#Function:validateReviewResult@802",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118228,7 +118249,7 @@
     },
     {
       "source": "backend/tests/test_e2e_simulation.js#Function:runE2E@35",
-      "target": "backend/agents/schemas.js#Function:validateReviewResult@787",
+      "target": "backend/agents/schemas.js#Function:validateReviewResult@802",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -118458,7 +118479,7 @@
     },
     {
       "source": "backend/tests/test_frontend_runtime_plan.js#Function:validateCandidate@46",
-      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@821",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -125708,7 +125729,7 @@
     },
     {
       "source": "backend/tests/test_p9_checkpoint_dependencies.js",
-      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@806",
+      "target": "backend/agents/schemas.js#Function:validateTaskDependencies@821",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -127228,7 +127249,7 @@
     },
     {
       "source": "backend/tests/test_quality_gate.js",
-      "target": "backend/agents/schemas.js#Function:normalizeReviewResult@771",
+      "target": "backend/agents/schemas.js#Function:normalizeReviewResult@785",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -127243,7 +127264,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_quality_gate.js",
-        "line": 851
+        "line": 873
       }
     },
     {
@@ -127253,7 +127274,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_quality_gate.js",
-        "line": 860
+        "line": 882
       }
     },
     {
@@ -127263,7 +127284,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_quality_gate.js",
-        "line": 884
+        "line": 906
       }
     },
     {
@@ -127273,7 +127294,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_quality_gate.js",
-        "line": 957
+        "line": 979
       }
     },
     {
@@ -127283,7 +127304,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_quality_gate.js",
-        "line": 959
+        "line": 981
       }
     },
     {
