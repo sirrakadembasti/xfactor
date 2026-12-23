@@ -652,6 +652,8 @@ Teslim edilmedi; proje `paused`, sözleşme 3 onaylı (revizyon 4 `rejected`), c
 
 Model, `issues` dizisinde metin yerine nesne döndürebiliyor. `qualityStage.js` bulguyu `String(issue)` ile yazdığı için onarım kaydı, `RAPOR.md` ve sohbet uyarısı `[object Object]` gösteriyor, farklı bulgular da aynı MD5 parmak izini alıyordu. `agents/schemas.js:normalizeReviewResult` artık her bulguyu metne çevirir: `dosya:satır — mesaj`, kalan alanlar JSON olarak eklenir, mesajı olmayan nesne tümüyle JSON yazılır. Onay kuralı değişmedi; bulgu varsa onay `false` kalır. Eski kayıtlar düzeltilmedi. Test: `test_quality_gate.js` 2.2.
 
+Aynı PR'da CI'nın frontend `npm audit --audit-level=high` adımı yeni duyurular yüzünden kaldı (kod değişikliğiyle ilgisiz): `vite` 6.4.5 → 6.4.6 (GHSA-p4f5-76q4-ffq7, kritik) ve `jsdom` 24.1.3 → 27.4.0 ile `parse5` 7.3.0 → 8.1.1 (GHSA-wp8c-jm64-5g84, yüksek). Orta düzeydeki `semver` ve `postcss-selector-parser` duyuruları eşik altında olduğu için bırakıldı.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 
