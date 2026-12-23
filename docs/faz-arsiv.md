@@ -648,6 +648,10 @@ Teslim edilmedi; proje `paused`, sözleşme 3 onaylı (revizyon 4 `rejected`), c
 - **Arayüz:** Sohbet sekmesinde üç kart (onarım önerisi/inceleme, `Yalnız Yeniden Doğrula`, uzun uyarı paragrafı) ve kaydırılabilir hedef listesi üst üste biniyor; düğmelerin hangisinin dosya değiştirdiği belli değil. Sadeleştirme yapılmadı.
 - **Bir sonraki ajan için:** koşu sürerken backend dosyalarına dokunma ve dal değiştirme (`--watch` koşuyu keser). Proje kullanıcı kararıyla bu oturumda durduruldu; silinmedi.
 
+### Halka 58 — 23 Aralık: nesne biçimindeki inceleme bulguları `[object Object]` oluyordu
+
+Model, `issues` dizisinde metin yerine nesne döndürebiliyor. `qualityStage.js` bulguyu `String(issue)` ile yazdığı için onarım kaydı, `RAPOR.md` ve sohbet uyarısı `[object Object]` gösteriyor, farklı bulgular da aynı MD5 parmak izini alıyordu. `agents/schemas.js:normalizeReviewResult` artık her bulguyu metne çevirir: `dosya:satır — mesaj`, kalan alanlar JSON olarak eklenir, mesajı olmayan nesne tümüyle JSON yazılır. Onay kuralı değişmedi; bulgu varsa onay `false` kalır. Eski kayıtlar düzeltilmedi. Test: `test_quality_gate.js` 2.2.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 
