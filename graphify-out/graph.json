@@ -3741,6 +3741,16 @@
       "provenance": "ast"
     },
     {
+      "id": "docs/yeni-yol-haritam-2026-12-30.md",
+      "label": "yeni-yol-haritam-2026-12-30.md",
+      "type": "Document",
+      "group": "docs",
+      "file": "docs/yeni-yol-haritam-2026-12-30.md",
+      "description": "",
+      "val": 1,
+      "provenance": "ast"
+    },
+    {
       "id": "docs/yeni-yol-haritasi-2026-12-12.md",
       "label": "yeni-yol-haritasi-2026-12-12.md",
       "type": "Document",

@@ -1,9 +1,9 @@
 # XFactor kaynak haritası
 
-Üretim tarihi: 2026-12-19T10:04:53.308Z
+Üretim tarihi: 2026-12-30T13:22:43.985Z
 
-- 480 kaynak ve belge dosyası
-- 3901 düğüm
+- 481 kaynak ve belge dosyası
+- 3902 düğüm
 - 10377 ilişki
 
 ## Düğüm türleri
@@ -19,7 +19,7 @@
 | HttpRequest | 39 |
 | TestSuite | 32 |
 | BackendService | 31 |
-| Document | 27 |
+| Document | 28 |
 | EngineCore | 17 |
 | Class | 15 |
 | FrontendComponent | 11 |
