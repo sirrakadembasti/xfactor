@@ -648,7 +648,79 @@ Teslim edilmedi; proje `paused`, sözleşme 3 onaylı (revizyon 4 `rejected`), c
 - **Arayüz:** Sohbet sekmesinde üç kart (onarım önerisi/inceleme, `Yalnız Yeniden Doğrula`, uzun uyarı paragrafı) ve kaydırılabilir hedef listesi üst üste biniyor; düğmelerin hangisinin dosya değiştirdiği belli değil. Sadeleştirme yapılmadı.
 - **Bir sonraki ajan için:** koşu sürerken backend dosyalarına dokunma ve dal değiştirme (`--watch` koşuyu keser). Proje kullanıcı kararıyla bu oturumda durduruldu; silinmedi.
 
-### Halka 58 — 23 Aralık: nesne biçimindeki inceleme bulguları `[object Object]` oluyordu
+### Halka 58
+
+**12 Aralık 2026 · Bağımsız inceleme ve yeni yol haritası.** [Bulgular, kanıtlar ve onay bekleyen işler](yeni-yol-haritasi-2026-12-12.md), kaynak `7ef80e9`. PR #13 ana dala alınmış durumda. Salt okunur ölçümde altı projenin dördünde makbuz bulundu. Kayıtlı ZIP’i mevcut, özeti eşleşen ve bağımsız Worker makbuzu doğrulanan proje yalnız otel uygulaması. Tarihsel teslimler değiştirilmedi.
+
+`stok-takip-1` sözleşme 3 ile duraklatılmış durumda. Son paketteki 13 koşudan yalnız `6348bcba…` test komutuna ulaştı. Sonraki `942a3ae4…` Docker zaman aşımıyla kapandı. Halka 57’deki kurulum başarısı bu koşuya genellenemez. 110 açık kaydın 109’u onaylı sürümde. İnceleme kaynak yazmıyor.
+
+Kullanıcı isteğiyle Docker Desktop ve SSD’deki DB ile `dev:docker` başlatıldı. Chrome’da 1088 × 707 görünümde öneri düğmesi DOM’da olduğu halde üstten kırpılmıştı. Tab ile görünür hale getirildi. Kalıcı değişiklik yapılmadı. Yeni üretim, inceleme, onarım veya canlı doğrulama başlatılmadı. Yol haritası onay bekliyor.
+
+### Halka 59 — 12 Aralık: kabul kanıtı ve kesinti kurtarması
+
+Y20 ve Y21 kullanıcı onayıyla uygulandı. Test kapısı başarılı süreç çıkışı ve çalıştırıcıya uygun başarılı vaka kanıtı ister. Salt okunur ZIP envanteri, makbuzun dayanağı ile kayıtlı ZIP'in bulunabilirliğini ve bütünlüğünü gösterir. Canlı SSD veritabanındaki dört tarihsel makbuzun bağlantıları eşleşti. Otel ZIP'i ve bağlı `local-trusted` Worker kanıtı doğrulandı. Kütüphane, todo ve stok MVP için üç kayıtlı ZIP eksik. Geçmiş makbuzlar korundu.
+
+Yeni doğrulama koşusu, tek doğrulama yürüten girişimin kimliğinden türetilir. Duraklatma aynı işlemde proje durumunu, sohbet kaydını ve girişimin çalışma yetkisini günceller. Kesilen girişimin queued koşusu blocked, running koşusu failed olur. Bakım, yeniden başlatmada kalp atışı henüz taze olan girişimi süre dolduğunda yeniden değerlendirir. Girişim kimliği bulunmayan eski açık koşuların sahipliği otomatik atanmaz. Bu oturumda canlı proje üretimi veya doğrulaması başlatılmadı.
+
+### Halka 60 — 12 Aralık: kesilen sınırlı onarımın geri alınması
+
+Y22 kapsamında onaylanan hedefler yazımdan önce hazırlanır. Sonraki hedef, önceki Coder çıktısını bağlamında görür. Derleyici sondası hazırlanan kaynaklarla çalışır. Yayımlama sırasında kesinti olursa motor yalnız yazdığı özeti taşıyan hedefleri başlangıç baytlarına döndürür. Yeni oluşturulan hedefler teslim envanterinden çıkan özel hazırlık dosyalarına taşınır. Hedefte farklı bir eşzamanlı yazım görüldüğünde geri dönüş kaydı korunur ve yeni yürütme bekler. Tam yayımlanan kaynaklar için önceki kabul kanıtı üzerinden ilerlenmez.
+
+Canlı veritabanı kontrolünde `stok-takip-1` duraklatılmıştı. Başarılı doğrulama koşusu ve teslim makbuzu yoktu. Y22 denemeleri izole test projelerinde yürütüldü.
+
+### Halka 61 — 12 Aralık: sohbet ve onarım işlemlerine klavye erişimi
+
+Y23 ile sohbet geçmişi yalnız kendi alanında kayar. Onarım ve doğrulama seçenekleri açıklamalarıyla birlikte ayrı bölümdedir ve önceki hedef listesi katlanır. Dar görünümde proje listesi klavyeyle açılıp kapanabilir. Taslak metin proje kimliğine bağlıdır. DAG ve Log kısayolu onay etkilerinin bulunduğu sohbet kartına gider. Onay isteği hata döndürürse mevcut DAG ve günlük geçmişi korunur. Önceki düzeltmelerin yeniden incelemesi yeni kaynak yazımı sayılmaz ve sonuç mesajı kaynak yazım sayısını bildirir.
+
+### Halka 62 — 16 Aralık: çalışma zamanı ve uygulama testi aşamalarının ayrılması
+
+Y24 kapsamında bağımsız doğrulama, uygulamanın test komutundan önce başlattığı servisleri kapatır. Başlangıç denetimi hata verirse başlatılmış servislerin temizliği yine denenir. Docker Worker yalnız o işin kapsayıcısındaki süreçleri denetler. Temizlik doğrulanamazsa test komutu bloke olur. Coder talimatı, test yardımcılarının dışa aktarımlarını ve açık başlatma/kapatma akışını korur.
+
+Gerçek Docker kapsayıcısında çalışma zamanı servisi kapatıldıktan sonra aynı 3001 portu yeniden açıldı. Windows ve Docker, aynı CommonJS testinin gerçek `tsx@4.21.0` ile TypeScript yardımcı dosyasını yüklediğini, iki Node alt sürecinin ayrı portlarda çalıştığını ve portların kapanıştan sonra yeniden açılabildiğini doğruladı. Fikstür bu deneme için hazırlandı. MiniMax ve MiMo profillerine 4.096 çıktı tokenı ve 90 saniye sınırıyla aynı sentetik yardımcı dosya görevi gönderildi. MiniMax HTTP 402, MiMo HTTP 401 döndürdü. Sağlayıcı erişimi açıldığında çıktıların sözdizimi, hedef dosya kapsamı ve davranışı yeniden ölçülecek.
+
+### Halka 63 — 16–17 Aralık: son altyapı kesintisi ve geçmiş onarım bulguları
+
+Y25 kapsamında yalnız altyapı hatası taşıyan son koşu, yeni kaynak onarımı hazırlama ve başlatma yollarını durdurur. Sohbet aynı onaylı sözleşmede **Yalnız Yeniden Doğrula** yolunu gösterir. Ürün hatası da kaydedilmişse koşu karma kalır. Yeni koşunun açılması eski altyapı kaydını kapatmaz. Kapanış, aynı sözleşmede başarılı bağımsız doğrulamayla birlikte yazılır. Worker istemcisi, art arda gelen `running` durumları dahil, işin mutlak süre sınırında sona erer.
+
+Canlı stok takip kayıtları salt okunur incelendi. `942a3ae4…` koşusunda yalnız Docker zaman aşımı, aynı paketin `6348bcba…` koşusunda gerçek uygulama testi başarısızlığı görüldü. `fc6249ab…` bağımlılık kurulumu süre sınırında durdu. **110** açık bulgunun sözleşme, koşu ve mevcut kaynak kanıtı eşleştirildi. Aynı sözleşme, parmak izi ve doğrulanabilen özetle eşleşen **30** tekrar satırı var. [Bulgu envanteri](y25-stok-bulgu-kaydi-2026-12-16.md)
+
+### Halka 64 — 17 Aralık: stok sözleşme 3 ile kontrollü teslim denemesi
+
+İlk doğrulama `355d6904` sırasında Docker motor bağlantısı kesildi. İkinci doğrulama `c05a5a25`, 82 PASS, 5 FAIL ve 3 BLOCKED ile kapandı. 3001 portundaki Node servis süreci test aşamasına geçmeden kapandı. Kayıtlı ZIP’in gerçek ürün doğrulama katmanı, ağsız Docker’da 62–64 karakterlik test SKU’larına HTTP 400 döndürdü. Doğrulayıcı 50 karakter sınırını bildirdi. Örnek kısa SKU aynı doğrulamadan geçti.
+
+Manager önerisi token sınırında kesildiğinde aynı sağlayıcıda doğrulanmış düşük düşünme ayarı onarım çağrısına uygulandı. Öneri bağlamı farklı test dosyalarından ilk TAP hatalarına öncelik veriyor. Aynı koşuya bağlı maskelenmiş tanı isteğe eklenebiliyor. Kapsam ve kaynak doğrulamaları uygulanmaya devam ediyor.
+
+Yalnız XFactor’ın sınırlı onarım akışı `2864aad3…` önerisinin dört hedefini işledi. Yeni ZIP’i öncekiyle karşılaştırınca üç test dosyasının özeti değişti. Reviewer ve Tester geçti. Bağımsız `56141209` koşusu 83 PASS, 4 FAIL ve 3 BLOCKED ile kapandı. Uygulama testinde 39 vakanın 28’i geçti, 4’ü başarısız oldu, 7’si iptal edildi. Önceki SKU 400 ve port çakışması saklanan çıktıda görülmedi. Tarayıcı fikstüründe API alt süreci erken çıktı. `tests/repair-fixture.ts` gerçek tsx yüklemesinde CommonJS üst düzey `await` hatası verdi. Gereksinim ve Türkçe arayüz kanıtı açık. Bu koşu teslim makbuzu üretmedi.
+
+18 Aralık devralmasında `69a530dd` koşusunda tsx üst düzey `await` hatası saklanan çıktıda görülmedi. Tarayıcı fikstürünün canlı stderr kaydı, üretim modundaki API’nin `JWT_SECRET` eksikliğiyle çıktığını gösterdi. Worker, test komutuna yalnız o aşamaya özgü rastgele anahtar aktarıyor. Sandbox, ana makine değerini temizliyor ve açık geçici kanalın biçimini doğruluyor. Bu akış üç izole backend süitinde sınandı.
+
+`de60ea89` yeniden doğrulamasında uygulama test aşamasındaki API ve web portları dinliyordu. Üretim derlemesi ve servis hazırlama vakası ile anonim API erişim denetimi geçti. Saklanan çıktıda eksik `JWT_SECRET` hatası görülmedi. İki tarayıcı vakası 60 saniyelik sınırda, tüm test komutu da beş dakikalık sınırda durdu. Koşu 83 PASS, 4 FAIL ve 3 BLOCKED ile kapandı. Teslim makbuzu oluşmadı.
+
+İzole Chromium tanısında `Page.enable`, `/json/version` ile bulunan tarayıcı bağlantısında `-32601` verdi ve `/json/list` ile bulunan sayfa bağlantısında geçti. XFactor üç test dosyasını değiştirdi. `a4bf5f66` koşusunda API, web ve tarayıcı başlangıcı geçti. Uygulama test komutu zaman aşımı olmadan sonuçlandı. 52 TAP vakasının 21’i geçti, 31’i başarısız oldu, iptal oluşmadı. Açık hatalar arasında seed öncesi eksik Prisma tablosu, geçersiz ürün test girdisi ve görünür DOM beklentileri var. `52f26ccc` sınırlı onarımı Coder bağlantı hatasıyla kaynak yayımından önce durdu. Sözleşme 3 korunuyor ve teslim makbuzu yok.
+
+18 Aralık akşamı XFactor’ın kısa profil denemesinde Gemini HTTP 429, MiniMax HTTP 402 ve MiMo HTTP 401 döndürdü. İsteklerde proje verisi kullanılmadı ve etkin profil değiştirilmedi. Docker Desktop normal kapanışından sonra yeniden başlatıldı. Motor 29.10.2 olarak erişilebilir durumdaydı ve Worker imajı `0b2ec198c34b` ile `xfactor-registry-cache` volume’u mevcuttu. Model erişimi sağlanamadığı için bu oturumda yeni onarım veya bağımsız doğrulama koşusu açılmadı. Canlı kayıtta proje `paused`, sözleşme 3 `approved`, teslim makbuzu yok.
+
+OpenRouter `z-ai/glm-5.3:free` profili 18 Aralık akşamı kısa testi 3,579 saniyede geçti ve etkinleştirildi. İlk Manager öneri isteği 240 saniyede zaman aşımına uğradı. OpenRouter GLM 5.3 çağrıları, profil düşünme ayarı otomatik olduğunda sınırlı onarımın düşük düşünme isteğini sağlayıcının `reasoning.effort: "low"` alanına aktarır. Çıkış bütçesi ve doğrulama kuralları korunur.
+
+Bu ayarla Manager önerisi `30c694ce` olarak hazırlandı ve altı mevcut test dosyası için `76e64574` onarımı başladı. `tests/repair-fixture.ts` için ilk Coder isteği HTTP 429 döndürdü. Kaynak yayımlanmadı ve yeni bağımsız doğrulama açılmadı. OpenRouter kota API’si 50 ücretsiz isteğin 47’sinin kaldığını bildirdi. Aynı Coder ayarlarıyla gönderilen, proje verisi içermeyen küçük JSON isteği de Decart üzerinden HTTP 429 döndürdü. Canlı veritabanında proje `paused`, sözleşme 3 `approved`, teslim makbuzu yok.
+
+22.04 TR sonrasındaki tekrar tanıda Decart, proje verisi içermeyen 32.768 çıkış tokenı bütçeli isteğe HTTP 429 döndürdü. Bildirilen beş saniyelik beklemenin ardından 8.192 token bütçesiyle yapılan ikinci istek aynı hatayı aldı. Sağlayıcı yanıtı ücretsiz model için geçici üst sağlayıcı hız sınırı bildirdi. Yeni onarım girişimi başlatılmadı.
+
+Ücretsiz model değişimi denemesinde `recursive/flint-v1.1:free` kısa testi geçti, Manager isteği 240 saniyede zaman aşımına uğradı. `google/gemma-4-31b-it:free` kısa testte HTTP 429 döndürdü. `nvidia/nemotron-3.5-lightning:free` kısa testi geçti ve etkinleştirildi. İlk Nemotron isteğinde Manager’ın üç önerisi aynı genel dosya hedefi hatasıyla reddedildi. Düzeltme isteği artık yinelenen dosya yolunu, envanterde olmayan mevcut hedefi veya hatalı `create` değerini ayrı ayrı bildirir. Geçerli hedef ve yayın koşulları korunur.
+
+Lightning’in yeni öneri isteği 240 saniyede zaman aşımına uğradı. `nvidia/nemotron-3-ultra-550b-a55b:free` kısa testi geçti ve etkinleştirildi. Uygulama dosyalarını değiştirmeyi ve göstermelik test eklemeyi öneren ilk Ultra planı uygulanmadı. Gerçek davranışa bağlı ikinci plan `00f35f21`, sözleşme 3 ile yalnız yedi mevcut test dosyasını hedefledi. `fcd2a4a0` onarımı 22.35 TR’de başladı. XFactor yedi hedefin değişikliklerini tek grup olarak yayımladı. Aynı girişime bağlı bağımsız koşu 23.24 TR’de 80 PASS, 6 FAIL ve 4 BLOCKED ile kapandı. TypeScript kontrolü, uygulama test komutu ve yönetici tarayıcı girişi süre sınırına ulaştı. Gereksinim izlenebilirliği ile Türkçe arayüz kanıtı tamamlanmadı. Proje `paused`, sözleşme 3 `approved`, teslim makbuzu yok.
+
+**19 Aralık, 06.01–06.20 TR — yalnız yeniden doğrulama.** Sözleşme 3 ile `93dda310` koşusu açıldı. Önceki ve yeni ZIP’in gerçek SHA-256 özeti `dd31c80bce6d615c2f6bb55a59d0940c0e9bd8b69bbf801bc4e06a3ea8d062d2` olarak eşleşti. İki ZIP'te de yedi hedefin özeti yayımlanan onarım kaydına uydu. Yeni koşu 83 PASS, 4 FAIL ve 3 BLOCKED üretti. TypeScript, üretim derlemesi, iki yönetim rolünün girişi ve yönetim tarayıcı etkileşimi geçti. Önceki koşuda TypeScript 120 saniyede çıktı vermeden durdu. Aynı ZIP için yayımlama öncesi sonda 22 saniyede, yeni bağımsız TypeScript kontrolü yaklaşık 45 saniyede geçti. Yeni koşuda Windows boş belleği 485 MiB’ye kadar düştü. Worker örneğinde 2.460 CPU kota döneminin 629’unda kısıtlama görüldü, konteyner OOM sayacı sıfırdı. Önceki TypeScript ve yönetici girişi zaman aşımlarının tekil sistem nedeni ölçülemedi.
+
+Kalan zaman aşımının doğrudan nedeni `tests/browser-journey.test.js` içindeki ilk hazırlık vakasının, Worker üretim derlemesini bitirmişken kendi izole ortamı için tekrar `npm run build` çalıştırması ve iki süre bütçesinin çakışmasıydı. Süreç örneğinde test süiti 4 dk 23 sn çalışmışken bu ikinci derleme 2 dk 31 sn'dir sürüyordu. Hazırlık vakası 295,9 saniyede başarısız oldu. İkinci derleme statik sayfa üretimine kadar ilerledi, servisler açılamadı ve sonraki iki HTTP vakası `fetch failed` verdi. Worker komut günlüğünde uygulama test süiti 300 saniyede kesildi. Kalan testler sonuç üretmedi. `repair-fixture.ts` ve onu alan `requirements-repair.test.js` ayrı ayrı kurulum kancası kaydediyor. Bu koşunun ilk kesintisi söz konusu dosyaların testlerinden önce oluştu. Gereksinim bağları ve Türkçe arayüz kanıtı açık kaldı. Proje `paused`, makbuz sayısı sıfır.
+
+19 Aralık gündüzünde aynı SHA-256 değerine sahip ZIP, Worker imajında ağ erişimi kapalı ve arşiv salt okunur bağlı olarak incelendi. Paketin `next.config.js` yönlendirmesi, `API_URL` ve `NEXT_PUBLIC_API_URL` verilmeden ve farklı değerlerle çalıştırıldığında aynı `/api/:path*` → `http://127.0.0.1:3001/api/:path*` eşlemesini döndürdü. Manifestte web 3000 ve API 3001. Testin kendi `createIsolatedWorkspace` işlevi, geçici örnekteki mevcut `.next/BUILD_ID` dosyasını kopya dışında bıraktı. Test kaynağı daha sonra açıkça `npm run build` çağırıyor. Ağsız tam denemede 479 paket önbellekten kuruldu ve Prisma istemcisi üretildi. Tam üretim derlemesi süre sınırına ulaştığı için o denemede derlenmiş çıktı üzerinden servis yanıtı ölçülmedi. Küçük deney yalnız paket yapılandırmasını ve kopyalama davranışını kanıtladı.
+
+Sözleşme 3 ile yalnız `tests/browser-journey.test.js` hedeflendi. `6283f706` girişiminde Coder ilk isteğe tek dosyalık JSON yerine düz JavaScript döndürdü. Biçim düzeltme isteği zaman aşımıyla kapanınca kaynak yayımlanmadı. İlk sınırlı Coder isteği artık düzeltme isteğiyle aynı tek dosyalık JSON örneğini içeriyor. Ayrıştırma, kapsam ve yayımlama kontrolleri korunuyor.
+
+Manager, daha geniş hedefli bir önerinin uygulanmamasının ardından önceki doğrulanmış tek dosyalık kapsamı yeni öneri kaydına aldı. `65f45591` girişimi bu kaydı kullandı. İlk Coder çağrısı 240 saniyede zaman aşımına uğradı ve kaynak yayımlanmadı. Kayıtlı ücretsiz GLM alternatifi HTTP 429 döndürdü. Yedi canlı dosyanın SHA-256 özeti `93dda310` koşusunun ZIP’ine tek tek uydu. Onarım sonrası doğrulama kaydı oluşmadı. Sözleşme 3 onaylı, proje `paused`, makbuz sayısı sıfır.
+
+### Halka 65 — 23 Aralık: nesne biçimindeki inceleme bulguları `[object Object]` oluyordu
 
 Model, `issues` dizisinde metin yerine nesne döndürebiliyor. `qualityStage.js` bulguyu `String(issue)` ile yazdığı için onarım kaydı, `RAPOR.md` ve sohbet uyarısı `[object Object]` gösteriyor, farklı bulgular da aynı MD5 parmak izini alıyordu. `agents/schemas.js:normalizeReviewResult` artık her bulguyu metne çevirir: `dosya:satır — mesaj`, kalan alanlar JSON olarak eklenir, mesajı olmayan nesne tümüyle JSON yazılır. Onay kuralı değişmedi; bulgu varsa onay `false` kalır. Eski kayıtlar düzeltilmedi. Test: `test_quality_gate.js` 2.2.
 

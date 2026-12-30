@@ -1,7 +1,7 @@
 import { db } from '../db.js';
 import { collectArtifactFiles } from '../artifactInventory.js';
 import { getProjectDir } from '../projectRepository.js';
-import { digest } from '../verification/workerFailures.js';
+import { digest, INFRASTRUCTURE_REVERIFY, latestRunInfrastructureIssue } from '../verification/workerFailures.js';
 import { snapshotHash } from './workerRepairs.js';
 import { redactSensitiveText } from '../observability.js';
 
@@ -33,6 +33,9 @@ export async function readControlledRepairContext(projectId, options = {}) {
     if (!contract) stale('Onaylı sözleşme bulunamadı.');
     const run = database.prepare('SELECT * FROM verification_runs WHERE project_id=? AND contract_id=? ORDER BY started_at DESC,rowid DESC LIMIT 1').get(projectId, contract.id);
     if (run?.status !== 'failed') stale('En son doğrulama başarısız ve tamamlanmış olmalıdır.');
+    if (latestRunInfrastructureIssue({ projectId, contractId: contract.id, contractHash: contract.contract_hash }, database)) {
+        throw Object.assign(new Error(INFRASTRUCTURE_REVERIFY), { code: 'WORKER_INFRASTRUCTURE_REVERIFY', status: 409 });
+    }
     const artifact = database.prepare('SELECT * FROM artifacts WHERE project_id=? AND contract_id=? ORDER BY rowid DESC LIMIT 1').get(projectId, contract.id);
     if (!artifact || artifact.verification_run_id !== run.id) stale('Son kaynak paketi ile doğrulama eşleşmiyor.');
     const baseline = database.prepare('SELECT path,sha256 FROM artifact_files WHERE artifact_id=? AND contract_id=?').all(artifact.id, contract.id);

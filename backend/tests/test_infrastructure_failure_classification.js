@@ -124,6 +124,18 @@ await runAsyncTest('worker rejection summary separates infrastructure-only from 
     assert.ok(failedGate.blockers.some(item => /Additional unrepairable gate smoke_gate: FAIL/.test(item)));
 });
 
+await runAsyncTest('clean install deadline is operational evidence while another failed gate still prevents a pure outage', () => {
+    const base = { identity: { contractId: 'c', contractHash: 'h' }, terminalStatus: 'failed', artifactManifest: [],
+        rawChecks: [{ name: 'clean_install', status: 'FAIL', timedOut: true }],
+        records: [{ gateName: 'clean_install', status: 'FAIL' }, { gateName: 'framework_build', status: 'BLOCKED' }] };
+    const pure = summarizeWorkerRejection(base);
+    assert.deepEqual(pure.blockers, []);
+    assert.match(pure.infrastructureBlockers[0], /^clean_install: .*süre sınırını/);
+    const mixed = summarizeWorkerRejection({ ...base, records: [...base.records, { gateName: 'security_baseline', status: 'FAIL' }] });
+    assert.deepEqual(mixed.infrastructureBlockers, []);
+    assert.match(mixed.blockers.join('\n'), /security_baseline/);
+});
+
 await runAsyncTest('only an unreachable or hung Docker is a worker infrastructure error', () => {
     for (const text of ['Docker operation timed out',
         'failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running',

@@ -66,6 +66,19 @@ test('provider requests use the configured output budget', async () => {
   });
 });
 
+test('Gemini 4 receives explicit low thinking for constrained repair output', async () => {
+  let config;
+  await withFetch(async (_url, init) => { config = JSON.parse(init.body).generationConfig; return ok(); }, async () => {
+    const repair = { ...defaults, provider: 'google', model: 'gemini-4-hydrogen', googleThinkingLevel: 'low' };
+    await generateLLMResponse(messages, repair);
+    assert.deepEqual(config.thinkingConfig, { thinkingLevel: 'low' });
+    await generateLLMResponse(messages, { ...repair, thinking: 'enabled' });
+    assert.equal(Object.hasOwn(config, 'thinkingConfig'), false);
+    await generateLLMResponse(messages, { ...repair, model: 'gemini-2.5-flash' });
+    assert.equal(Object.hasOwn(config, 'thinkingConfig'), false);
+  });
+});
+
 test('MiniMax Manager auto asks for the least thinking each model accepts; enabled keeps the default', async () => {
   let body;
   await withFetch(async (_url, init) => { body = JSON.parse(init.body); return ok(); }, async () => {
@@ -93,6 +106,24 @@ test('MiniMax Manager auto asks for the least thinking each model accepts; enabl
 
     await generateLLMResponse(messages, { ...defaults, provider: 'deepseek', thinking: 'auto', purpose: 'manager' });
     assert.equal(Object.hasOwn(body, 'reasoning_effort'), false, 'other OpenAI-compatible providers are unchanged');
+  });
+});
+
+test('OpenRouter GLM 5.3 auto forwards the controlled repair reasoning level', async () => {
+  let body;
+  await withFetch(async (_url, init) => { body = JSON.parse(init.body); return ok(); }, async () => {
+    const profile = { ...defaults, provider: 'openrouter', model: 'z-ai/glm-5.3:free', thinking: 'auto' };
+    const repair = { ...profile, googleThinkingLevel: 'low', maxOutputTokens: 32768 };
+    await generateLLMResponse(messages, repair);
+    assert.deepEqual(body.reasoning, { effort: 'low' });
+    assert.equal(body.max_tokens, 32768);
+
+    await generateLLMResponse(messages, { ...repair, thinking: 'enabled' });
+    assert.equal(Object.hasOwn(body, 'reasoning'), false);
+    await generateLLMResponse(messages, { ...repair, model: 'other/model:free' });
+    assert.equal(Object.hasOwn(body, 'reasoning'), false);
+    await generateLLMResponse(messages, profile);
+    assert.equal(Object.hasOwn(body, 'reasoning'), false);
   });
 });
 

@@ -192,6 +192,12 @@ npm run dev
 
 Bu altı LLM rolünden sonra **bağımsız execution worker** gerçek komutları ve API/tarayıcı kontrollerini çalıştırır. Tamamlanma için zorunlu kapıların geçerli kanıtı ve kalıcı makbuz gerekir. Domainler ve Teamleader'lar sıralı dolaşılır; paralellik takımın DAG dalgası içindeki en fazla iki göreve uygulanır. Bu roller bağımsız kabuk yetkili süreçler değildir; dosya ve durum işlemlerini backend gerçekleştirir.
 
+Worker, çalışma zamanı kontrollerinden sonra başlattığı servisleri kapatır. Uygulamanın test komutu sonraki aşamada kendi servislerini açabilir ve bu aşamaya özel geçici bir `JWT_SECRET` alır. Anahtar teslim paketine yazılmaz. Docker Worker, kapsayıcı içindeki servis süreçlerini de denetler. Temizlik doğrulanamadığında uygulama test komutu bloke olur. Docker profilinde bu akış için güncel Worker imajını kullanın.
+
+Son doğrulama yalnız altyapı kesintisiyle durmuşsa sohbet **Yalnız Yeniden Doğrula** seçeneğini gösterir. Registry 502 yanıtı, bağımlılık kurulum süresinin dolması ve Docker erişim hatası kendi koşularında kayıtlıdır. Eski ürün hataları inceleme geçmişinde görülebilir. Açık altyapı kaydı, aynı sözleşmenin bağımsız doğrulaması başarıyla sonuçlandığında kapanır.
+
+Proje sahibi `POST /api/projects/:id/repair-proposal` isteğinde `contractId` ile birlikte `diagnosticNotes` alanına `runId` ve kısa, maskelenmiş bir `text` ekleyebilir. Koşu kimliği güncel başarısız doğrulamayla eşleşmelidir. Manager bu gözlemlerle yeni bir öneri hazırlar. Kaynak değişikliği ayrı onarım işlemiyle başlar.
+
 ---
 
 ## 4. Uçtan Uca Kullanım Adımları (A'dan Z'ye)
@@ -270,6 +276,8 @@ Log ekranı ve DAG, veritabanındaki en yeni 500 olay ile canlı WebSocket olayl
 ### Adım 6: Canlı Müdahale, Duraklatma ve Kaldığı Yerden Devam Etme (`Pause / Resume`)
 
 1. Süreç devam ederken üst barda bulunan **"⏸️ Süreci Duraklat"** butonuna tıklayabilirsiniz.
+
+   Başarılı yanıt proje durumu, sohbet kaydı ve girişimin yetki iptalinin birlikte kaydedildiğini gösterir. Etkin girişim varsa yanıt ayrıca `workerTermination: "unconfirmed"` taşır. Worker sürecinin sonlandığını Kalite Paneli veya kayıtlı Worker sonucundan kontrol edebilirsiniz. Yeniden başlatma sonrasında taze kalp atışı korunan girişimler bakım döngüsünde yeniden değerlendirilir.
 2. Proje `paused` durumundaysa ve hata yeni Manager revizyonu gerektirmiyorsa üst bardaki, sohbet bildirim şeridindeki veya süreç logları ekranındaki yeşil **Devam Ettir (Resume)** butonuyla kaldığı yerden devam ettirebilirsiniz. `Worker repair requires Manager revision` hatasında Resume gizlenir; API de yeni bir başarısız girişim oluşturmadan `409 MANAGER_REVISION_REQUIRED` döndürür. Önce Manager ile kayıtlı hataları değerlendirin. **Yalnız Yeniden Doğrula** mevcut üretimi değiştirmeden yeni kontrol yapar; hataları onarmaz ve eski açık onarım kayıtlarını çözmez. Yeni bir plan revizyonunu onaylamak görevleri ve kaynakları yeniden üretebilir; mevcut çalışmayı korumak istiyorsanız bunu onarım yapılmış gibi onaylamayın. Salt “düzelteceğim” yanıtı plan veya uygulanmış onarım değildir.
 3. Statik denetim/Tester reddinde proje `verification_failed` olur. Worker reddi veya iş akışı istisnası, kalıcı başarısız doğrulama koşusu korunarak workflow hata yolunda `paused` durumuna alınabilir; proje durumu ile koşu sonucu farklı kayıtlardır. Kapı adları ve kaydedilmiş nedenler sohbet, süreç logları ve Kalite Paneli üzerinden incelenir. `artifact_verified` durumunda son hata kaydı varsa ve Manager revizyon engeli yoksa da **Devam Ettir (Resume)** görünür. İş akışı hata bildirimi arayüzü Sohbet sekmesine taşır; düzeltme veya revizyon için kayıtlı nedeni inceleyin. Manager son koşunun hata nedeni ve sınırlı stdout/stderr kesitlerini görür; yalnız durum özetiyle tahmin yürütmesi beklenmez. Çok büyük sözleşme veya kontrol listesi kısaltıldıysa bağlamda açıkça belirtilir.
 
@@ -698,6 +706,8 @@ LLM sayfası ve API artık depodaki `llm-yonetimi/` paketinden sunulur. Başka u
 
 Profilde yanıt süresi, çıktı token bütçesi ve düşünme ayarı düzenlenebilir. **Bağlantıyı sına** kısa erişim çağrısıdır; **Sohbeti sına** Manager benzeri bir istektir. Test türü, süre ve hata kodu ayrı kaydedilir. Profil değişirse sonuçlar geçersizleşir; eski ekran aynı profili kaydetmeye çalışırsa çakışma bildirilir.
 
+OpenRouter üzerinden GLM 5.3 kullanırken otomatik düşünme ayarı, düşük düşünme isteyen sınırlı onarım çağrılarında `low` düzeyini kullanır. Kısa bağlantı testi ayrı kaydedilir.
+
 MiMo için otomatik düşünme ayarı Manager sohbetinde düşünmeyi kapatır; üretim ajanlarında sağlayıcının varsayılanını korur. MiniMax'te otomatik ayar, Manager çağrılarında ve düşük düşünme isteyen çağrılarda (sınırlı onarım Coder'ı ve bağımsız incelemeler) en düşük düşünmeyi ister. `MiniMax-M3.1-Flash` düşünmeyi kapatamadığı için `reasoning_effort: "low"` alır; diğer MiniMax modelleri `thinking: disabled` alır. Bu ayar olmadan model varsayılan olarak en yüksek düşünme seviyesinde çalışır ve uzun istemlerde süre ya da token sınırına takılır. Açıkça seçilen düşünme ayarı korunur. Süre aşımı, kota, sağlayıcı yetkisi, ağ ve kesilmiş yanıt hataları ayrı gösterilir. Token sınırında kesilmiş Manager yanıtı tamamlanmış plan sayılmaz. Model hızı, sağlayıcı yükü, kota, bölge ve ağ koşulları uygulama tarafından garanti edilemez. Uzun planlar daha fazla çıktı ve süre gerektirir.
 
 
@@ -757,6 +767,10 @@ CI otoritesi `.github/workflows/ci.yml` ve `backend/tests/test_p8_ci_contract.js
 
 ### Mevcut çalışmayı koruyarak sınırlı onarım
 
+**Onarım ve doğrulama** bölümündeki açıklamalar hangi eylemin hedeflere yazacağını gösterir. Önceki hedef listesini başlığına basarak açabilirsiniz. Dar ekranda **Projeler** düğmesi proje listesini açar. Mesaj taslağı yazıldığı projeye bağlıdır. DAG ve Log sekmelerindeki **Planı ve onay etkilerini incele** kısayolu sohbet kartına götürür. Başlatma isteği reddedildiğinde ekrandaki geçmiş korunur.
+
+Onaylı hedeflerin tamamı hazırlandıktan sonra kaynaklar yayımlanır. Hazırlama sırasında bir hedef hata verirse mevcut dosyalar korunur. Yayımlama kesildiğinde motor, kendi yazdığı içerikleri başlangıç özetleriyle karşılaştırarak geri alır. Bir hedefte farklı bir eşzamanlı değişiklik varsa yeni yürütme durur ve dosya korunur. Tamamlanan onarım yeni bağımsız inceleme ve doğrulama gerektirir.
+
 Kalite Paneli canlı komut durumunu yaklaşık 5 saniyede bir, kalıcı koşu ve kontrol geçmişini 15 saniyede bir yeniler. Yükleme hatasında bağlantı uyarısını, koşu yoksa boş geçmişi, çalışan koşuda kanıt henüz yazılmadıysa bekleme açıklamasını gösterir. Canlı komutun çıkış kodu, tek başına teslim kanıtı değildir.
 
 Duraklatılmış projede “Mevcut çalışmayı koruyan onarım önerisi hazırla” seçeneği, son kayıtlı kontrol sonuçlarına göre değişecek dosyaları listeler. Hazırlamak dosyaları değiştirmez. Kapsam bağlantısı eksik öneri başlatılamaz. Manager'a teknik komut yazmanız gerekmez; “Çalışmamı kaybetmeden kalan eksikleri gider” gibi günlük bir açıklama yeterlidir.
@@ -771,9 +785,9 @@ Manager öneriyi yazarken mevcut kaynakların sınırlı bir bölümünü (yakla
 
 Bütçeye sığmayan dosyalar adıyla listelenir ama içerikleri gönderilmez. `.env`, `.npmrc` ve kilit dosyaları hiçbir zaman bağlama girmez. Başarısız bir test süitinin başarısız vakaları (`not ok` blokları, hata ve yığın satırlarıyla) öneriye ayrıca gönderilir; kontrol çıktısının baş ve son kısmından oluşan kısa özet bunları kaçırsa da Manager hatanın tam yerini görür. Öneri çağrısı en az 4 dakika bekler. Etkin LLM profilinin süresi daha uzunsa o süre kullanılır, ama LLM katmanının sınırı olan 5 dakikayı geçmez.
 
-“Listelenen dosyaları onar ve yeniden kontrol et” yalnız listelenmiş hedefler üzerinde ayrı onarım başlatır; onaylı sözleşmeyi, tarihsel görevleri ve checkpoint'leri korur. Normal yeni plan onayından ayrıdır. Başarı önceden garanti edilmez. Birkaç dosya değiştikten sonra işlem durursa tamamlanan değişiklikler kayıtlı kalır; belirsiz veya kesilmiş model yanıtı dosyaya yazılmaz. Coder yanıtı istenen JSON biçiminde değilse (örneğin kod çitine sarılmış ham kod), modele kendi yanıtı ve tam biçim bir kez açıkça geri gönderilir. İkinci yanıt da işlenemezse onarım durur; başka bir tekrar yapılmaz. Kesilmiş yanıtlar hiç tekrar denenmez.
+“Listelenen dosyaları onar ve yeniden kontrol et” yalnız listelenmiş hedefler üzerinde ayrı onarım başlatır; onaylı sözleşmeyi, tarihsel görevleri ve checkpoint'leri korur. Normal yeni plan onayından ayrıdır. Başarı önceden garanti edilmez. Birkaç dosya değiştikten sonra işlem durursa tamamlanan değişiklikler kayıtlı kalır; belirsiz veya kesilmiş model yanıtı dosyaya yazılmaz. Coder'a ilk istekte hedef dosya yolunu içeren JSON yanıt biçimi gösterilir. Coder yanıtı bu biçime uymazsa (örneğin kod çitine sarılmış ham kod), modele kendi yanıtı ve tam biçim bir kez açıkça geri gönderilir. İkinci yanıt da işlenemezse onarım durur; başka bir tekrar yapılmaz. Kesilmiş yanıtlar hiç tekrar denenmez.
 
-Manager'ın önerisi kurallara uymazsa (örneğin bir hedefin referansları Coder bağlamını aşıyorsa), model kesin ret nedenini ve önceki turların ret nedenlerini görerek en çok iki kez düzeltme yapar. Bağlam aşımında hedefin ve otomatik eklenen dosyaların gerçek boyutu da bildirilir. Hedefler öneri sırasıyla yazılır; bir hedefin bağlamına giren ve aynı turda daha önce oluşturulacak ya da yeniden yazılacak her dosya için 16 KB büyüme payı ayrılır. Böylece bağlamı sınıra yakın bir plan, dosyalar yazılmaya başlamadan reddedilir. Düzeltilemeyen öneri kaydedilmez. Onarım geçmişi doğrulanamazsa öneri yine kaydedilmez ve hata nedeni gösterilir; uzun geçmişin eski kayıtları doğrulanarak tek bir kontrol noktasında toplanır.
+Manager'ın önerisi kurallara uymazsa (örneğin bir hedefin referansları Coder bağlamını aşıyorsa), model kesin ret nedenini ve önceki turların ret nedenlerini görerek en çok iki kez düzeltme yapar. Yinelenen, envanterde bulunmayan veya oluşturma bayrağı hatalı olan hedefin dosya yolu bildirilir. Bağlam aşımında hedefin ve otomatik eklenen dosyaların gerçek boyutu da bildirilir. Hedefler öneri sırasıyla yazılır; bir hedefin bağlamına giren ve aynı turda daha önce oluşturulacak ya da yeniden yazılacak her dosya için 16 KB büyüme payı ayrılır. Böylece bağlamı sınıra yakın bir plan, dosyalar yazılmaya başlamadan reddedilir. Düzeltilemeyen öneri kaydedilmez. Onarım geçmişi doğrulanamazsa öneri yine kaydedilmez ve hata nedeni gösterilir; uzun geçmişin eski kayıtları doğrulanarak tek bir kontrol noktasında toplanır.
 
 Coder'ın JS/TS çıktısı yazılmadan önce ayrıştırılır; sözdizimi hatası olan çıktı modele bir kez geri gönderilir, ikinci hatada onarım durur. Değiştirilmeden dönen hedef kaydedilir ve onarım sürer. TypeScript projelerinde, inceleme başlamadan önce worker onarılan kaynakları `tsc --noEmit` ile sınar; hata alan dosya hata satırlarıyla bir kez daha Coder'a gider. Bu sınama yalnız yol göstericidir, doğrulama kanıtı sayılmaz; worker'a ulaşılamazsa adım atlanır. Onarım Coder'ı ve bağımsız incelemeler 4 dakikalık bir süre alır ve düşük düşünme ister. Sonraki öneri güncel kaynak ve yeni kontrol sonucuna bağlanır; önceki onarımın geçmişi kaybolmaz.
 
@@ -899,6 +913,8 @@ node backend/scripts/artifact-maintenance.js --quarantine --offline --orphans-on
 ```
 
 Salt okunur komut migration/klasör oluşturma/taşıma yapmaz; proje, bulunabilirlik, kayıt dışı ZIP, günlük ve adayları JSON raporlar. Yazımdan önce güncel backend'i bir kez açıp migration 16'yı uygulatın; backend/worker ve aynı depodaki yazıcıları durdurup envanteri inceleyin. --offline servis durdurmaz; running workflow varsa yazım reddedilir. --orphans-only eski diğer pending kurtarmalarını engellemez.
+
+`deliveries` listesinde `evidence` teslim kaydının dayanağını, `profile` bağlı kanıttaki Worker profilini gösterir. `zipPresent` fiziksel bulunabilirliği ve `zipIntegrity` makbuza kayıtlı paket özetiyle uyumu gösterir. Kanıtın veya dosyanın erişilemediği durumlarda alanlar `unproven`, `unverified` veya `null` olabilir. Tarihsel kayıtlar korunur ve ZIP indirmek için geçerli kabul denetimi gerekir.
 
 - Kayıtlı rejected/superseded: DB oluşturulmasından 7 gün geçmiş, hash doğru, makbuz koruması yok, proje kayıtlı ve çalışmıyor/silinmiyor olmalı.
 - Kayıt dışı ZIP: dosya değişikliğinden 24 saat geçmiş ve hiçbir workflow çalışmıyor olmalı; .tmp, link/kök dışı kapsam dışıdır.

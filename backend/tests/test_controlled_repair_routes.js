@@ -203,6 +203,15 @@ await runAsyncTest('failing TAP subtests reach the proposal even when the excerp
     assert.match(suite.failingTests[0], /system\.test\.js:563/);
 });
 
+await runAsyncTest('proposal TAP context retains a later failure from another test file', () => {
+    const first = Array.from({ length: 7 }, (_, i) => `not ok ${i + 1} - browser cascade\n  location: '/workspace/tests/browser.test.js:1:1'\n  error: ${'x'.repeat(70)}`);
+    const later = "not ok 8 - product fixture returns 400\n  location: '/workspace/tests/requirements.test.js:477:10'\n  error: 400 !== 201";
+    const blocks = failingTapBlocks([...first, later].join('\n'), { perTestChars: 150, totalChars: 300 });
+    assert.match(blocks[0], /browser\.test\.js/);
+    assert.match(blocks[1], /requirements\.test\.js/);
+    assert.match(blocks[1], /400 !== 201/);
+});
+
 await runAsyncTest('failed checks name only whole known source paths, never secrets or passing output', async () => {
     const files = ['tests/test-helper.ts', 'src/app.ts', 'src/app.tsx', 'src/services/product.service.ts', '.env', 'tests/unused.ts']
         .map(path => ({ path }));
@@ -252,6 +261,7 @@ await runAsyncTest('proposal waits at least four minutes, follows a longer profi
     });
     assert.equal(options.timeoutMs, 270000);
     assert.equal(options.maxOutputTokens, 32768);
+    assert.equal(options.googleThinkingLevel, 'low');
 });
 await runAsyncTest('model timeout is actionable and releases the request without publishing or changing sources', () => exercise(async f => {
     const response = await f.request(); const result = await response.json();
@@ -300,6 +310,23 @@ await runAsyncTest('proposal feedback is only reused for the exact contract, run
             managerResponder: async messages => { supplied = JSON.parse(messages.find(m => m.role === 'user').content); return JSON.stringify(payload); }
         });
     }
+});
+
+await runAsyncTest('reviewed diagnostic notes are run-bound and replace prior proposal guidance', async () => {
+    const baseline = inspectControlledRepairPlan(payload, fixture());
+    let supplied;
+    await exercise(async f => {
+        const text = 'İkinci test dosyası 400 döndürüyor.';
+        assert.equal((await f.request({ contractId: 'c', diagnosticNotes: { runId: 'old', text } })).status, 409);
+        assert.equal((await f.request({ contractId: 'c', diagnosticNotes: { runId: 'r', text: 'x'.repeat(3073) } })).status, 400);
+        assert.equal((await f.request({ contractId: 'c', diagnosticNotes: { runId: 'r', text } })).status, 200);
+        assert.deepEqual(supplied.diagnosticNotes, { runId: 'r', text });
+        assert.equal(supplied.previousProposal, null);
+        assert.equal(f.published.length, 1);
+    }, {
+        readState: async () => ({ id: 'p', revision: 7, status: 'paused', workflow: { controlledRepair: { proposal: baseline } } }),
+        managerResponder: async messages => { supplied = JSON.parse(messages.find(m => m.role === 'user').content); return JSON.stringify(payload); }
+    });
 });
 await runAsyncTest('a proposal invalid under current behavior-reference policy is never reused as Manager guidance',async()=>{
     const baseline=inspectControlledRepairPlan(payload,fixture());

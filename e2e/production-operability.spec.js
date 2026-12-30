@@ -23,7 +23,7 @@ test('production HTTPS origin serves SPA, API, authenticated WebSocket, and veri
   const deepLink = await page.goto(`${baseUrl}/projects/${projectId}`);
   expect(deepLink.status()).toBe(200);
   await expect(page.locator('#root')).not.toBeEmpty();
-  await page.locator('span').filter({ hasText: 'P6 Verified Project' }).click();
+  await page.getByRole('button', { name: /^P6 Verified Project/ }).click();
   await expect(page.getByRole('button', { name: 'Projeyi (ZIP) İndir' })).toBeVisible();
   const subscribedProjectId = await page.evaluate(async activeProjectId => new Promise((resolve, reject) => {
     const socket = new WebSocket(`wss://${window.location.host}/ws/logs`);
@@ -65,7 +65,7 @@ test('production HTTPS origin serves SPA, API, authenticated WebSocket, and veri
   const projects = await page.request.get(`${baseUrl}/api/projects`).then(response => response.json());
   const unverified = projects.find(project => project.id !== projectId);
   expect(unverified).toBeTruthy();
-  await page.locator('span').filter({ hasText: 'P6 Unverified Project' }).click();
+  await page.getByRole('button', { name: /^P6 Unverified Project/ }).click();
   const deniedDownload = await page.request.get(
     `${baseUrl}/api/projects/${unverified.id}/contracts/${unverified.id}-contract/artifacts/${unverified.id}-artifact/download`
   );

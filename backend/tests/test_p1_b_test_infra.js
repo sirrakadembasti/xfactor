@@ -44,7 +44,7 @@ try {
                     status: 'PASS',
                     passed: true,
                     exitCode: 0,
-                    stdout: '1 passing (20ms)',
+                    stdout: 'TAP version 13\nok 1 - saves a record\n# tests 1\n# pass 1',
                     stderr: ''
                 };
             }
@@ -183,6 +183,26 @@ try {
             const result = await verifyTestInfrastructure('/workspace', {}, { adapter, files });
             assert.equal(result.checks.find(check => check.name === 'test_script_presence')?.status, 'passed');
             assert.equal(result.passed, expected);
+        }
+    });
+
+    await runAsyncTest('runner summaries must report a passing test case', async () => {
+        const cases = [
+            ['vitest run', '1 test skipped', false],
+            ['vitest run', 'Test Files  1 passed (1)\n      Tests  1 skipped (1)', false],
+            ['vitest run', '      Tests  1 passed | 1 skipped (2)', true],
+            ['jest', 'Tests: 1 skipped, 1 total', false],
+            ['jest', 'Tests: 1 skipped, 2 passed, 3 total', true],
+            ['node --test', 'TAP version 13\nok 1 - empty # SKIP\n# tests 1\n# pass 0', false]
+        ];
+        for (const [script, stdout, expected] of cases) {
+            const adapter = {
+                id: 'runner-summary', getCapabilities: () => ({ available: true, isolation: true }),
+                async execute() { return { passed: true, exitCode: 0, stdout, stderr: '' }; }
+            };
+            const files = [{ path: 'package.json', content: JSON.stringify({ scripts: { test: script } }) }];
+            const result = await verifyTestInfrastructure('/workspace', {}, { adapter, files });
+            assert.equal(result.passed, expected, `${script}: ${stdout}`);
         }
     });
 

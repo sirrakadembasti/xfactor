@@ -196,7 +196,25 @@ async function cleanupOwned(kind, label, options) {
 }
 export function validateWorkspacePaths(paths) { if (paths == null) return []; if (!Array.isArray(paths)) throw new Error('Paths must be an array'); return paths.map(p => validateWorkspacePath(p)); }
 
-async function waitForReadiness(name, deadline, signal) { while (Date.now() < deadline) { if (signal?.aborted) throw new Error('Cancelled by user'); try { const { stdout, stderr } = await docker(['logs', name], { signal, deadline, timeout: 1000 }); if (`${stdout}${stderr}`.includes('READY')) return; } catch (e) { if (signal?.aborted || Date.now() >= deadline) throw e; } await new Promise((resolve, reject) => { const ms = Math.min(200, Math.max(1, deadline - Date.now())); const timer = setTimeout(resolve, ms); const abort = () => { clearTimeout(timer); reject(new Error('Cancelled by user')); }; signal?.addEventListener('abort', abort, { once: true }); }); } throw new Error('Container readiness probe timed out'); }
+async function waitForReadiness(name, deadline, signal) {
+  while (Date.now() < deadline) {
+    if (signal?.aborted) throw new Error('Cancelled by user');
+    try {
+      const { stdout, stderr } = await docker(['logs', name], { signal, deadline, timeout: 1000 });
+      const ready = `${stdout}\n${stderr}`.match(/^READY(?: (\d+))?\r?$/m);
+      if (ready) return ready[1];
+    } catch (error) {
+      if (signal?.aborted || Date.now() >= deadline) throw error;
+    }
+    await new Promise((resolve, reject) => {
+      const abort = () => { clearTimeout(timer); reject(new Error('Cancelled by user')); };
+      const timer = setTimeout(() => { signal?.removeEventListener('abort', abort); resolve(); },
+        Math.min(200, Math.max(1, deadline - Date.now())));
+      signal?.addEventListener('abort', abort, { once: true });
+    });
+  }
+  throw new Error('Container readiness probe timed out');
+}
 export function captureChildOutput(proc, { maxBytes = OUTPUT_CEILING } = {}) {
   const out = createOutputRetainer(maxBytes), err = createOutputRetainer(maxBytes), oh = createHash('sha256'), eh = createHash('sha256');
   let ob = 0, eb = 0;
@@ -278,7 +296,9 @@ export async function executeJob(job, { signal, onResource, onProgress, onPhaseC
     await docker(['network','connect','bridge',proxy], opts()); const inspected = await docker(['inspect','--format',`{{(index .NetworkSettings.Networks "${names.install}").IPAddress}}`,proxy], opts()); proxyAddress = inspected.stdout.trim(); if (!proxyAddress) throw new Error('Registry proxy did not receive an install-network address'); onResource?.({ type:'proxy', name:proxy, network:names.install });
     const net = names.install;
     const runArgs = ['run','-d','--rm','--name',names.container,'--label','xfactor.owner=execution','--label',`xfactor.job=${names.job}`,...isolationArgs,'--network',net,IMAGE_NAME,'serve'];
-    await docker(runArgs, opts()); onResource?.({ type:'container', name:names.container, phase:install?'install':'build' }); await waitForReadiness(names.container, deadline, signal);
+    await docker(runArgs, opts());
+    onResource?.({ type: 'container', name: names.container, phase: install ? 'install' : 'build' });
+    const keeperPid = await waitForReadiness(names.container, deadline, signal);
     const checkPaths = async () => {
       for (const relative of declaredPaths) {
         await docker(['exec', names.container, 'node', '/opt/worker/entrypoint.js', 'check-path', `/workspace/${relative}`], opts());
@@ -294,6 +314,10 @@ export async function executeJob(job, { signal, onResource, onProgress, onPhaseC
     const adapter = {
       id: 'docker-worker',
       disconnectInstallNetwork: disconnectInstallNetworkHelper,
+      finishServicePhase: async () => {
+        if (!keeperPid) throw new Error('Servis temizliği için güncel Docker Worker imajı gerekli.');
+        await docker(['exec', names.container, 'node', '/opt/worker/entrypoint.js', 'stop-runtime-processes', keeperPid], opts());
+      },
       interact: async request => {
         const result = await adapter.execute('node', ['/opt/worker/browserRunner.cjs'], {
           input: JSON.stringify({ ...request, signal: undefined }), timeoutMs: 120000

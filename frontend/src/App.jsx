@@ -37,6 +37,9 @@ export default function App() {
   const [createProjectOpen, setCreateProjectOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeProjectId, setActiveProjectId] = useState(null);
+  const [mobileProjectsOpen, setMobileProjectsOpen] = useState(null);
+  const showMobileProjects = mobileProjectsOpen ?? !activeProjectId;
+  const mobileProjectsButton = useRef(null);
   const [uiError, setUiError] = useState('');
   const isPollingRef = useRef(false);
   // Active project reference for WebSocket message filtering without reconnecting
@@ -66,7 +69,9 @@ export default function App() {
   useEffect(() => {
     projectStateRef.current = projectState;
   }, [projectState]);
-  const [chatInput, setChatInput] = useState('');
+  const [chatDraft, setChatDraft] = useState(null);
+  const chatInput = chatDraft?.projectId === activeProjectId ? chatDraft.text : '';
+  const setChatInput = text => setChatDraft({ projectId: activeProjectId, text });
   const [isThinking, setIsThinking] = useState(false);
   const [activeMenuProjectId, setActiveMenuProjectId] = useState(null);
 
@@ -143,7 +148,8 @@ export default function App() {
     setSearchQuery('');
     setActiveProjectId(null);
     setProjectState(null);
-    setChatInput('');
+    setChatDraft(null);
+    setMobileProjectsOpen(null);
     setIsThinking(false);
     setActiveMenuProjectId(null);
     const emptyDag = computeHierarchicalDAG([]);
@@ -668,12 +674,6 @@ export default function App() {
     if (!activeProjectId) return;
     rememberUiErrorTrigger(event);
     const identity = captureRequest('approve', activeProjectId);
-    const { nodes: resetNodes, edges: resetEdges } = computeHierarchicalDAG([], projectState?.plan || projectStateRef.current?.plan);
-    setNodes(resetNodes);
-    setEdges(resetEdges);
-    setLogs([]);
-    setViewMode('flow');
-
     try {
       const data = await api.approveProject(
         activeProjectId,
@@ -681,6 +681,7 @@ export default function App() {
       );
       if (isCurrentRequest(identity)) {
         setProjectState(data);
+        setViewMode('flow');
         fetchProjects();
       }
     } catch (err) {
@@ -926,17 +927,24 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen bg-cream-100 font-sans text-stone-800">
+    <div className="flex flex-col sm:flex-row h-dvh bg-cream-100 font-sans text-stone-800">
       {createProjectOpen && (
         <CreateProjectDialog onCreate={submitCreateProject} onClose={() => setCreateProjectOpen(false)} />
       )}
-      {/* SIDEBAR */}
+      <button ref={mobileProjectsButton} type="button" aria-controls="project-sidebar" aria-expanded={showMobileProjects}
+        onClick={() => setMobileProjectsOpen(!showMobileProjects)}
+        className="sm:hidden shrink-0 self-start m-2 px-3 py-1.5 text-sm font-semibold rounded border border-cream-300 bg-cream-50">Projeler</button>
       <Sidebar
         projects={projects}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         activeProjectId={activeProjectId}
-        setActiveProjectId={setActiveProjectId}
+        setActiveProjectId={id => {
+          setActiveProjectId(id);
+          setMobileProjectsOpen(false);
+          if (showMobileProjects) mobileProjectsButton.current?.focus();
+        }}
+        showOnNarrowScreen={showMobileProjects}
         activeMenuProjectId={activeMenuProjectId}
         setActiveMenuProjectId={setActiveMenuProjectId}
         handleCreateProject={handleCreateProject}
@@ -955,7 +963,7 @@ export default function App() {
       />
 
       {/* MAIN AREA */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0">
         {uiError && (
           <div
             ref={uiErrorRef}
@@ -992,7 +1000,6 @@ export default function App() {
               viewMode={viewMode}
               setViewMode={setViewMode}
               fetchProjectState={fetchProjectState}
-              handleApprove={handleApprove}
               handlePause={handlePause}
               handleResume={handleResume}
               handleDownloadProjectZip={handleDownloadProjectZip}

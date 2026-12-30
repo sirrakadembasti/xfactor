@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { getArtifactsRoot } from '../artifactPaths.js';
 import { getProjectsRoot, isValidProjectId } from '../projectPaths.js';
+import { assertWorkerCheck, assertWorkerReceipt, evidencePayload, WORKER_RECEIPT_GATE } from '../verification/artifactEvidencePolicy.js';
 
 const DAY = 86400000;
 const digest = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
@@ -80,7 +81,7 @@ export function auditArtifacts({ database, env = process.env, now = Date.now() }
             && projectMap.has(row.project_id) && projectMap.get(row.project_id).status !== 'deleting'
             && now - Date.parse(row.created_at) >= 7 * DAY && !pending.has(pathKey(row.path));
         return { id: row.id, projectId: row.project_id, contractId: row.contract_id, status: row.status,
-            sourcePath: row.path, sha256: row.sha256, availability, protectedByReceipt, eligible };
+            sourcePath: row.path, sha256: row.sha256, availability, owned, protectedByReceipt, eligible };
     });
     const orphans = [];
     for (const entry of fs.readdirSync(storage.artifactsRoot, { withFileTypes: true })) {
@@ -102,6 +103,58 @@ export function auditArtifacts({ database, env = process.env, now = Date.now() }
     const duplicateContent = [...groups].filter(([, files]) => files.length > 1).map(([sha256, files]) => ({ sha256, files }));
     return { success: true, projects, artifacts, orphans, maintenance, duplicateContent,
         candidates: [...artifacts.filter(r => r.eligible).map(r => ({ ...r, reason: 'retention' })), ...orphans.filter(r => r.eligible)] };
+}
+
+// This inventory reports the provenance of historical records independently of ZIP availability.
+// Whether a ZIP can be delivered still depends on the current acceptance and download policy.
+export function auditDeliveryReceipts({ database, artifacts }) {
+    const receipts = database.prepare(`
+        SELECT r.*, c.revision, v.status AS run_status, a.verification_run_id AS artifact_run
+        FROM completion_receipts r
+        LEFT JOIN project_contracts c ON c.id = r.contract_id AND c.project_id = r.project_id AND c.contract_hash = r.contract_hash
+        LEFT JOIN verification_runs v ON v.id = r.run_id AND v.contract_id = r.contract_id AND v.project_id = r.project_id
+        LEFT JOIN artifacts a ON a.id = r.artifact_id AND a.contract_id = r.contract_id AND a.project_id = r.project_id
+        ORDER BY r.project_id, r.completed_at, r.id
+    `).all();
+    const byArtifact = new Map(artifacts.map(artifact => [artifact.id, artifact]));
+    const getChecks = database.prepare('SELECT * FROM verification_checks WHERE run_id = ? AND contract_id = ?');
+    return receipts.map(receipt => {
+        const artifact = byArtifact.get(receipt.artifact_id);
+        const referencesMatch = receipt.revision != null && receipt.run_status === 'verified'
+            && receipt.artifact_run === receipt.run_id && artifact?.sha256 === receipt.artifact_hash;
+        const checks = getChecks.all(receipt.run_id, receipt.contract_id);
+        const anchors = checks.filter(check => check.gate_name === WORKER_RECEIPT_GATE);
+        let evidence = 'unproven';
+        let profile = null;
+        if (referencesMatch && anchors.length) {
+            evidence = 'invalid_worker_receipt';
+            try {
+                if (anchors.length !== 1 || anchors[0].status !== 'PASS') throw new Error('Invalid worker anchor');
+                const anchor = evidencePayload(anchors[0].evidence_json);
+                assertWorkerReceipt(anchor, { projectId: receipt.project_id, contractId: receipt.contract_id,
+                    contractHash: receipt.contract_hash, revision: receipt.revision, artifactId: receipt.artifact_id,
+                    inputSha256: receipt.artifact_hash, runId: receipt.run_id });
+                const byCheck = new Map(checks.map(check => [check.id, check]));
+                const bound = Object.keys(anchor.checkDigests).map(id => assertWorkerCheck(byCheck.get(id), anchor));
+                if (bound.length === 0) throw new Error('Missing bound checks');
+                const local = bound.some(check => check.executionProfile === 'local-trusted' && check.osIsolation === false);
+                const docker = bound.some(check => check.adapterId === 'docker-worker');
+                profile = local === docker ? null : local ? 'local-trusted' : 'docker-worker';
+                evidence = 'worker_receipt';
+            } catch { /* Invalid receipts remain visible with their original identity. */ }
+        } else if (referencesMatch) {
+            if (receipt.run_id.startsWith('verification-dev-')) evidence = 'development';
+            else if (checks.some(check => check.command && check.exit_code != null)) evidence = 'historical_commands';
+        }
+        const availability = artifact?.availability ?? 'unrecorded';
+        const zipPresent = ['available', 'hash_mismatch'].includes(availability) ? true
+            : ['missing', 'quarantined', 'quarantine_missing'].includes(availability) ? false : null;
+        const zipIntegrity = availability === 'hash_mismatch' || (artifact && artifact.sha256 !== receipt.artifact_hash)
+            ? 'mismatch' : (availability === 'available' && artifact.owned ? 'matches' : 'unverified');
+        return { receiptId: receipt.id, projectId: receipt.project_id, contractId: receipt.contract_id,
+            runId: receipt.run_id, artifactId: receipt.artifact_id, receiptSha256: receipt.artifact_hash, referencesMatch, evidence, profile,
+            zipPresent, zipIntegrity, availability };
+    });
 }
 function enqueue({ database, sourcePath, sha256, projectId = null, artifactId = null, reason, artifactsRoot, quarantineRoot = path.join(artifactsRoot, '.quarantine') }) {
     const existing = database.prepare("SELECT id,source_path FROM artifact_maintenance WHERE phase IN ('pending','quarantined')").all().find(r => pathKey(r.source_path) === pathKey(sourcePath));

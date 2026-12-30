@@ -3,7 +3,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { auditArtifacts, quarantineCandidates, recoverArtifactMaintenance } from '../services/artifactLifecycle.js';
+import { auditArtifacts, auditDeliveryReceipts, quarantineCandidates, recoverArtifactMaintenance } from '../services/artifactLifecycle.js';
 
 const args = process.argv.slice(2);
 const allowed = new Set(['--quarantine', '--orphans-only', '--offline']);
@@ -24,5 +24,5 @@ try {
         changes = quarantineCandidates({ database, candidates });
     }
     const report = apply ? auditArtifacts({ database }) : before;
-    console.log(JSON.stringify({ ...report, changes }, null, 2));
+    console.log(JSON.stringify({ ...report, deliveries: auditDeliveryReceipts({ database, artifacts: report.artifacts }), changes }, null, 2));
 } finally { database.close(); }

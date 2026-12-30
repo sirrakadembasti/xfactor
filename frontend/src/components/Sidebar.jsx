@@ -32,7 +32,8 @@ export default function Sidebar({
   getStatusBadge,
   readOnly = false,
   handleSyncProjects,
-  isSyncing = false
+  isSyncing = false,
+  showOnNarrowScreen = true
 }) {
   const onDownloadZip = handleDownloadZip || handleDownloadProjectZip;
   const filteredProjects = projects.filter(p =>
@@ -40,7 +41,8 @@ export default function Sidebar({
   );
 
   return (
-    <div className="w-72 bg-cream-50 border-r border-cream-300 flex flex-col shadow-sm z-20">
+    <aside id="project-sidebar" aria-label="Projeler"
+      className={`${showOnNarrowScreen ? 'flex' : 'hidden sm:flex'} w-full sm:w-72 max-h-[55dvh] sm:max-h-none shrink-0 bg-cream-50 border-r border-cream-300 flex-col shadow-sm z-20`}>
       {/* Sidebar Header */}
       <div className="p-3.5 border-b border-cream-200 flex items-center justify-between bg-cream-50">
         <div className="flex items-center gap-2.5">
@@ -104,38 +106,40 @@ export default function Sidebar({
             return (
               <div
                 key={p.id}
-                onClick={() => setActiveProjectId(p.id)}
-                className={`p-2.5 rounded-xl cursor-pointer flex items-start justify-between relative group transition-all border ${
+                className={`rounded-xl flex items-start justify-between relative group transition-all border ${
                   isActive
                     ? 'bg-indigo-50/70 border-indigo-200 border-l-4 border-l-indigo-600 shadow-sm'
                     : 'bg-cream-50/60 border-transparent hover:bg-cream-100 hover:border-cream-200/80'
                 }`}
               >
-                <div className="flex-1 min-w-0 pr-2">
-                  <div className="flex items-center gap-1.5 mb-1">
+                <button type="button" onClick={() => setActiveProjectId(p.id)} aria-current={isActive ? 'true' : undefined}
+                  className="flex-1 min-w-0 p-2.5 pr-2 text-left rounded-xl cursor-pointer focus-visible:outline-indigo-600">
+                  <span className="flex items-center gap-1.5 mb-1">
                     {p.isPinned && (
                       <Pin size={12} className="text-amber-500 fill-amber-500 shrink-0" title="Sabitlendi" />
                     )}
                     <span className={`font-semibold text-xs truncate block ${isActive ? 'text-indigo-950' : 'text-gray-900'}`}>
                       {p.title}
                     </span>
-                  </div>
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <div>{p.executionMode === 'verification_only'
+                  </span>
+                  <span className="flex items-center gap-1.5 flex-wrap">
+                    <span>{p.executionMode === 'verification_only'
                       ? <span className="text-[11px] font-semibold text-sky-800 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">Yalnız doğrulanıyor</span>
-                      : getStatusBadge(p.status)}</div>
+                      : getStatusBadge(p.status)}</span>
                     {p.missingOnDisk && (
                       <span className="text-[10px] text-red-500 bg-red-50 px-1.5 py-0.5 rounded border border-red-200 font-medium">
                         (Diskte Bulunamadı)
                       </span>
                     )}
-                  </div>
-                </div>
+                  </span>
+                </button>
 
                 {/* 3-Dots Menu Button */}
                 {!readOnly && (
-                  <div className="relative shrink-0" onClick={e => e.stopPropagation()}>
+                  <div className="relative shrink-0 mr-2.5 mt-2.5">
                     <button
+                      type="button"
+                      aria-expanded={activeMenuProjectId === p.id}
                       onClick={(e) => {
                         e.stopPropagation();
                         setActiveMenuProjectId(activeMenuProjectId === p.id ? null : p.id);
@@ -202,6 +206,6 @@ export default function Sidebar({
           <LogOut size={14} /> Oturumu Kapat
         </button>
       </div>
-    </div>
+    </aside>
   );
 }

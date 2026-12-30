@@ -1,8 +1,10 @@
 import { db } from './db.js';
 import { cleanupStaleLogs, logError } from './observability.js';
 import { reconcileStaleWorkflowAttempts } from './workflowAttempts.js';
+import { recoverRepairPublications } from './engine/controlledRepairPublication.js';
 
 const DEFAULT_INTERVAL_MS = 3_600_000;
+const WORKFLOW_RECOVERY_INTERVAL_MS = 10_000;
 const SESSION_SWEEP_SQL = `DELETE FROM user_sessions
     WHERE expires_at <= ?
        OR (revoked_at IS NOT NULL AND datetime(revoked_at, '+7 days') <= ?)`;
@@ -22,8 +24,10 @@ export function sweepExpiredSessions(database = db, now = new Date(), retentionD
     return { sweptCount: Number(result?.changes || 0), logsDeleted };
 }
 
-export function recoverInterruptedWorkflows({ database = db } = {}) {
-    return reconcileStaleWorkflowAttempts({ database });
+export function recoverInterruptedWorkflows({ database = db, includeOrphanedProjects = true } = {}) {
+    const recovery = reconcileStaleWorkflowAttempts({ database, includeOrphanedProjects });
+    recoverRepairPublications(database);
+    return recovery;
 }
 
 export function createMaintenanceScheduler({
@@ -48,6 +52,15 @@ export function createMaintenanceScheduler({
     startupTimer?.unref?.();
     const intervalTimer = setIntervalFn(runSweep, intervalMs);
     intervalTimer?.unref?.();
+    const workflowTimer = setIntervalFn(() => {
+        if (stopped) return;
+        try {
+            recoverInterruptedWorkflows({ database, includeOrphanedProjects: false });
+        } catch (error) {
+            logError('workflow.recovery_failed', error);
+        }
+    }, WORKFLOW_RECOVERY_INTERVAL_MS);
+    workflowTimer?.unref?.();
 
     return {
         stop() {
@@ -55,6 +68,7 @@ export function createMaintenanceScheduler({
             stopped = true;
             clearTimeoutFn(startupTimer);
             clearIntervalFn(intervalTimer);
+            clearIntervalFn(workflowTimer);
         }
     };
 }

@@ -111,3 +111,22 @@ test('a single unanswered status poll is retried like a transport failure', asyn
         globalThis.fetch = originalFetch;
     }
 });
+
+test('the job deadline ends polling when every worker response says running', async () => {
+    const originalFetch = globalThis.fetch;
+    const originalJob = { version: 1, jobId: 'always-running-job', projectId: 'always-running-project',
+        contractId: 'always-running-contract', contractHash: 'a'.repeat(64), revision: 1,
+        artifactId: 'always-running-artifact', nonce: 'b'.repeat(64), inputSha256: 'c'.repeat(64),
+        runId: 'always-running-run', archiveBase64: 'eA==' };
+    const controller = new AbortController();
+    const safetyTimer = setTimeout(() => controller.abort(), 3000);
+    globalThis.fetch = async (_url, options) => new Response(JSON.stringify({ ...originalJob,
+        operation: 'verify_artifact', status: options?.method === 'DELETE' ? 'cancelled' : 'running' }));
+    try {
+        await assert.rejects(createExecutionClient().verifyArtifact({ ...originalJob, deadline: Date.now() + 700 },
+            { signal: controller.signal }), error => error.code === 'WORKER_JOB_DEADLINE');
+    } finally {
+        clearTimeout(safetyTimer);
+        globalThis.fetch = originalFetch;
+    }
+});

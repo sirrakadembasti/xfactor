@@ -17,6 +17,7 @@ import { redactSensitiveText } from '../../observability.js';
 import { getProject as readProjectState, assertVerifiedArtifactEvidence, appendProjectActionMessages } from '../../projectRepository.js';
 import { createProjectZip } from '../../utils/archive.js';
 import { verificationJobDeadline } from '../../verification/verificationBudget.js';
+import { workflowVerificationRunId } from '../../repositories/verificationRepository.js';
 import { collectArtifactFiles } from '../../artifactInventory.js';
 import { fingerprintArtifactFiles } from '../resumeStage.js';
 import { ARTIFACT_LIMITS } from '../../artifactLimits.js';
@@ -59,6 +60,9 @@ export async function runAcceptanceStage(ctx, outcome) {
         workflowWriteState,
         wsHub
     } = ctx;
+    const patchedAt = Date.parse(state.workflow?.controlledRepair?.patchedAt);
+    const reviewSourceNote = 'Bu incelemede 0 kaynak dosyası yazıldı.'
+        + (Number.isFinite(patchedAt) ? ` Son kaynak onarımı ${new Date(patchedAt).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}.` : '');
     const prePrepPauseStatus = await checkPause(projectId, abortController.signal);
     if (!isExecutionActive(prePrepPauseStatus)) {
         outcome.terminalStatus = (prePrepPauseStatus === 'paused' || abortController.signal.reason === 'PAUSED') ? 'paused' : 'aborted';
@@ -66,7 +70,8 @@ export async function runAcceptanceStage(ctx, outcome) {
     }
     if (resumeAtDependencyPreparation) {
         await workflowLogEvent(wsHub, projectId, 'Manager', 'resume', 'package.json',
-            controlledRepair ? 'Listelenen kaynakların onarımı ve yeni kaynak incelemeleri bitti; şimdi bağımsız worker doğrulaması başlıyor.'
+            controlledSemanticReview ? `Önceki düzeltmeler yeniden inceleniyor. ${reviewSourceNote}`
+                : controlledRepair ? 'Listelenen kaynakların onarımı ve yeni kaynak incelemeleri bitti; şimdi bağımsız worker doğrulaması başlıyor.'
                 : verificationOnly ? 'Aynı onaylı sözleşmede yalnız yeni worker doğrulaması başlıyor; kaynaklar ve görev kayıtları korunuyor.'
                 : 'Kaydedilmiş statik üretim sonucu doğrulandı; bağımlılık hazırlığından devam ediliyor.', 'manager');
     }
@@ -101,7 +106,7 @@ export async function runAcceptanceStage(ctx, outcome) {
         if (!/^[a-f0-9]{64}$/.test(contractHash)) throw new Error('Approved contract has invalid hash.');
         const contract = JSON.parse(latestContract.contract_json);
         const nonce = crypto.randomBytes(32).toString('hex');
-        const runId = `verification-${crypto.randomUUID()}`;
+        const runId = workflowVerificationRunId(attemptId);
         const deadline = verificationJobDeadline({ env: config });
         const activeJob = {
             version: 1,
@@ -277,8 +282,13 @@ export async function runAcceptanceStage(ctx, outcome) {
             outcome.terminalStatus = completion.passed ? 'completed' : 'failed';
             outcome.executionError = diagnosticState.last_error;
             appendProjectActionMessages(projectId, {
-                actionId: `reverify-${runId}`, userText: 'Aynı onaylı sözleşmede kaynakları değiştirmeden yeniden doğrula.',
-                modelText: completion.passed
+                actionId: `reverify-${runId}`, userText: controlledSemanticReview
+                    ? 'Mevcut düzeltmeleri incele ve yeniden kontrol et.'
+                    : 'Aynı onaylı sözleşmede kaynakları değiştirmeden yeniden doğrula.',
+                modelText: controlledSemanticReview
+                    ? `${reviewSourceNote} ${completion.passed ? 'Yeni bağımsız doğrulama geçti. Teslim kabulü ve açık onarım kayıtları ayrıca değerlendirilir.'
+                        : `Bağımsız doğrulama tamamlanamadı. ${redactSensitiveText(outcome.executionError)}`}`
+                    : completion.passed
                     ? controlledRepair ? 'Listelenen dosyaların onarımından sonra yeni worker doğrulaması geçti. Teslim kabulü ve açık onarım kayıtları ayrıca değerlendirilmelidir.'
                         : 'Yeni worker doğrulaması geçti. Kaynaklar ve görevler korunmuştur; açık onarım kayıtları ve teslim kabulü ayrıca değerlendirilmelidir.'
                     : controlledRepair ? `Listelenen dosyalara onarım uygulandı ancak bağımsız doğrulama geçmedi; proje teslim edilmedi. ${redactSensitiveText(outcome.executionError)}`

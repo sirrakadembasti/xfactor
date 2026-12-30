@@ -24,4 +24,5 @@ const base = {
 test('bounded clean-room job accepts 20 minutes but rejects beyond 25 minutes', () => {
     assert.strictEqual(validateJob({ ...base, deadline: now + 20 * 60 * 1000 }, now).valid, true);
     assert.strictEqual(validateJob({ ...base, deadline: now + 26 * 60 * 1000 }, now).valid, false);
+    assert.strictEqual(validateJob({ ...base, deadline: now - 1 }, now).valid, false);
 });

@@ -58,13 +58,15 @@ test('Header puts chat first and quality next in the project navigation', () => 
   ]);
 });
 
-test('Header cannot approve a pending draft with lost mandatory scope', () => {
+test('Header sends pending drafts to the approval details in chat', () => {
   const handleApprove = vi.fn();
+  const setViewMode = vi.fn();
   render(<Header {...headerProps} projectState={{ title: 'Project', status: 'pending_approval',
-    planScopeReview: { valid: false, issues: [{ id: 'REQ-5' }] } }} handleApprove={handleApprove} />);
-  const approval = screen.getByRole('button', { name: /Planı Onayla ve Başlat/ });
-  expect(approval).toBeDisabled();
-  fireEvent.click(approval);
+    planScopeReview: { valid: false, issues: [{ id: 'REQ-5' }] } }} viewMode="flow"
+    setViewMode={setViewMode} handleApprove={handleApprove} />);
+  expect(screen.queryByRole('button', { name: /Planı Onayla ve Başlat/ })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Planı ve onay etkilerini incele' }));
+  expect(setViewMode).toHaveBeenCalledWith('chat');
   expect(handleApprove).not.toHaveBeenCalled();
 });
 

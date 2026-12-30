@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { projectCommandProgress } from './verification/commandProgressProtocol.js';
+import { verificationJobDeadline } from './verification/verificationBudget.js';
 
 const IDENTITY = ['version', 'jobId', 'operation', 'projectId', 'contractId', 'contractHash', 'revision', 'artifactId', 'nonce', 'inputSha256', 'runId'];
 const TERMINAL_JOB_STATUSES = ['completed', 'failed', 'cancelled', 'failed_interrupted', 'failed_timeout'];
@@ -101,6 +102,15 @@ export function createExecutionClient(config = {}, { onProgress } = {}) {
     async function submitAndPoll(input, operation, signal) {
         const job = identityOf(input, operation);
         if (!job.runId) throw new Error('caller-supplied runId is required');
+        const assertJobDeadline = () => {
+            if (Number.isSafeInteger(job.deadline) && Date.now() >= job.deadline) {
+                throw Object.assign(new Error('Worker işinin süre sınırı doldu.'), { code: 'WORKER_JOB_DEADLINE' });
+            }
+        };
+        assertJobDeadline();
+        job.deadline = verificationJobDeadline({ deadline: job.deadline });
+        const deadlineSignal = AbortSignal.timeout(Math.max(1, job.deadline - Date.now()));
+        const jobSignal = signal ? AbortSignal.any([signal, deadlineSignal]) : deadlineSignal;
         const payload = buildPayload(input, job, operation);
 
         // A cancel can race the worker's own job registration, so a 404 is retried briefly.
@@ -129,30 +139,35 @@ export function createExecutionClient(config = {}, { onProgress } = {}) {
 
         let submitted;
         try {
-            submitted = await request('/v1/jobs', { method: 'POST', body: JSON.stringify(payload), signal });
+            submitted = await request('/v1/jobs', { method: 'POST', body: JSON.stringify(payload), signal: jobSignal });
         } catch (error) {
             if (signal?.aborted) await abort();
+            assertJobDeadline();
             throw error;
         }
+        assertJobDeadline();
         assertIdentity(submitted, job);
         reportProgress(submitted);
 
         let firstTransportFailureAt = null;
         while (true) {
             if (signal?.aborted) await abort();
+            assertJobDeadline();
             let status;
             try {
-                status = await request(jobPath(job.jobId, job.projectId), { signal });
+                status = await request(jobPath(job.jobId, job.projectId), { signal: jobSignal });
                 firstTransportFailureAt = null;
             } catch (error) {
                 if (signal?.aborted) await abort();
+                assertJobDeadline();
                 const transient = (error instanceof TypeError && /fetch failed/i.test(error.message)) || error?.code === 'WORKER_REQUEST_TIMEOUT';
                 if (!transient) throw error;
                 firstTransportFailureAt ??= Date.now();
                 if (Date.now() >= Math.min(job.deadline || Infinity, firstTransportFailureAt + TRANSPORT_RETRY_WINDOW_MS)) throw error;
-                await sleep(TRANSPORT_RETRY_INTERVAL_MS);
+                await sleep(Math.min(TRANSPORT_RETRY_INTERVAL_MS, Math.max(1, job.deadline - Date.now())));
                 continue;
             }
+            assertJobDeadline();
             assertIdentity(status, job);
             if (status.result) assertIdentity(status.result, job);
             reportProgress(status);
@@ -169,7 +184,7 @@ export function createExecutionClient(config = {}, { onProgress } = {}) {
                     done = true;
                     signal?.removeEventListener('abort', onAbort);
                     resolve();
-                }, POLL_INTERVAL_MS);
+                }, Math.min(POLL_INTERVAL_MS, Math.max(1, job.deadline - Date.now())));
                 signal?.addEventListener('abort', onAbort, { once: true });
             });
         }

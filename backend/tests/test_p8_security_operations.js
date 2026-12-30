@@ -115,10 +115,11 @@ await runAsyncTest('maintenance scheduler executes session and log sweeps and st
 
     assert.equal(timeouts.length, 1);
     assert.equal(timeouts[0].delay, 0);
-    assert.equal(intervals.length, 1);
+    assert.equal(intervals.length, 2);
     assert.equal(intervals[0].delay, 3_600_000);
     assert.equal(timeouts[0].unrefCalls, 1);
     assert.equal(intervals[0].unrefCalls, 1);
+    assert.equal(intervals[1].unrefCalls, 1);
     timeouts[0].callback();
     intervals[0].callback();
     assert.ok(operations.sessions > 0);
@@ -131,7 +132,7 @@ await runAsyncTest('maintenance scheduler executes session and log sweeps and st
     scheduler.stop();
     scheduler.stop();
     assert.deepEqual(clearedTimeouts, [timeouts[0]]);
-    assert.deepEqual(clearedIntervals, [intervals[0]]);
+    assert.deepEqual(clearedIntervals, intervals);
     timeouts[0].callback();
     intervals[0].callback();
     assert.deepEqual(operations, operationCountsBeforeStop);

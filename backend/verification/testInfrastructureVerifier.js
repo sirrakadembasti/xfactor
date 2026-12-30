@@ -1,9 +1,20 @@
 import fs from 'fs/promises';
 import path from 'path';
 import crypto from 'crypto';
+import { stripVTControlCharacters } from 'node:util';
 import { executeInSandbox } from './sandboxRunner.js';
 
 const nativeNodeTest = /^(?:(?:npx|pnpm exec)\s+)?node(?:\.exe)?\s+(?:--import\s+tsx\s+)?--test(?:\s|$)/i;
+const testRunner = /^(?:(?:npx|pnpm exec)\s+)?(?:(vitest|jest|mocha|ava|tap)\b|(playwright|bun)\s+test\b)/i;
+const passingSummary = {
+    vitest: /^\s*Tests\s+(?:\d+\s+\w+\s*\|\s*)*[1-9]\d* passed\b/m,
+    jest: /^\s*Tests:\s*(?:\d+\s+\w+,\s*)*[1-9]\d* passed\b/m,
+    mocha: /^\s*[1-9]\d* passing(?:\s+\([^\r\n]*\))?\s*$/m,
+    ava: /^\s*[1-9]\d* tests? passed\s*$/m,
+    tap: /^\s*#\s*\{[^\r\n]*\bpass:\s*[1-9]\d*\b|^\s*#\s*pass\s+[1-9]\d*\s*$/m,
+    playwright: /^\s*[1-9]\d* passed(?:\s+\([^\r\n]*\))?\s*$/m,
+    bun: /^\s*[1-9]\d* pass\s*$/m
+};
 // Real suites seed a database, start HTTP servers and compile TypeScript on the fly; give them the
 // same five minutes as installation and build steps. The worker job keeps its own overall cap.
 export const TEST_SUITE_TIMEOUT_MS = 300000;
@@ -13,17 +24,23 @@ function computeDigest(text) {
 }
 
 export function hasExecutedTests(output, { testScript = '', files = [] } = {}) {
-    if (/(?:^\s*0\s+(?:passing|passed|tests?)\b|^\s*#\s*(?:tests|pass)\s+0\b)/im.test(output)) return false;
-    const counted = /(?:#\s*(?:tests|pass)\s+[1-9]\d*\b|\b[1-9]\d*\s+(?:passing|passed|tests?|başarılı)\b)/i.test(output);
-    if (!counted) return false;
-    if (nativeNodeTest.test(testScript.trim()) && /TAP version 13/.test(output)) {
+    output = stripVTControlCharacters(output);
+    const script = testScript.trim();
+    if (nativeNodeTest.test(script)) {
+        if (/^\s*#\s*(?:tests|pass)\s+0\b/m.test(output)) return false;
+        if (!/TAP version 13/.test(output)) {
+            return /^\s*#\s*pass\s+[1-9]\d*\s*$/m.test(output)
+                || /^\s*ℹ pass [1-9]\d*\s*$/m.test(output);
+        }
+        if (!/^\s*#\s*pass\s+[1-9]\d*\s*$/m.test(output)) return false;
         const names = [...output.matchAll(/^\s*ok\s+\d+\s+-\s+(.+)$/gm)].filter(match => !/\s+#\s*(?:SKIP|TODO)\b/i.test(match[1])).map(match => match[1].trim().replace(/\\/g, '/'));
         const paths = files.map(file => String(file.path || '').replace(/\\/g, '/').replace(/^\.\//, '').toLowerCase());
         // Node wraps an empty file in a successful file-level subtest. That wrapper
         // counts as one in TAP but contains no actual test declaration.
         return names.some(name => !paths.some(file => name.toLowerCase() === file || name.toLowerCase().endsWith('/' + file)) && !/^(?:[A-Za-z]:\/|\.\/|tests?\/).*\.[cm]?[jt]sx?$/i.test(name));
     }
-    return true;
+    const runner = testRunner.exec(script);
+    return passingSummary[(runner?.[1] || runner?.[2])?.toLowerCase()]?.test(output) === true;
 }
 
 export async function verifyTestInfrastructure(projectDir, contract = {}, options = {}) {
@@ -52,7 +69,7 @@ export async function verifyTestInfrastructure(projectDir, contract = {}, option
         && (/(?:no\s+tests?\s+(?:specified|found)|echo\s+["']?test\s+not\s+implemented)/i.test(testScript)
             || shellComposition
             || (!nativeNodeTest.test(testScript.trim())
-                && !/^(?:(?:npx|pnpm exec)\s+)?(?:(?:vitest|jest|mocha|ava|tap)\b|playwright\s+test\b|bun\s+test\b)/i.test(testScript.trim())));
+                && !testRunner.test(testScript.trim())));
     if (!testScript || typeof testScript !== 'string' || testScript.trim().length === 0 || placeholder) {
         checks.push({
             name: 'test_script_presence',
@@ -100,11 +117,10 @@ export async function verifyTestInfrastructure(projectDir, contract = {}, option
 
     if (testRes) {
         const testOutput = `${testRes.stdout || ''}\n${testRes.stderr || ''}`;
-        const emptySuite = /(?:^\s*0\s+(?:passing|passed|tests?)\b|^\s*#\s*(?:tests|pass)\s+0\b)/im.test(testOutput);
         const executedTests = hasExecutedTests(testOutput, { testScript, files: options.files || [] });
         const startedAt = testRes.startedAt || new Date().toISOString();
         const endedAt = testRes.endedAt || new Date().toISOString();
-        if (testRes.passed && !emptySuite && executedTests) {
+        if (testRes.passed && testRes.exitCode === 0 && !testRes.timedOut && executedTests) {
             checks.push({
                 name: 'test_suite_execution',
                 status: 'passed',
@@ -131,9 +147,9 @@ export async function verifyTestInfrastructure(projectDir, contract = {}, option
                 stdoutDigest: computeDigest(testRes.stdout),
                 stderrDigest: computeDigest(testRes.stderr),
                 reason: testRes.timedOut ? `Test suite timed out: ${testRes.failureMessage || 'deadline exceeded'}`
-                    : emptySuite || !executedTests ? 'Test runner did not prove that any test executed.' : `Test suite execution failed: ${testRes.stderr || testRes.stdout}`
+                    : !executedTests ? 'Test runner did not prove that any test passed.' : `Test suite execution failed: ${testRes.stderr || testRes.stdout}`
             });
-            issues.push(emptySuite || !executedTests ? 'Test runner did not prove that any test executed.' : `Test suite failed (exit ${testRes.exitCode}): ${testRes.stderr || testRes.stdout}`);
+            issues.push(!executedTests ? 'Test runner did not prove that any test passed.' : `Test suite failed (exit ${testRes.exitCode}): ${testRes.stderr || testRes.stdout}`);
         }
     }
 
