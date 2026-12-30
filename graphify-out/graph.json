@@ -147,7 +147,7 @@
       "group": "agents",
       "file": "backend/agents/schemas.js",
       "description": "JSON kurtarıcı, regex parser ve şema doğrulayıcıları",
-      "val": 33,
+      "val": 33.5,
       "provenance": "curated"
     },
     {
@@ -217,7 +217,7 @@
       "group": "engine",
       "file": "backend/engine/workflow.js",
       "description": "Paralel DAG dalgalarını yürüten ana iş akışı komutanı",
-      "val": 53,
+      "val": 53.5,
       "provenance": "curated"
     },
     {
@@ -397,7 +397,7 @@
       "group": "backend",
       "file": "backend/db.js",
       "description": "SQLite WAL modu, users, projects, logs ve workflow_state kalıcılığı",
-      "val": 73,
+      "val": 73.5,
       "provenance": "curated"
     },
     {
@@ -407,7 +407,7 @@
       "group": "backend",
       "file": "backend/projectRepository.js",
       "description": "Kanonik proje CRUD, atomik SQLite işlemleri, disk-varlık kontrolleri ve .trash izolasyonu",
-      "val": 64,
+      "val": 64.5,
       "provenance": "curated"
     },
     {
@@ -427,7 +427,7 @@
       "group": "backend",
       "file": "backend/executionClient.js",
       "description": "Token doğrulamalı bağımsız worker HTTP istemcisi; yerel veya Docker profilinde artefakt doğrulama",
-      "val": 17,
+      "val": 17.5,
       "provenance": "curated"
     },
     {
@@ -437,7 +437,7 @@
       "group": "backend",
       "file": "execution/server.js",
       "description": "Ayrık mimari derleme/test çalıştırma worker servisi",
-      "val": 19,
+      "val": 19.5,
       "provenance": "curated"
     },
     {
@@ -477,7 +477,7 @@
       "group": "backend",
       "file": "backend/routes/projectRoutes.js",
       "description": "Proje CRUD, Chat, Onay ve Revizyon uç noktaları",
-      "val": 58.5,
+      "val": 59,
       "provenance": "curated"
     },
     {
@@ -1137,7 +1137,7 @@
       "group": "backend",
       "file": "backend/artifactInventory.js",
       "description": "",
-      "val": 12,
+      "val": 12.5,
       "provenance": "ast"
     },
     {
@@ -1297,7 +1297,7 @@
       "group": "engine",
       "file": "backend/engine/controlledRepairContext.js",
       "description": "",
-      "val": 9,
+      "val": 9.5,
       "provenance": "ast"
     },
     {
@@ -1317,7 +1317,7 @@
       "group": "engine",
       "file": "backend/engine/controlledRepairPlan.js",
       "description": "",
-      "val": 14.5,
+      "val": 15,
       "provenance": "ast"
     },
     {
@@ -3837,7 +3837,7 @@
       "group": "backend",
       "file": "execution/jobStore.js",
       "description": "",
-      "val": 17.5,
+      "val": 18,
       "provenance": "ast"
     },
     {
@@ -3887,7 +3887,7 @@
       "group": "backend",
       "file": "execution/localRuntime.js",
       "description": "",
-      "val": 15.5,
+      "val": 16,
       "provenance": "ast"
     },
     {
@@ -4017,7 +4017,7 @@
       "group": "tests",
       "file": "execution/tests/fixtures/localAppFixture.js",
       "description": "",
-      "val": 3.5,
+      "val": 4,
       "provenance": "ast"
     },
     {
@@ -4148,6 +4148,16 @@
       "file": "execution/tests/localRuntime.test.js",
       "description": "",
       "val": 9.5,
+      "provenance": "ast"
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "label": "localSemanticAcceptance.integration.test.js",
+      "type": "SourceFile",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 21,
       "provenance": "ast"
     },
     {
@@ -4860,7 +4870,7 @@
       "group": "packages",
       "file": null,
       "description": "node:fs",
-      "val": 50,
+      "val": 50.5,
       "provenance": "ast"
     },
     {
@@ -4870,7 +4880,7 @@
       "group": "packages",
       "file": null,
       "description": "node:path",
-      "val": 54.5,
+      "val": 55,
       "provenance": "ast"
     },
     {
@@ -6689,7 +6699,7 @@
       "group": "packages",
       "file": null,
       "description": "node:crypto",
-      "val": 40,
+      "val": 40.5,
       "provenance": "ast"
     },
     {
@@ -12225,7 +12235,7 @@
       "group": "packages",
       "file": null,
       "description": "node:os",
-      "val": 28.5,
+      "val": 29,
       "provenance": "ast"
     },
     {
@@ -14927,7 +14937,7 @@
       "group": "packages",
       "file": null,
       "description": "node:net",
-      "val": 5.5,
+      "val": 6,
       "provenance": "ast"
     },
     {
@@ -16197,7 +16207,7 @@
       "group": "packages",
       "file": null,
       "description": "node:test",
-      "val": 33.5,
+      "val": 34,
       "provenance": "ast"
     },
     {
@@ -16207,7 +16217,7 @@
       "group": "packages",
       "file": null,
       "description": "node:assert/strict",
-      "val": 60,
+      "val": 60.5,
       "provenance": "ast"
     },
     {
@@ -33539,7 +33549,7 @@
       "group": "backend",
       "file": "execution/server.js",
       "description": "",
-      "val": 9.5,
+      "val": 10,
       "provenance": "ast",
       "line": 10
     },
@@ -35343,12 +35353,12 @@
       "group": "tests",
       "file": "execution/tests/fixtures/localAppFixture.js",
       "description": "",
-      "val": 3,
+      "val": 4,
       "provenance": "ast",
       "line": 4
     },
     {
-      "id": "execution/tests/fixtures/localAppFixture.js#Method:archive@58",
+      "id": "execution/tests/fixtures/localAppFixture.js#Method:archive@63",
       "label": "archive",
       "type": "Method",
       "group": "tests",
@@ -35356,7 +35366,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 58
+      "line": 63
     },
     {
       "id": "execution/tests/healthCancellation.test.js#Function:deferred@6",
@@ -35962,6 +35972,171 @@
       "val": 1.5,
       "provenance": "ast",
       "line": 75
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Function:digest@12",
+      "label": "digest",
+      "type": "Function",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 12
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Function:availablePort@49",
+      "label": "availablePort",
+      "type": "Function",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 49
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Method:server.executeJob@81",
+      "label": "server.executeJob",
+      "type": "Method",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 81
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Method:server.probeRuntime@82",
+      "label": "server.probeRuntime",
+      "type": "Method",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 82
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Function:createClient@84",
+      "label": "createClient",
+      "type": "Function",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 84
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Function:runChain@87",
+      "label": "runChain",
+      "type": "Function",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 4.5,
+      "provenance": "ast",
+      "line": 87
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Function:callAgent@117",
+      "label": "callAgent",
+      "type": "Function",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 117
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Method:router.requireAuth@124",
+      "label": "router.requireAuth",
+      "type": "Method",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 124
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Method:router.projectAccess@124",
+      "label": "router.projectAccess",
+      "type": "Method",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 124
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Method:router.projectExecutor@125",
+      "label": "router.projectExecutor",
+      "type": "Method",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 125
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Function:post@126",
+      "label": "post",
+      "type": "Function",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 2.5,
+      "provenance": "ast",
+      "line": 126
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Method:res.status@128",
+      "label": "res.status",
+      "type": "Method",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 128
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Method:res.json@128",
+      "label": "res.json",
+      "type": "Method",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 128
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Method:response.get@129",
+      "label": "response.get",
+      "type": "Method",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 1.5,
+      "provenance": "ast",
+      "line": 129
+    },
+    {
+      "id": "execution/tests/localSemanticAcceptance.integration.test.js#Method:page@161",
+      "label": "page",
+      "type": "Method",
+      "group": "tests",
+      "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 161
     },
     {
       "id": "execution/tests/readiness.test.js#Method:server.executeJob@9",
@@ -40643,7 +40818,7 @@
       "group": "config",
       "file": null,
       "description": "Ortam değişkeni adı; değer grafiğe alınmaz.",
-      "val": 34,
+      "val": 34.5,
       "provenance": "ast"
     },
     {
@@ -42008,7 +42183,7 @@
       "group": "config",
       "file": null,
       "description": "Ortam değişkeni adı; değer grafiğe alınmaz.",
-      "val": 1.5,
+      "val": 2,
       "provenance": "ast"
     },
     {
@@ -91121,12 +91296,12 @@
     },
     {
       "source": "execution/tests/fixtures/localAppFixture.js",
-      "target": "execution/tests/fixtures/localAppFixture.js#Method:archive@58",
+      "target": "execution/tests/fixtures/localAppFixture.js#Method:archive@63",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/fixtures/localAppFixture.js",
-        "line": 58
+        "line": 63
       }
     },
     {
@@ -92597,6 +92772,256 @@
       "location": {
         "file": "execution/tests/localRuntime.test.js",
         "line": 75
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "package:node:test",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 1
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "package:node:assert",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 2
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "package:node:crypto",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 3
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "package:node:fs",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 4
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "package:node:os",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 5
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "package:node:path",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 6
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "package:node:net",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 7
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/server.js",
+      "label": "imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 8
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/jobStore.js",
+      "label": "imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 9
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/fixtures/localAppFixture.js",
+      "label": "imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 10
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Function:digest@12",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 12
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Function:availablePort@49",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 49
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:server.executeJob@81",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 81
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:server.probeRuntime@82",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 82
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Function:createClient@84",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 84
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Function:runChain@87",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 87
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Function:callAgent@117",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 117
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:router.requireAuth@124",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 124
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:router.projectAccess@124",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 124
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:router.projectExecutor@125",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 125
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Function:post@126",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 126
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:res.status@128",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 128
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:res.json@128",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 128
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:response.get@129",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 129
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:page@161",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 161
       }
     },
     {
@@ -140547,6 +140972,216 @@
       "location": {
         "file": "execution/tests/localRuntime.test.js",
         "line": 84
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/fixtures/localAppFixture.js#Function:localAppFixture@4",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 14
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "env:EXECUTION_WORKER_LOCAL_INTEGRATION",
+      "label": "reads_env",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 58
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "backend/db.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 66
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "env:DB_PATH",
+      "label": "reads_env",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 67
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "backend/projectRepository.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 69
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "backend/engine/workflow.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 70
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "backend/agents/schemas.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 71
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "backend/artifactInventory.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 72
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "backend/engine/controlledRepairContext.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 73
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "backend/engine/controlledRepairPlan.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 74
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "backend/routes/projectRoutes.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 75
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "backend/executionClient.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 76
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/localRuntime.js",
+      "label": "dynamic_imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 77
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/server.js#Function:createWorkerServer@10",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 80
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js#Function:runChain@87",
+      "target": "execution/tests/fixtures/localAppFixture.js#Function:localAppFixture@4",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 88
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js#Function:runChain@87",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Function:availablePort@49",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 88
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js#Function:runChain@87",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:page@161",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 90
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js#Function:runChain@87",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Function:digest@12",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 98
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js#Function:post@126",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Method:res.status@128",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 130
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js#Function:runChain@87",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Function:post@126",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 142
+      }
+    },
+    {
+      "source": "execution/tests/localSemanticAcceptance.integration.test.js",
+      "target": "execution/tests/localSemanticAcceptance.integration.test.js#Function:runChain@87",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/localSemanticAcceptance.integration.test.js",
+        "line": 147
       }
     },
     {

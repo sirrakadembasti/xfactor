@@ -750,6 +750,20 @@ Worker, `npm test` öncesinde uygulamayı derler ve çıktı aynı çalışma al
 
 Sınır: Kuralı bir modelin uyguladığı henüz görülmedi (Y30 ve Y33). `stok-takip-1` kaynakları değişmedi; oradaki ikinci derleme Y26'da onarılacak.
 
+<a id="halka-68"></a>
+### Halka 68 — 30 Aralık: iki kanıt kontrolü gerçek Worker ile ilk kez geçti (Y34) ve model ölçümü (Y30)
+
+`execution/tests/localSemanticAcceptance.integration.test.js`, gerçek onarım ve inceleme rotalarını, gerçek yerel Worker'ı ve Chromium'u kullanır. Yalnız model yanıtları betiklidir; başlangıçtaki başarısız koşu da test kaydıdır.
+
+- **Doğru örnek:** Tanı koşusunda gereksinim testleri geçti, iki kontrol BLOCKED kaldı. İnceleme koşusunda `requirement_assertions` ve `ui_language_evidence` PASS oldu.
+- **Bozuk örnek:** Hatalı kural (`not ok 1`) ve İngilizce "Settings" etiketi kanıtta göründü, iki kontrol PASS olmadı.
+- **Bulgu (N2):** Backend bu kontrolleri yalnız Worker işinin tamamı `completed` ise PASS sayar. Dil incelemesi tanı koşusundan sonra yapıldığı için onarım sonrası ilk koşuda ikisi de BLOCKED olur. Kural gevşetilmedi; ürün kodu değişmedi.
+- `localAppFixture.js` Türkçe arayüze geçti. `test-worker.mjs`, adı `local` ile başlayan entegrasyon testlerini `npm run test:local-worker` içinde koşar; entegrasyonda dosya başına sınır 25 dakikadır (yeni test yüklü makinede 9 dakika sürdü).
+
+Sınır: Örnek projede TypeScript ve Prisma yok. Bu yüzden zorunlu `typecheck` ve `database_verification` kapalı kalır, teslim makbuzu oluşmaz. Son kabul adımı gerçek Worker ile hâlâ sınanmadı (Y33).
+
+**Y30:** `gemini-4-helium`, 93.274 karakterlik yapay Coder bağlamına art arda üç istekte 8,8, 8,7 ve 7,7 saniyede tek dosyalık geçerli JSON döndürdü. Üretilen testler çalıştırılmadı.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 
