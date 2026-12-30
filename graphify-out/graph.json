@@ -4001,13 +4001,23 @@
       "provenance": "ast"
     },
     {
+      "id": "execution/tests/fixtureBuildReuse.test.js",
+      "label": "fixtureBuildReuse.test.js",
+      "type": "SourceFile",
+      "group": "tests",
+      "file": "execution/tests/fixtureBuildReuse.test.js",
+      "description": "",
+      "val": 6.5,
+      "provenance": "ast"
+    },
+    {
       "id": "execution/tests/fixtures/localAppFixture.js",
       "label": "localAppFixture.js",
       "type": "SourceFile",
       "group": "tests",
       "file": "execution/tests/fixtures/localAppFixture.js",
       "description": "",
-      "val": 3,
+      "val": 3.5,
       "provenance": "ast"
     },
     {
@@ -4850,7 +4860,7 @@
       "group": "packages",
       "file": null,
       "description": "node:fs",
-      "val": 49.5,
+      "val": 50,
       "provenance": "ast"
     },
     {
@@ -4860,7 +4870,7 @@
       "group": "packages",
       "file": null,
       "description": "node:path",
-      "val": 54,
+      "val": 54.5,
       "provenance": "ast"
     },
     {
@@ -12215,7 +12225,7 @@
       "group": "packages",
       "file": null,
       "description": "node:os",
-      "val": 28,
+      "val": 28.5,
       "provenance": "ast"
     },
     {
@@ -14917,7 +14927,7 @@
       "group": "packages",
       "file": null,
       "description": "node:net",
-      "val": 5,
+      "val": 5.5,
       "provenance": "ast"
     },
     {
@@ -16187,7 +16197,7 @@
       "group": "packages",
       "file": null,
       "description": "node:test",
-      "val": 33,
+      "val": 33.5,
       "provenance": "ast"
     },
     {
@@ -16197,7 +16207,7 @@
       "group": "packages",
       "file": null,
       "description": "node:assert/strict",
-      "val": 59.5,
+      "val": 60,
       "provenance": "ast"
     },
     {
@@ -17538,7 +17548,7 @@
       "group": "packages",
       "file": null,
       "description": "node:child_process",
-      "val": 14,
+      "val": 14.5,
       "provenance": "ast"
     },
     {
@@ -35316,13 +35326,24 @@
       "line": 26
     },
     {
+      "id": "execution/tests/fixtureBuildReuse.test.js#Function:run@24",
+      "label": "run",
+      "type": "Function",
+      "group": "tests",
+      "file": "execution/tests/fixtureBuildReuse.test.js",
+      "description": "",
+      "val": 2,
+      "provenance": "ast",
+      "line": 24
+    },
+    {
       "id": "execution/tests/fixtures/localAppFixture.js#Function:localAppFixture@4",
       "label": "localAppFixture",
       "type": "Function",
       "group": "tests",
       "file": "execution/tests/fixtures/localAppFixture.js",
       "description": "",
-      "val": 2.5,
+      "val": 3,
       "provenance": "ast",
       "line": 4
     },
@@ -90999,6 +91020,96 @@
       }
     },
     {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "package:node:test",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 1
+      }
+    },
+    {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "package:node:assert",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 2
+      }
+    },
+    {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "package:node:fs",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 3
+      }
+    },
+    {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "package:node:os",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 4
+      }
+    },
+    {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "package:node:path",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 5
+      }
+    },
+    {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "package:node:net",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 6
+      }
+    },
+    {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "package:node:child_process",
+      "label": "imports_package",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 7
+      }
+    },
+    {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "execution/tests/fixtures/localAppFixture.js",
+      "label": "imports",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 8
+      }
+    },
+    {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "execution/tests/fixtureBuildReuse.test.js#Function:run@24",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 24
+      }
+    },
+    {
       "source": "execution/tests/fixtures/localAppFixture.js",
       "target": "execution/tests/fixtures/localAppFixture.js#Function:localAppFixture@4",
       "label": "contains",
@@ -120145,7 +120256,7 @@
       "provenance": "ast",
       "location": {
         "file": "backend/tests/test_docs_agent_sync.js",
-        "line": 115
+        "line": 120
       }
     },
     {
@@ -139776,6 +139887,26 @@
       "location": {
         "file": "execution/tests/entrypoint.test.js",
         "line": 36
+      }
+    },
+    {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "execution/tests/fixtures/localAppFixture.js#Function:localAppFixture@4",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 18
+      }
+    },
+    {
+      "source": "execution/tests/fixtureBuildReuse.test.js",
+      "target": "execution/tests/fixtureBuildReuse.test.js#Function:run@24",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/fixtureBuildReuse.test.js",
+        "line": 25
       }
     },
     {
