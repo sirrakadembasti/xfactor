@@ -48,16 +48,28 @@ async function withProxy(options, run) {
   finally { await new Promise(resolve => proxy.close(resolve)); await rm(directory, { recursive: true, force: true }); }
 }
 
+// Only for proving that nothing is stored, where there is no event to wait for.
 const settle = () => new Promise(resolve => setTimeout(resolve, 100));
+
+async function waitFor(condition, message) {
+  const until = Date.now() + 10000;
+  while (!await condition()) {
+    assert.ok(Date.now() < until, message);
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+}
+
+// The metadata file is renamed into place last, so its presence means the entry is complete.
+const stored = directory => waitFor(async () => (await readdir(directory)).some(name => name.endsWith('.json')), 'entry was stored');
 
 test('a completed npm tarball is served from the cache without a second upstream request', async () => {
   const body = Buffer.from('tarball-bytes'.repeat(1000));
   const upstream = upstreamDouble(body);
-  await withProxy({ connector: upstream.connector }, async ({ proxy }) => {
+  await withProxy({ connector: upstream.connector }, async ({ proxy, directory }) => {
     const first = await get(proxy, TARBALL);
     assert.equal(first.status, 200);
     assert.deepEqual(first.body, body);
-    await settle();
+    await stored(directory);
     const second = await get(proxy, TARBALL);
     assert.equal(second.status, 200);
     assert.deepEqual(second.body, body);
@@ -70,12 +82,13 @@ test('a completed npm tarball is served from the cache without a second upstream
 test('a cache hit is reported in the observation without leaking the request path', async () => {
   const upstream = upstreamDouble(Buffer.from('payload'));
   const observations = [];
-  await withProxy({ connector: upstream.connector, onObservation: event => observations.push(event) }, async ({ proxy }) => {
+  await withProxy({ connector: upstream.connector, onObservation: event => observations.push(event) }, async ({ proxy, directory }) => {
+    const finishedEvents = () => observations.filter(event => event.state === 'finished');
     await get(proxy, TARBALL);
-    await settle();
+    await stored(directory);
     await get(proxy, TARBALL);
-    await settle();
-    const finished = observations.filter(event => event.state === 'finished');
+    await waitFor(() => finishedEvents().length >= 2, 'both requests were observed');
+    const finished = finishedEvents();
     assert.equal(finished.length, 2);
     assert.equal(finished[0].cacheHit, undefined);
     assert.equal(finished[1].cacheHit, true);
@@ -97,11 +110,11 @@ test('package metadata (not a tarball) is never cached', async () => {
 
 test('range requests bypass the cache in both directions', async () => {
   const upstream = upstreamDouble(Buffer.from('payload'));
-  await withProxy({ connector: upstream.connector }, async ({ proxy }) => {
+  await withProxy({ connector: upstream.connector }, async ({ proxy, directory }) => {
     await get(proxy, TARBALL, { range: 'bytes=0-3' });
     await settle();
     await get(proxy, TARBALL);
-    await settle();
+    await stored(directory);
     await get(proxy, TARBALL, { range: 'bytes=0-3' });
     assert.equal(upstream.state.calls, 3);
   });
@@ -156,9 +169,8 @@ test('a corrupted cache entry is discarded and refetched instead of served', asy
   const upstream = upstreamDouble(body);
   await withProxy({ connector: upstream.connector }, async ({ proxy, directory }) => {
     await get(proxy, TARBALL);
-    await settle();
+    await stored(directory);
     const dataFile = (await readdir(directory)).find(name => name.endsWith('.bin'));
-    assert.ok(dataFile, 'entry was stored');
     const original = await readFile(path.join(directory, dataFile));
     const tampered = Buffer.from(original);
     tampered[0] ^= 0xff;
@@ -166,7 +178,7 @@ test('a corrupted cache entry is discarded and refetched instead of served', asy
     const again = await get(proxy, TARBALL);
     assert.deepEqual(again.body, body);
     assert.equal(upstream.state.calls, 2);
-    await settle();
+    await stored(directory);
     assert.deepEqual(await readFile(path.join(directory, dataFile)), original);
   });
 });
@@ -176,9 +188,10 @@ test('the oldest entries are evicted when the cache exceeds its size limit', asy
   const upstream = upstreamDouble(body);
   await withProxy({ connector: upstream.connector, cacheMaxBytes: 1000 }, async ({ proxy, directory }) => {
     await get(proxy, '/a/-/a-1.0.0.tgz');
-    await settle();
+    await stored(directory);
+    const oldest = await readdir(directory);
     await get(proxy, '/b/-/b-1.0.0.tgz');
-    await settle();
+    await waitFor(async () => !(await readdir(directory)).some(name => oldest.includes(name)), 'the oldest entry was evicted');
     assert.equal((await readdir(directory)).filter(name => name.endsWith('.bin')).length, 1);
     await get(proxy, '/b/-/b-1.0.0.tgz');
     assert.equal(upstream.state.calls, 2, 'the newer entry survived');
@@ -204,9 +217,9 @@ test('an unusable cache directory never breaks proxying', async () => {
 
 test('only immutable Prisma engine paths are cached', async () => {
   const upstream = upstreamDouble(Buffer.from('engine'));
-  await withProxy({ connector: upstream.connector }, async ({ proxy }) => {
+  await withProxy({ connector: upstream.connector }, async ({ proxy, directory }) => {
     await get(proxy, '/prisma-binaries/all_commits/abc123/debian-openssl-3.0.x/query-engine.gz');
-    await settle();
+    await stored(directory);
     await get(proxy, '/prisma-binaries/all_commits/abc123/debian-openssl-3.0.x/query-engine.gz');
     assert.equal(upstream.state.calls, 1);
     await get(proxy, '/prisma-binaries/mutable/latest.json');
