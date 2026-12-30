@@ -4197,7 +4197,7 @@
       "group": "tests",
       "file": "execution/tests/registryProxyCache.test.js",
       "description": "",
-      "val": 15,
+      "val": 16.5,
       "provenance": "ast"
     },
     {
@@ -6679,7 +6679,7 @@
       "group": "packages",
       "file": null,
       "description": "node:crypto",
-      "val": 39.5,
+      "val": 40,
       "provenance": "ast"
     },
     {
@@ -36074,18 +36074,18 @@
       "line": 53
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Function:get@12",
+      "id": "execution/tests/registryProxyCache.test.js#Function:get@15",
       "label": "get",
       "type": "Function",
       "group": "tests",
       "file": "execution/tests/registryProxyCache.test.js",
       "description": "",
-      "val": 2,
+      "val": 2.5,
       "provenance": "ast",
-      "line": 12
+      "line": 15
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Function:upstreamDouble@25",
+      "id": "execution/tests/registryProxyCache.test.js#Function:upstreamDouble@28",
       "label": "upstreamDouble",
       "type": "Function",
       "group": "tests",
@@ -36093,10 +36093,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 25
+      "line": 28
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Function:connector@27",
+      "id": "execution/tests/registryProxyCache.test.js#Function:connector@30",
       "label": "connector",
       "type": "Function",
       "group": "tests",
@@ -36104,10 +36104,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 27
+      "line": 30
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Function:withProxy@44",
+      "id": "execution/tests/registryProxyCache.test.js#Function:withProxy@51",
       "label": "withProxy",
       "type": "Function",
       "group": "tests",
@@ -36115,10 +36115,10 @@
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 44
+      "line": 51
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Method:proxy.resolve@46",
+      "id": "execution/tests/registryProxyCache.test.js#Method:proxy.resolve@53",
       "label": "proxy.resolve",
       "type": "Method",
       "group": "tests",
@@ -36126,43 +36126,54 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 46
+      "line": 53
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Function:settle@52",
-      "label": "settle",
-      "type": "Function",
-      "group": "tests",
-      "file": "execution/tests/registryProxyCache.test.js",
-      "description": "",
-      "val": 2,
-      "provenance": "ast",
-      "line": 52
-    },
-    {
-      "id": "execution/tests/registryProxyCache.test.js#Function:waitFor@54",
+      "id": "execution/tests/registryProxyCache.test.js#Function:waitFor@58",
       "label": "waitFor",
       "type": "Function",
       "group": "tests",
       "file": "execution/tests/registryProxyCache.test.js",
       "description": "",
-      "val": 2.5,
+      "val": 3,
       "provenance": "ast",
-      "line": 54
+      "line": 58
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Function:stored@63",
-      "label": "stored",
+      "id": "execution/tests/registryProxyCache.test.js#Function:entries@67",
+      "label": "entries",
       "type": "Function",
       "group": "tests",
       "file": "execution/tests/registryProxyCache.test.js",
       "description": "",
       "val": 2.5,
       "provenance": "ast",
-      "line": 63
+      "line": 67
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Method:onObservation@85",
+      "id": "execution/tests/registryProxyCache.test.js#Function:stored@68",
+      "label": "stored",
+      "type": "Function",
+      "group": "tests",
+      "file": "execution/tests/registryProxyCache.test.js",
+      "description": "",
+      "val": 3,
+      "provenance": "ast",
+      "line": 68
+    },
+    {
+      "id": "execution/tests/registryProxyCache.test.js#Function:settle@71",
+      "label": "settle",
+      "type": "Function",
+      "group": "tests",
+      "file": "execution/tests/registryProxyCache.test.js",
+      "description": "",
+      "val": 3,
+      "provenance": "ast",
+      "line": 71
+    },
+    {
+      "id": "execution/tests/registryProxyCache.test.js#Method:onObservation@99",
       "label": "onObservation",
       "type": "Method",
       "group": "tests",
@@ -36170,10 +36181,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 85
+      "line": 99
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Function:finishedEvents@86",
+      "id": "execution/tests/registryProxyCache.test.js#Function:finishedEvents@100",
       "label": "finishedEvents",
       "type": "Function",
       "group": "tests",
@@ -36181,10 +36192,10 @@
       "description": "",
       "val": 2,
       "provenance": "ast",
-      "line": 86
+      "line": 100
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Function:connector@135",
+      "id": "execution/tests/registryProxyCache.test.js#Function:connector@150",
       "label": "connector",
       "type": "Function",
       "group": "tests",
@@ -36192,10 +36203,10 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 135
+      "line": 150
     },
     {
-      "id": "execution/tests/registryProxyCache.test.js#Method:proxy.resolve@207",
+      "id": "execution/tests/registryProxyCache.test.js#Method:proxy.resolve@223",
       "label": "proxy.resolve",
       "type": "Method",
       "group": "tests",
@@ -36203,7 +36214,7 @@
       "description": "",
       "val": 1.5,
       "provenance": "ast",
-      "line": 207
+      "line": 223
     },
     {
       "id": "execution/tests/runtime.integration.test.js#Function:runId@10",
@@ -92638,7 +92649,7 @@
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "package:node:stream",
+      "target": "package:node:crypto",
       "label": "imports_package",
       "provenance": "ast",
       "location": {
@@ -92648,7 +92659,7 @@
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "package:node:fs",
+      "target": "package:node:stream",
       "label": "imports_package",
       "provenance": "ast",
       "location": {
@@ -92658,7 +92669,7 @@
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "package:node:os",
+      "target": "package:node:fs",
       "label": "imports_package",
       "provenance": "ast",
       "location": {
@@ -92668,7 +92679,7 @@
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "package:node:path",
+      "target": "package:node:os",
       "label": "imports_package",
       "provenance": "ast",
       "location": {
@@ -92678,8 +92689,8 @@
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/registryProxy.js",
-      "label": "imports",
+      "target": "package:node:path",
+      "label": "imports_package",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
@@ -92688,122 +92699,142 @@
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:get@12",
-      "label": "contains",
+      "target": "execution/registryProxy.js",
+      "label": "imports",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 12
+        "line": 9
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:upstreamDouble@25",
+      "target": "execution/tests/registryProxyCache.test.js#Function:get@15",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 25
+        "line": 15
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:connector@27",
+      "target": "execution/tests/registryProxyCache.test.js#Function:upstreamDouble@28",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 27
+        "line": 28
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:withProxy@44",
+      "target": "execution/tests/registryProxyCache.test.js#Function:connector@30",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 44
+        "line": 30
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Method:proxy.resolve@46",
+      "target": "execution/tests/registryProxyCache.test.js#Function:withProxy@51",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 46
+        "line": 51
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:settle@52",
+      "target": "execution/tests/registryProxyCache.test.js#Method:proxy.resolve@53",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 52
+        "line": 53
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:waitFor@54",
+      "target": "execution/tests/registryProxyCache.test.js#Function:waitFor@58",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 54
+        "line": 58
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:stored@63",
+      "target": "execution/tests/registryProxyCache.test.js#Function:entries@67",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 63
+        "line": 67
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Method:onObservation@85",
+      "target": "execution/tests/registryProxyCache.test.js#Function:stored@68",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 85
+        "line": 68
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:finishedEvents@86",
+      "target": "execution/tests/registryProxyCache.test.js#Function:settle@71",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 86
+        "line": 71
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:connector@135",
+      "target": "execution/tests/registryProxyCache.test.js#Method:onObservation@99",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 135
+        "line": 99
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Method:proxy.resolve@207",
+      "target": "execution/tests/registryProxyCache.test.js#Function:finishedEvents@100",
       "label": "contains",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 207
+        "line": 100
+      }
+    },
+    {
+      "source": "execution/tests/registryProxyCache.test.js",
+      "target": "execution/tests/registryProxyCache.test.js#Function:connector@150",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/registryProxyCache.test.js",
+        "line": 150
+      }
+    },
+    {
+      "source": "execution/tests/registryProxyCache.test.js",
+      "target": "execution/tests/registryProxyCache.test.js#Method:proxy.resolve@223",
+      "label": "contains",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/registryProxyCache.test.js",
+        "line": 223
       }
     },
     {
@@ -140007,38 +140038,18 @@
       }
     },
     {
-      "source": "execution/tests/registryProxyCache.test.js#Function:withProxy@44",
+      "source": "execution/tests/registryProxyCache.test.js#Function:withProxy@51",
       "target": "execution/registryProxy.js#Function:createProxy@186",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 46
+        "line": 53
       }
     },
     {
-      "source": "execution/tests/registryProxyCache.test.js#Function:stored@63",
-      "target": "execution/tests/registryProxyCache.test.js#Function:waitFor@54",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/tests/registryProxyCache.test.js",
-        "line": 63
-      }
-    },
-    {
-      "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:upstreamDouble@25",
-      "label": "calls",
-      "provenance": "ast",
-      "location": {
-        "file": "execution/tests/registryProxyCache.test.js",
-        "line": 67
-      }
-    },
-    {
-      "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:withProxy@44",
+      "source": "execution/tests/registryProxyCache.test.js#Function:stored@68",
+      "target": "execution/tests/registryProxyCache.test.js#Function:waitFor@58",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -140047,18 +140058,18 @@
       }
     },
     {
-      "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:get@12",
+      "source": "execution/tests/registryProxyCache.test.js#Function:stored@68",
+      "target": "execution/tests/registryProxyCache.test.js#Function:entries@67",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 69
+        "line": 68
       }
     },
     {
-      "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:stored@63",
+      "source": "execution/tests/registryProxyCache.test.js#Function:settle@71",
+      "target": "execution/tests/registryProxyCache.test.js#Function:get@15",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -140067,28 +140078,58 @@
       }
     },
     {
-      "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:waitFor@54",
+      "source": "execution/tests/registryProxyCache.test.js#Function:settle@71",
+      "target": "execution/tests/registryProxyCache.test.js#Function:waitFor@58",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 90
+        "line": 73
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:finishedEvents@86",
+      "target": "execution/tests/registryProxyCache.test.js#Function:upstreamDouble@28",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 90
+        "line": 81
       }
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
-      "target": "execution/tests/registryProxyCache.test.js#Function:settle@52",
+      "target": "execution/tests/registryProxyCache.test.js#Function:withProxy@51",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/registryProxyCache.test.js",
+        "line": 82
+      }
+    },
+    {
+      "source": "execution/tests/registryProxyCache.test.js",
+      "target": "execution/tests/registryProxyCache.test.js#Function:get@15",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/registryProxyCache.test.js",
+        "line": 83
+      }
+    },
+    {
+      "source": "execution/tests/registryProxyCache.test.js",
+      "target": "execution/tests/registryProxyCache.test.js#Function:stored@68",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/registryProxyCache.test.js",
+        "line": 86
+      }
+    },
+    {
+      "source": "execution/tests/registryProxyCache.test.js",
+      "target": "execution/tests/registryProxyCache.test.js#Function:waitFor@58",
       "label": "calls",
       "provenance": "ast",
       "location": {
@@ -140098,12 +140139,42 @@
     },
     {
       "source": "execution/tests/registryProxyCache.test.js",
+      "target": "execution/tests/registryProxyCache.test.js#Function:finishedEvents@100",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/registryProxyCache.test.js",
+        "line": 104
+      }
+    },
+    {
+      "source": "execution/tests/registryProxyCache.test.js",
+      "target": "execution/tests/registryProxyCache.test.js#Function:settle@71",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/registryProxyCache.test.js",
+        "line": 118
+      }
+    },
+    {
+      "source": "execution/tests/registryProxyCache.test.js",
+      "target": "execution/tests/registryProxyCache.test.js#Function:entries@67",
+      "label": "calls",
+      "provenance": "ast",
+      "location": {
+        "file": "execution/tests/registryProxyCache.test.js",
+        "line": 121
+      }
+    },
+    {
+      "source": "execution/tests/registryProxyCache.test.js",
       "target": "execution/registryProxy.js#Function:createProxy@186",
       "label": "calls",
       "provenance": "ast",
       "location": {
         "file": "execution/tests/registryProxyCache.test.js",
-        "line": 207
+        "line": 223
       }
     },
     {

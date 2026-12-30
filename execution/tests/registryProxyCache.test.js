@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 import { PassThrough } from 'node:stream';
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -8,6 +9,8 @@ import path from 'node:path';
 import { createProxy } from '../registryProxy.js';
 
 const TARBALL = '/left-pad/-/left-pad-1.3.0.tgz';
+const CONTROL = '/control/-/control-1.0.0.tgz';
+const CONTROL_KEY = createHash('sha256').update(`registry.npmjs.org${CONTROL}`).digest('hex');
 
 function get(proxy, requestPath, headers = {}) {
   return new Promise((resolve, reject) => {
@@ -21,20 +24,24 @@ function get(proxy, requestPath, headers = {}) {
   });
 }
 
-// Upstream double: counts connections and answers with a fixed body.
+// Upstream double: counts connections and answers with a fixed body. The control tarball always succeeds and is not counted.
 function upstreamDouble(body, { status = 200, headers = {} } = {}) {
   const state = { calls: 0, paths: [] };
   const connector = (options, callback) => {
-    state.calls++;
-    state.paths.push(options.path);
+    const control = options.path === CONTROL;
+    if (!control) {
+      state.calls++;
+      state.paths.push(options.path);
+    }
     const upstream = new PassThrough();
     upstream.setTimeout = () => upstream;
     queueMicrotask(() => {
       const response = new PassThrough();
-      response.statusCode = status;
-      response.headers = { 'content-type': 'application/octet-stream', 'content-length': String(body.length), ...headers };
+      const payload = control ? Buffer.from('control') : body;
+      response.statusCode = control ? 200 : status;
+      response.headers = { 'content-type': 'application/octet-stream', 'content-length': String(payload.length), ...(control ? {} : headers) };
       callback(response);
-      response.end(body);
+      response.end(payload);
     });
     return upstream;
   };
@@ -48,9 +55,6 @@ async function withProxy(options, run) {
   finally { await new Promise(resolve => proxy.close(resolve)); await rm(directory, { recursive: true, force: true }); }
 }
 
-// Only for proving that nothing is stored, where there is no event to wait for.
-const settle = () => new Promise(resolve => setTimeout(resolve, 100));
-
 async function waitFor(condition, message) {
   const until = Date.now() + 10000;
   while (!await condition()) {
@@ -60,7 +64,17 @@ async function waitFor(condition, message) {
 }
 
 // The metadata file is renamed into place last, so its presence means the entry is complete.
-const stored = directory => waitFor(async () => (await readdir(directory)).some(name => name.endsWith('.json')), 'entry was stored');
+const entries = async directory => (await readdir(directory)).filter(name => !name.startsWith('.') && !name.startsWith(CONTROL_KEY));
+const stored = directory => waitFor(async () => (await entries(directory)).some(name => name.endsWith('.json')), 'entry was stored');
+
+// Proves that nothing is stored: a later control tarball is complete and no write is still in flight.
+async function settle(proxy, directory) {
+  await get(proxy, CONTROL);
+  await waitFor(async () => {
+    const names = await readdir(directory);
+    return names.includes(`${CONTROL_KEY}.json`) && !names.some(name => name.startsWith('.tmp-'));
+  }, 'control entry was stored');
+}
 
 test('a completed npm tarball is served from the cache without a second upstream request', async () => {
   const body = Buffer.from('tarball-bytes'.repeat(1000));
@@ -101,10 +115,10 @@ test('package metadata (not a tarball) is never cached', async () => {
   const upstream = upstreamDouble(Buffer.from('{"name":"left-pad"}'));
   await withProxy({ connector: upstream.connector }, async ({ proxy, directory }) => {
     await get(proxy, '/left-pad');
-    await settle();
+    await settle(proxy, directory);
     await get(proxy, '/left-pad');
     assert.equal(upstream.state.calls, 2);
-    assert.deepEqual((await readdir(directory)).filter(name => !name.startsWith('.')), []);
+    assert.deepEqual(await entries(directory), []);
   });
 });
 
@@ -112,7 +126,7 @@ test('range requests bypass the cache in both directions', async () => {
   const upstream = upstreamDouble(Buffer.from('payload'));
   await withProxy({ connector: upstream.connector }, async ({ proxy, directory }) => {
     await get(proxy, TARBALL, { range: 'bytes=0-3' });
-    await settle();
+    await settle(proxy, directory);
     await get(proxy, TARBALL);
     await stored(directory);
     await get(proxy, TARBALL, { range: 'bytes=0-3' });
@@ -122,9 +136,9 @@ test('range requests bypass the cache in both directions', async () => {
 
 test('non-200 upstream answers are not cached', async () => {
   const upstream = upstreamDouble(Buffer.from('missing'), { status: 404 });
-  await withProxy({ connector: upstream.connector }, async ({ proxy }) => {
+  await withProxy({ connector: upstream.connector }, async ({ proxy, directory }) => {
     assert.equal((await get(proxy, TARBALL)).status, 404);
-    await settle();
+    await settle(proxy, directory);
     assert.equal((await get(proxy, TARBALL)).status, 404);
     assert.equal(upstream.state.calls, 2);
   });
@@ -132,7 +146,9 @@ test('non-200 upstream answers are not cached', async () => {
 
 test('a transfer that is cut short is not cached', async () => {
   let calls = 0;
-  const connector = (_options, callback) => {
+  const control = upstreamDouble(Buffer.alloc(0));
+  const connector = (options, callback) => {
+    if (options.path === CONTROL) return control.connector(options, callback);
     calls++;
     const upstream = new PassThrough();
     upstream.setTimeout = () => upstream;
@@ -148,10 +164,10 @@ test('a transfer that is cut short is not cached', async () => {
   };
   await withProxy({ connector }, async ({ proxy, directory }) => {
     await assert.rejects(get(proxy, TARBALL), /aborted|socket|reset/i);
-    await settle();
+    await settle(proxy, directory);
     await assert.rejects(get(proxy, TARBALL), /aborted|socket|reset/i);
     assert.equal(calls, 2);
-    assert.deepEqual((await readdir(directory)).filter(name => !name.startsWith('.')), []);
+    assert.deepEqual(await entries(directory), []);
   });
 });
 
@@ -159,8 +175,8 @@ test('a response shorter than its declared length is not cached', async () => {
   const upstream = upstreamDouble(Buffer.from('short'), { headers: { 'content-length': '500' } });
   await withProxy({ connector: upstream.connector }, async ({ proxy, directory }) => {
     await get(proxy, TARBALL).catch(() => {});
-    await settle();
-    assert.deepEqual((await readdir(directory)).filter(name => !name.startsWith('.')), []);
+    await settle(proxy, directory);
+    assert.deepEqual(await entries(directory), []);
   });
 });
 
@@ -208,7 +224,6 @@ test('an unusable cache directory never breaks proxying', async () => {
   try {
     const first = await get(proxy, TARBALL);
     assert.deepEqual(first.body, body);
-    await settle();
     const second = await get(proxy, TARBALL);
     assert.deepEqual(second.body, body);
     assert.equal(upstream.state.calls, 2);
@@ -223,7 +238,7 @@ test('only immutable Prisma engine paths are cached', async () => {
     await get(proxy, '/prisma-binaries/all_commits/abc123/debian-openssl-3.0.x/query-engine.gz');
     assert.equal(upstream.state.calls, 1);
     await get(proxy, '/prisma-binaries/mutable/latest.json');
-    await settle();
+    await settle(proxy, directory);
     await get(proxy, '/prisma-binaries/mutable/latest.json');
     assert.equal(upstream.state.calls, 3);
   });
