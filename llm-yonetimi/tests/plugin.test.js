@@ -52,6 +52,7 @@ test('MiMo Manager speed policy leaves production reasoning and other providers 
 test('provider failure classification never returns upstream text or credentials', () => {
   for (const [error, code] of [[new DOMException('private-key', 'TimeoutError'), 'LLM_TIMEOUT'],
     [Object.assign(new Error('private-key'), { upstreamStatus: 429 }), 'LLM_RATE_LIMIT'],
+    [Object.assign(new Error('private-key'), { upstreamStatus: 402 }), 'LLM_CREDIT'],
     [Object.assign(new Error('private-key'), { upstreamStatus: 401 }), 'LLM_AUTH'],
     [Object.assign(new Error('private-key'), { code: 'LLM_EMPTY_RESPONSE' }), 'LLM_EMPTY_RESPONSE']]) {
     const result = classifyLLMError(error);

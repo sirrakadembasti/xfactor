@@ -6,6 +6,7 @@ import { buildCoderProjectContext } from './coderContext.js';
 import { writeGeneratedFiles } from './codeGenerator.js';
 import { prepareRepairPublication, discardRepairPublication } from './controlledRepairPublication.js';
 import { digest } from '../verification/workerFailures.js';
+import { modelFailureMessage } from './recoveryAdvice.js';
 import { runDeterministicProjectAudit } from '../agents/index.js';
 import { randomUUID } from 'node:crypto';
 import { parse } from '@babel/parser';
@@ -292,7 +293,7 @@ export async function validateControlledRepairs({ session, projectDir, workflow,
         // reasoning-heavy default (MiniMax "max") outruns the profile's shorter timeout.
         try { result = await callAgent(stage, prompt, { taskId: `controlled-repair.${stage}`, signal, onUsage, onDiagnostic, maxAttempts: 1,
             timeoutMs: CONTROLLED_REPAIR_LLM_TIMEOUT_MS, googleThinkingLevel: 'low' }); }
-        catch (error) { session.assertCurrent(); if (signal?.aborted) throw error; result = { approved: false, summary: 'Bağımsız inceleme sonucu alınamadı; yeni tanılama gerekli.' }; }
+        catch (error) { session.assertCurrent(); if (signal?.aborted) throw error; result = { approved: false, summary: `Bağımsız inceleme sonucu alınamadı; yeni tanılama gerekli. ${modelFailureMessage(error) || ''}`.trim() }; }
         session.assertCurrent();
         reservation.phase = result?.approved === true ? 'passed' : 'failed';
         const validBinding = binding => binding && [['requirementId', 200], ['testFile', 500], ['testName', 500], ['expectation', 2048]]

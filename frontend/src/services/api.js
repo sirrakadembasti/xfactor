@@ -4,6 +4,7 @@ export const formatChatError = (error = {}) => {
   const messages = {
     LLM_TIMEOUT: 'Model yanıtı süre sınırını aştı. LLM yönetiminde süre ve düşünme ayarını kontrol edin.',
     LLM_RATE_LIMIT: 'Sağlayıcı hız veya kota sınırına ulaşıldı. Bir süre bekleyip kotayı kontrol edin.',
+    LLM_CREDIT: 'Model sağlayıcısındaki bakiye veya kredi yetersiz. Bakiyeyi kontrol edin ya da başka bir model seçin.',
     LLM_AUTH: 'Model sağlayıcısı API anahtarını veya erişim yetkisini kabul etmedi.',
     LLM_REQUEST_REJECTED: 'Model sağlayıcısı istek ayarını reddetti. LLM yönetiminde modeli ve adresi sınayın.',
     LLM_EMPTY_RESPONSE: 'Model kullanılabilir yanıt üretmedi. Token bütçesini ve düşünme ayarını kontrol edin.',

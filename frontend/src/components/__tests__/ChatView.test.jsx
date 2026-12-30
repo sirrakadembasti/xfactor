@@ -293,6 +293,15 @@ describe('ChatView Component', () => {
     expect(screen.getByText(/yeni.*revizyon.*onay/i)).toBeInTheDocument();
   });
 
+  test('a model failure asks to check the model instead of a plan revision', () => {
+    render(<ChatView projectState={{ ...defaultProjectState, status: 'paused', resumeBlocked: true,
+      last_error: 'Model hatası (LLM_CREDIT): Sağlayıcı hesabında bakiye yok.' }} chatInput="" setChatInput={mockSetChatInput}
+      handleSendMessage={mockHandleSendMessage} handleApprove={mockHandleApprove} handleResume={mockHandleResume} />);
+    expect(screen.getByRole('alert')).toHaveTextContent(/LLM_CREDIT.*modeli kontrol edin.*yeniden deneyin/i);
+    expect(screen.queryByText(/yeni.*revizyon.*onay/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Devam Et \(Resume\)/ })).not.toBeInTheDocument();
+  });
+
   test('reverifies the approved implementation without approving a pending replacement plan', () => {
     const reverify = vi.fn();
     render(<ChatView projectState={{ ...defaultProjectState, status: 'pending_approval',

@@ -51,7 +51,7 @@ import { executeCorrectionLoop } from './selfCorrection.js';
 import { getCurrentLLMProvider } from '../llm.js';
 import { recordProjectTokenUsage } from '../projectTokenUsage.js';
 import { logError, logWarning, redactSensitiveText } from '../observability.js';
-import { workflowRecoveryAdvice } from './recoveryAdvice.js';
+import { modelFailureMessage, workflowRecoveryAdvice } from './recoveryAdvice.js';
 import { startLeaseHeartbeat, releaseWorkflowLease, assertWorkflowLease } from '../workflowAttempts.js';
 import { registerProjectAbortController, unregisterProjectAbortController } from './cancellation.js';
 import {
@@ -868,7 +868,8 @@ export async function executeProjectTasks(projectId, wsHub = null, attemptId = n
             logWarning('workflow.execution_aborted', null, { projectId, attemptId, reason: abortController.signal.reason });
         } else {
             terminalStatus = 'failed';
-            executionError = error.message;
+            const modelFailure = modelFailureMessage(error);
+            executionError = modelFailure || error.message;
             if (controllerBoundary) {
                 // A controller observation has its own active workflow fence,
                 // not the expired job deadline. It does not ingest late checks
@@ -889,9 +890,11 @@ export async function executeProjectTasks(projectId, wsHub = null, attemptId = n
             const errStr = `${error?.message || ''} ${error?.code || ''} ${error?.status || ''} ${error?.stack || ''}`;
             const isQuotaError = /429|RESOURCE_EXHAUSTED|quota|rate limit|rate_limit/i.test(errStr);
             const isDepError = /dependency|package-lock|bağımlılık|package\.json|package-lock\.json/i.test(errStr);
-            const errorMessageText = error?.message || 'Bilinmeyen hata';
+            const errorMessageText = modelFailure || error?.message || 'Bilinmeyen hata';
             let logMsg;
-            if (isQuotaError) {
+            if (modelFailure) {
+                logMsg = `[Hata] ${modelFailure}`;
+            } else if (isQuotaError) {
                 logMsg = `[Hata] LLM Kota ve Bütçe Sınırı Aşıldı: ${errorMessageText}`;
             } else if (isDepError) {
                 logMsg = `[Hata] Bağımlılık Hazırlığı Başarısız: ${errorMessageText}`;
@@ -901,8 +904,8 @@ export async function executeProjectTasks(projectId, wsHub = null, attemptId = n
             await workflowLogEvent(wsHub, projectId, "System", "error", "", logMsg, "system");
             const failedState = await readProjectState(projectId);
             if (failedState) {
-                failedState.last_error = verificationOnly && priorWorkerBlockers
-                    ? `Worker repair requires Manager revision: ${error?.message || errorMessageText}` : error?.message || errorMessageText;
+                failedState.last_error = verificationOnly && priorWorkerBlockers && !modelFailure
+                    ? `Worker repair requires Manager revision: ${errorMessageText}` : errorMessageText;
                 // fail-closed pause check
                 const immutableStatuses = new Set(['completed', 'acceptance_verified', 'runtime_verified']);
                 if (!immutableStatuses.has(failedState.status)) {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { isTransientLLMTaskFailure, runLLMTaskWithRetry } from '../engine/llmTaskRetry.js';
 import { generateLLMResponse } from '../llm.js';
+import { modelFailureMessage } from '../engine/recoveryAdvice.js';
 
 const wrappedNetworkError = code => new Error('Fetch 3 denemeden sonra başarısız oldu.', {
     cause: new TypeError('fetch failed', { cause: Object.assign(new Error('connection failed'), { code }) })
@@ -54,6 +55,18 @@ test('pause during retry backoff cancels the next provider attempt', async () =>
         generate: async () => { calls++; throw wrappedNetworkError('ETIMEDOUT'); },
         onDiagnostic: async () => { setTimeout(() => controller.abort(new Error('PAUSED')), 5); } }), /PAUSED/);
     assert.equal(calls, 1);
+});
+
+test('only a provider failure is recorded as a model failure', async () => {
+    const failure = async options => {
+        try { await runLLMTaskWithRetry({ agentRole: 'coder', messages: [], maxAttempts: 1, retryDelayMs: 0, ...options }); }
+        catch (error) { return modelFailureMessage(new Error('wrapped', { cause: error })); }
+        assert.fail('the task must fail');
+    };
+    assert.match(await failure({ generate: async () => { throw new DOMException('The operation was aborted due to timeout', 'TimeoutError'); } }), /LLM_TIMEOUT/);
+    assert.equal(await failure({ generate: async () => 'x', parseResponse: () => { throw new SyntaxError('timeout in output'); } }), null);
+    const controller = new AbortController();
+    assert.equal(await failure({ signal: controller.signal, generate: async () => { controller.abort('PAUSED'); throw new Error('aborted'); } }), null);
 });
 
 test('validation failures never retry even when their cause looks transient', async () => {

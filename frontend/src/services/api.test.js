@@ -5,6 +5,7 @@ test('chat failures identify the cause without exposing provider secrets', () =>
   expect(formatChatError({ code: 'LLM_TIMEOUT', message: 'secret-key-value', details: { requestId: 'abc123' } })).toContain('süre');
   expect(formatChatError({ code: 'LLM_TIMEOUT', message: 'secret-key-value' })).not.toContain('secret-key-value');
   expect(formatChatError({ code: 'LLM_RATE_LIMIT' })).toContain('kota');
+  expect(formatChatError({ code: 'LLM_CREDIT' })).toContain('bakiye');
   expect(formatChatError({ code: 'NETWORK_ERROR' })).toContain('bağlantı');
   expect(formatChatError({ status: 401 })).toContain('Oturum');
 });

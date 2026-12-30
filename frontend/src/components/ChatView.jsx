@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Send, Clock, Sparkles, Loader2, User, Copy, Check, CornerDownLeft } from 'lucide-react';
-import { canResumeProject, requiresManagerRevision } from '../utils/canResumeProject';
+import { canResumeProject, isModelFailure, requiresManagerRevision } from '../utils/canResumeProject';
 
 export default function ChatView({
   projectState,
@@ -201,7 +201,12 @@ export default function ChatView({
         </details>
       )}
 
-      {!repairUnavailableReason && (projectState?.resumeBlocked || requiresManagerRevision(projectState?.last_error)) && projectState?.status === 'paused' && (
+      {isModelFailure(projectState?.last_error) && projectState?.status === 'paused' && (
+        <div role="alert" className="mx-6 mt-3 p-3.5 bg-amber-50 border border-amber-300 rounded-xl text-sm text-amber-950">
+          {projectState.last_error} LLM Yönetimi ekranında modeli kontrol edin, ardından aynı işlemi yeniden deneyin. Bu hata plan revizyonu gerektirmez.
+        </div>
+      )}
+      {!repairUnavailableReason && !isModelFailure(projectState?.last_error) && (projectState?.resumeBlocked || requiresManagerRevision(projectState?.last_error)) && projectState?.status === 'paused' && (
         <div className="mx-6 mt-3 p-3.5 bg-amber-50 border border-amber-300 rounded-xl text-sm text-amber-950">
           Aynı planı yeniden sürdürmek açık onarım engelini gidermez. Mevcut çalışmayı korumak için önce Manager ile kontrol sonuçlarını değerlendirin. Yalnız Yeniden Doğrula kaynakları değiştirmeden yeni kontrol yapar; hataları onarmaz. Yeni bir plan revizyonunu onaylamak kaynakların yeniden üretilmesine yol açabilir; onaydan önce yapılacak değişiklikleri değerlendirin.
         </div>

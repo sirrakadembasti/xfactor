@@ -1,4 +1,5 @@
 import { generateLLMResponse } from '../llm.js';
+import { markModelFailure } from './recoveryAdvice.js';
 
 const DEFAULT_MAX_ATTEMPTS = 3;
 const MAX_ATTEMPTS = 3;
@@ -142,7 +143,10 @@ export async function runLLMTaskWithRetry({
                 retry,
                 error
             }));
-            if (!retry) throw error;
+            if (!retry) {
+                if (phase === 'provider' && !signal?.aborted) markModelFailure(error);
+                throw error;
+            }
             await sleep(Number(retryDelayMs) || 0, signal);
         }
     }
