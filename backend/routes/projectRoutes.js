@@ -21,7 +21,7 @@ import { recordProjectTokenUsage } from '../projectTokenUsage.js';
 import { validateChatPayload, validateProjectTitle, asyncHandler } from '../security.js';
 import { loadAgentSystemPrompt } from '../agents/agentLoader.js';
 import { logError, logWarning, redactSensitiveText, redactSensitiveValue, getGateMetrics, getStackMetrics, getTrendMetrics, getFailureMetrics, deriveCheckpointId, collectDownstreamTaskIds } from '../observability.js';
-import { requiresManagerRevision, workflowRecoveryAdvice } from '../engine/recoveryAdvice.js';
+import { isModelFailure, requiresManagerRevision, workflowRecoveryAdvice } from '../engine/recoveryAdvice.js';
 import { compareApprovedScope, enforceApprovedScope } from './managerPlanScope.js';
 import {
     canTransitionProjectStatus,
@@ -250,7 +250,7 @@ export function buildProjectStatusAnswer(state, database = db) {
     const descriptions = {
         implementing: 'Üretim veya son paketleme aşaması tamamlanmadı.',
         running: 'Üretim devam ediyor.',
-        paused: `Süreç duraklatıldı. ${workflowRecoveryAdvice(recoveryRevisionRequired(state)
+        paused: `Süreç duraklatıldı. ${workflowRecoveryAdvice(!isModelFailure(state.last_error) && recoveryRevisionRequired(state)
             ? 'Worker repair requires Manager revision:' : state.last_error || state.workflow?.last_error || attempt?.error)}`,
         verification_failed: 'Doğrulama başarısız oldu.',
         verification_pending: 'İzole doğrulama bekleniyor.',

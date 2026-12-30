@@ -726,6 +726,19 @@ Model, `issues` dizisinde metin yerine nesne döndürebiliyor. `qualityStage.js`
 
 Aynı PR'da CI'nın frontend `npm audit --audit-level=high` adımı yeni duyurular yüzünden kaldı (kod değişikliğiyle ilgisiz): `vite` 6.4.5 → 6.4.6 (GHSA-p4f5-76q4-ffq7, kritik) ve `jsdom` 24.1.3 → 27.4.0 ile `parse5` 7.3.0 → 8.1.1 (GHSA-wp8c-jm64-5g84, yüksek). Orta düzeydeki `semver` ve `postcss-selector-parser` duyuruları eşik altında olduğu için bırakıldı.
 
+<a id="halka-66"></a>
+### Halka 66 — 30 Aralık: model hataları "Manager revizyonu" sayılmıyor (Y31)
+
+`engine/workflow.js`, eski onarım engeli varken her hataya `Worker repair requires Manager revision:` öneki ekliyordu. Model zaman aşımı da bu önekle kaydedilip kullanıcıyı plan revizyonuna yönlendirebiliyordu.
+
+- `llmTaskRetry.js`, yalnız sağlayıcı çağrısında oluşan hatayı işaretler. Biçim hatası, duraklatma ve kilit kaybı işaretlenmez.
+- `workflow.js` işaretli hatayı `Model hatası (KOD): ...` olarak kaydeder ve önek eklemez. Gerçek ürün hatasında önek korunur.
+- 402 için `LLM_CREDIT` kodu eklendi. Zaman aşımı, 429, 402 ve 401/403 artık ayrı kodlardır.
+- Sohbet, Manager'ın durum yanıtı ve onarım önerisi hatası modeli kontrol edip yeniden denemeyi önerir.
+- Açık onarım kayıtları kapanmaz, Resume engeli değişmez. Daha önce kaydedilmiş hata metinleri dönüştürülmedi.
+
+Sınır: Gerçek sağlayıcıyla denenmedi. Bağımsız inceleme sırasında model hatası olursa nedeni artık kaydedilir, ancak inceleme hakkı eskisi gibi harcanır.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 

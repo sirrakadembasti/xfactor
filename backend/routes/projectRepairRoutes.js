@@ -182,7 +182,7 @@ export function registerProjectRepairRoutes(router, deps) {
                         projectId: id, requestId: req.requestId, durationMs: Date.now() - startedAt,
                         code: failure.code, upstreamStatus: failure.upstreamStatus
                     });
-                    throw Object.assign(new Error('Model servisinden yanıt alınamadı. Onarım önerisi hazırlanmadı; kaynaklar değiştirilmedi. Bağlantıyı kontrol edip yeniden deneyebilirsiniz.', { cause }), {
+                    throw Object.assign(new Error(`Model hatası (${failure.code}): ${failure.error} Onarım önerisi hazırlanmadı; kaynaklar değiştirilmedi. LLM Yönetimi ekranında modeli kontrol edip yeniden deneyebilirsiniz.`, { cause }), {
                         status: 503, code: 'LLM_PROVIDER_ERROR'
                     });
                 }

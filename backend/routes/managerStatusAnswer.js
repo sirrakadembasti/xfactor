@@ -1,5 +1,6 @@
 // Status questions use persisted facts, never an LLM reconstruction of history.
 import { readLatestAttemptObservation } from '../verification/attemptObservation.js';
+import { isModelFailure, workflowRecoveryAdvice } from '../engine/recoveryAdvice.js';
 import { INFRASTRUCTURE_REVERIFY, latestRunInfrastructureIssue } from '../verification/workerFailures.js';
 export function buildRecordedVerificationAnswer(state, database) {
     if (!['paused', 'verification_failed', 'pending_approval'].includes(state.status)) return null;
@@ -44,7 +45,7 @@ export function buildRecordedVerificationAnswer(state, database) {
     const running = ['queued', 'running'].includes(run.status);
     return [
         'Uygulama henüz tamamlanmadı; teslimi onaylanmış değil.',
-        newerFailure ? `Son çalışma denemesi: ${attemptWhen}. ${attempt.stage === 'prepare_dependencies' ? 'Bağımlılık hazırlığı tamamlanamadı.' : 'Yeni kontrol kayıtları oluşmadan durdu.'} ${/deadline|timed?\s*out|timeout/i.test(attempt.error)
+        newerFailure ? `Son çalışma denemesi: ${attemptWhen}. ${attempt.stage === 'prepare_dependencies' ? 'Bağımlılık hazırlığı tamamlanamadı.' : 'Yeni kontrol kayıtları oluşmadan durdu.'} ${isModelFailure(attempt.error) ? `${attempt.error} ${workflowRecoveryAdvice(attempt.error)}` : /deadline|timed?\s*out|timeout/i.test(attempt.error)
             ? 'İşlem ayrılan sürede tamamlanamadı.' : attempt.error} Bu denemede yeni doğrulama koşusu oluşmadı; aşağıdaki kontrol sonuçları daha eski kayıtlardır.` : '',
         `Son kayıtlı kontrol: ${when}.${running ? ' Bu kontrolün sonucu henüz kaydedilmemiş.' : ''}`,
         ready.length ? `Hazır olanlar: ${ready.join('; ')}.` : '',

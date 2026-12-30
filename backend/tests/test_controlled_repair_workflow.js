@@ -18,6 +18,7 @@ import { readControlledLocaleObservation } from '../engine/controlledSemanticAut
 import { acquireWorkflowLease, releaseWorkflowLease } from '../workflowAttempts.js';
 import { createProjectRouter } from '../routes/projectRoutes.js';
 import { digest } from '../verification/workerFailures.js';
+import { runLLMTaskWithRetry } from '../engine/llmTaskRetry.js';
 import { createTestHarness } from './testHarness.js';
 const { runAsyncTest, finish } = createTestHarness();
 async function fixture(test, { twoTargets = false, createSecond = false } = {}) {
@@ -168,6 +169,33 @@ await runAsyncTest('controlled workflow uses the real fenced writer and fresh re
     const saved=JSON.parse(db.prepare('SELECT workflow_state FROM projects WHERE id=?').get(f.project.id).workflow_state);
     assert.deepEqual(saved.generationCompletion,f.marker);assert.deepEqual(saved.directorSpecs,f.workflow.directorSpecs);assert.deepEqual(saved.teamleaderPlans,f.workflow.teamleaderPlans);
     assert.equal(saved.controlledRepair.validations.filter(item=>item.phase==='passed').length,2);
+}));
+const runWithOldBlocker = async (f, callAgent) => {
+    db.prepare("INSERT INTO repair_issues (id,project_id,contract_id,fingerprint,severity,status,detail_json,origin) VALUES (?,?,?,?,'high','open',?,'verification_blocker')")
+        .run(`repair-worker-${f.project.id}`, f.project.id, f.proposal.contractId, 'old-blocker', JSON.stringify({ kind: 'worker_verification_blocker', reason: 'old blocker' }));
+    await executeProjectTasks(f.project.id, null, f.lease.attempt.id, 'controlled-fixture', { controlledRepairHash: f.proposal.planHash, callAgent });
+    assert.equal(db.prepare('SELECT status FROM repair_issues WHERE id=?').get(`repair-worker-${f.project.id}`).status, 'open');
+    return {
+        lastError: JSON.parse(db.prepare('SELECT workflow_state FROM projects WHERE id=?').get(f.project.id).workflow_state).last_error,
+        attemptError: db.prepare('SELECT error FROM workflow_attempts WHERE id=?').get(f.lease.attempt.id).error,
+        chat: db.prepare("SELECT text_content FROM chat_history WHERE project_id=? AND role='model'").all(f.project.id).map(row => row.text_content).join('\n')
+    };
+};
+for (const [code, error] of [
+    ['LLM_TIMEOUT', () => new DOMException('The operation was aborted due to timeout', 'TimeoutError')],
+    ['LLM_RATE_LIMIT', () => Object.assign(new Error('GOOGLE API Hatası: 429'), { upstreamStatus: 429 })],
+    ['LLM_CREDIT', () => Object.assign(new Error('MINIMAX API Hatası: 402'), { upstreamStatus: 402 })],
+    ['LLM_AUTH', () => Object.assign(new Error('XIAOMI_MIMO API Hatası: 401'), { upstreamStatus: 401 })]
+]) await runAsyncTest(`${code} with an old blocker asks to check the model, not for a Manager revision`, () => fixture(async f => {
+    const result = await runWithOldBlocker(f, role => runLLMTaskWithRetry({ agentRole: role, messages: [], maxAttempts: 1, generate: async () => { throw error(); } }));
+    assert.match(result.lastError, new RegExp(`^Model hatası \\(${code}\\):`));
+    assert.match(result.attemptError, new RegExp(code));
+    assert.match(result.chat, /LLM Yönetimi.*yeniden deneyin/s);
+    assert.doesNotMatch(`${result.lastError}\n${result.chat}`, /Manager revision|plan revizyonunu onaylamak/);
+}));
+await runAsyncTest('a product failure with an old blocker keeps the Manager revision veto', () => fixture(async f => {
+    const result = await runWithOldBlocker(f, async () => ({ files: [{ path: 'src/other.ts', content: 'export {};' }] }));
+    assert.match(result.lastError, /^Worker repair requires Manager revision:/);
 }));
 await runAsyncTest('a stale authorized proposal hash cannot fall through to ordinary generation',()=>fixture(async f=>{
     let calls=0;const original=await fs.readFile(path.join(f.dir,'src/app.ts'),'utf8');

@@ -196,6 +196,8 @@ Worker, çalışma zamanı kontrollerinden sonra başlattığı servisleri kapat
 
 Son doğrulama yalnız altyapı kesintisiyle durmuşsa sohbet **Yalnız Yeniden Doğrula** seçeneğini gösterir. Registry 502 yanıtı, bağımlılık kurulum süresinin dolması ve Docker erişim hatası kendi koşularında kayıtlıdır. Eski ürün hataları inceleme geçmişinde görülebilir. Açık altyapı kaydı, aynı sözleşmenin bağımsız doğrulaması başarıyla sonuçlandığında kapanır.
 
+Üretim veya onarım model sağlayıcısı yüzünden durursa kayıt `Model hatası (KOD): ...` biçimindedir ve plan revizyonu istemez. LLM Yönetimi ekranında modeli kontrol edip aynı işlemi yeniden deneyin. Başlıca kodlar: `LLM_TIMEOUT` (süre doldu), `LLM_RATE_LIMIT` (429, hız veya kota), `LLM_CREDIT` (402, bakiye) ve `LLM_AUTH` (401/403, anahtar veya yetki). Açık onarım kayıtları kapanmaz; bunlar için Devam Ettir yine gizli kalabilir.
+
 Proje sahibi `POST /api/projects/:id/repair-proposal` isteğinde `contractId` ile birlikte `diagnosticNotes` alanına `runId` ve kısa, maskelenmiş bir `text` ekleyebilir. Koşu kimliği güncel başarısız doğrulamayla eşleşmelidir. Manager bu gözlemlerle yeni bir öneri hazırlar. Kaynak değişikliği ayrı onarım işlemiyle başlar.
 
 ---

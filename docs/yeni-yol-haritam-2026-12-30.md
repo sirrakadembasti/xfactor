@@ -100,9 +100,9 @@ Sıra etki ve bağımlılığa göredir. Numaralar Y28'den devam eder.
 
 | Sıra | İş | Bağımlılık | Bitti ölçütü |
 | ---: | --- | --- | --- |
-| 1 | **Y29 Dalı `main`'e al** (N1). `origin/main`'i dala birleştir, Halka 58 çakışmasını çöz, graph'ı yenile, PR aç. | Onayınız | Beş CI işi yeşil, `git rev-list --count origin/main..dal` = 0, yerel `main` = `origin/main` |
+| 1 | ✅ **Y29 Dalı `main`'e al** (N1; 30 Aralık, PR 16). `origin/main`'i dala birleştir, Halka 58 çakışmasını çöz, graph'ı yenile, PR aç. | Onayınız | Beş CI işi yeşil, `git rev-list --count origin/main..dal` = 0, yerel `main` = `origin/main` |
 | 2 | **Y30 Çalışan modeli seç** (N5). Aynı kısa Coder görevini aday modellerde aynı bütçeyle ölç. Y24'ün açık kalan ölçümü de budur. | Kredi veya anahtar (siz) | En az bir model, gerçek boyutta bir Coder isteğini art arda 3 kez, 240 sn içinde, geçerli JSON ile yanıtlar |
-| 3 | **Y31 Model kesintisini ayır** (N4). Zaman aşımı, 429, 402 ve 401 ayrı nedenle kaydedilsin. | Y29 | Test: eski engel varken model zaman aşımı "Manager revizyonu" öneki almaz, ekranda "modeli kontrol et, yeniden dene" görünür. Gerçek ürün hatasında önek korunur |
+| 3 | ✅ **Y31 Model kesintisini ayır** (N4; [Halka 66](faz-arsiv.md#halka-66)). Zaman aşımı, 429, 402 ve 401 ayrı nedenle kaydedilsin. | Y29 | Test: eski engel varken model zaman aşımı "Manager revizyonu" öneki almaz, ekranda "modeli kontrol et, yeniden dene" görünür. Gerçek ürün hatasında önek korunur |
 | 4 | **Y32 Test derlemesini tekilleştir** (N3). Coder talimatına "Worker derlemesini kullan, testte yeniden derleme" kuralı ekle, 11. madde örneğini değiştir. Süre sınırını yükseltme. | Y29 | Fikstür projesinin testi ikinci derleme olmadan geçer; derleme çıktısı yoksa açık hata verir |
 | 5 | **Y33 Yeni küçük proje denemesi** (özet 3). Tek rollü, tek kaynaklı bir uygulamayı sohbetten teslime götür. | Y29, Y30, Y32, onayınız | `completed`, güncel makbuz ve özeti eşleşen, indirilebilir ZIP. Olmazsa ilk takılan aşama kanıtıyla yazılır. Süre, token ve girişim sayısı kaydedilir |
 | 6 | **Y34 Kanıt kontrollerinin geçilebildiğini göster** (N2). Fikstürde onarım → tanı koşusu → inceleme → kabul zincirini gerçek Worker ile yürüt. | Y29 | İki kontrol de doğru fikstürde PASS, bozuk fikstürde BLOCKED veya FAIL verir. Kontroller gevşetilmez |

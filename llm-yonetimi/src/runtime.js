@@ -20,6 +20,8 @@ export function classifyLLMError(error) {
     code = 'LLM_TIMEOUT'; status = 504; message = 'Model yanıtı süre sınırını aştı. Süreyi artırın veya daha hızlı düşünme/model ayarı kullanın.';
   } else if (upstreamStatus === 429) {
     code = 'LLM_RATE_LIMIT'; message = 'Sağlayıcının hız veya kota sınırına ulaşıldı. Bir süre bekleyip kota durumunu kontrol edin.';
+  } else if (upstreamStatus === 402) {
+    code = 'LLM_CREDIT'; retryable = false; message = 'Sağlayıcı hesabında bakiye veya kredi yetersiz. Bakiyeyi kontrol edin ya da başka bir model seçin.';
   } else if ([401, 403].includes(upstreamStatus)) {
     code = 'LLM_AUTH'; retryable = false; message = 'Sağlayıcı API anahtarını veya model erişim yetkisini kabul etmedi. Profili kontrol edin.';
   } else if (upstreamStatus === 400 || upstreamStatus === 404) {

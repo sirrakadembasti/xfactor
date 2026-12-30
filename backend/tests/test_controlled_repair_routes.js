@@ -266,6 +266,7 @@ await runAsyncTest('proposal waits at least four minutes, follows a longer profi
 await runAsyncTest('model timeout is actionable and releases the request without publishing or changing sources', () => exercise(async f => {
     const response = await f.request(); const result = await response.json();
     assert.equal(response.status, 503); assert.equal(result.code, 'LLM_PROVIDER_ERROR');
+    assert.match(result.error, /LLM_TIMEOUT.*modeli kontrol edip yeniden dene/);
     assert.match(result.error, /kaynaklar değiştirilmedi/i);
     assert.ok(!JSON.stringify(result).includes('private-provider-detail'));
     assert.equal(f.published.length, 0); assert.equal(f.activeRequests.size, 0);
