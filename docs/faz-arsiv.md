@@ -739,6 +739,17 @@ Aynı PR'da CI'nın frontend `npm audit --audit-level=high` adımı yeni duyurul
 
 Sınır: Gerçek sağlayıcıyla denenmedi. Bağımsız inceleme sırasında model hatası olursa nedeni artık kaydedilir, ancak inceleme hakkı eskisi gibi harcanır.
 
+<a id="halka-67"></a>
+### Halka 67 — 30 Aralık: uygulama testleri ikinci kez derleme yapmıyor (Y32)
+
+Worker, `npm test` öncesinde uygulamayı derler ve çıktı aynı çalışma alanında kalır. Coder talimatı bunu söylemiyordu, 11. maddedeki örnek de `run build` idi. Stok testindeki ikinci derleme beş dakikalık test süresini tüketmişti (N3).
+
+- `x-agents/coder.md` 13. madde: test hazır derlemeyi kullanır, yeniden derlemez; çıktı yoksa açık hatayla durur. 11. maddenin örneği `xfactor:test:setup` oldu.
+- `localAppFixture.js`, derleme yoksa `npm run build` çalıştırılmasını söyler. `fixtureBuildReuse.test.js` iki durumu da gerçek alt süreçlerle sınar.
+- Beş dakikalık süre sınırı değişmedi.
+
+Sınır: Kuralı bir modelin uyguladığı henüz görülmedi (Y30 ve Y33). `stok-takip-1` kaynakları değişmedi; oradaki ikinci derleme Y26'da onarılacak.
+
 ## 6. Kaynak kapsamı ve belirsizlikler
 
 

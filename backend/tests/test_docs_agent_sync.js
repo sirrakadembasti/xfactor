@@ -94,6 +94,11 @@ check("4. coder.js -> x-agents/coder.md eşleşmesi", () => {
     assertCompleteSystemPrompt(CODER_SYSTEM_PROMPT, 'coder');
 });
 
+check("4b. Coder testte ikinci derleme yapmaz", () => {
+    assert.match(CODER_SYSTEM_PROMPT, /Testte Yeniden Derleme Yok/);
+    assert.doesNotMatch(CODER_SYSTEM_PROMPT, /'run', 'build'/);
+});
+
 // 5. Reviewer Ajanı Denetimi
 check("5. reviewer.js -> x-agents/reviewer.md eşleşmesi", () => {
     const docPath = path.join(AGENT_DOCS_DIR, 'reviewer.md');
