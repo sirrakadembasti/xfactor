@@ -41,7 +41,7 @@ test('Task4 authenticated HTTP prepare/verify roundtrip', { skip: !process.env.E
   zip.file('README.md', '# Task4 fixture\n');
   zip.file('service-manifest.json', JSON.stringify({ services: { web: { command: 'node', args: ['server.cjs'], port: 3000, healthEndpoint: '/' } } }));
   zip.file('server.cjs', "require('node:http').createServer((req,res)=>res.end('OK')).listen(3000,'127.0.0.1');\n");
-  zip.file('tests/server.test.cjs', "const test=require('node:test'); const assert=require('node:assert/strict'); test('declared service responds',async()=>{const response=await fetch('http://127.0.0.1:3000');assert.equal(response.status,200);assert.equal(await response.text(),'OK');});\n");
+  zip.file('tests/server.test.cjs', "const test=require('node:test'); const assert=require('node:assert/strict'); const {spawn}=require('node:child_process'); const {once}=require('node:events'); test('self-started service responds on the released port',async()=>{const server=spawn(process.execPath,['server.cjs'],{stdio:'ignore'});const exited=once(server,'exit');try{let response;while(!response){assert.equal(server.exitCode,null,'service exited before responding');response=await fetch('http://127.0.0.1:3000').catch(()=>null);if(!response)await new Promise(resolve=>setTimeout(resolve,50));}assert.equal(response.status,200);assert.equal(await response.text(),'OK');}finally{server.kill();await exited;}});\n");
   const archive = await zip.generateAsync({ type: 'nodebuffer', compression: 'STORE' });
   const archiveHash = crypto.createHash('sha256').update(archive).digest('hex');
   const verified = await client.verifyArtifact({ ...base, jobId: `verify-${testId}`, runId: 'run-verify-task4', archiveBase64: archive.toString('base64'), inputSha256: archiveHash });
