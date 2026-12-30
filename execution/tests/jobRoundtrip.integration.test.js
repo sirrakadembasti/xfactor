@@ -56,5 +56,5 @@ test('Task4 authenticated HTTP prepare/verify roundtrip', { skip: !process.env.E
   assert.equal(verified.result.inputSha256, archiveHash);
 
   await assert.rejects(client.verifyArtifact({ ...base, jobId: 'tampered-task4', runId: 'run-tampered-task4', archiveBase64: archive.toString('base64'), inputSha256: crypto.createHash('sha256').update('tampered').digest('hex') }), /Worker error \(400\)/);
-  await assert.rejects(client.verifyArtifact({ ...base, jobId: 'expired-task4', runId: 'run-expired-task4', deadline: Date.now() - 1, archiveBase64: archive.toString('base64'), inputSha256: archiveHash }), /Worker error \(400\)/);
+  await assert.rejects(client.verifyArtifact({ ...base, jobId: 'expired-task4', runId: 'run-expired-task4', deadline: Date.now() - 1, archiveBase64: archive.toString('base64'), inputSha256: archiveHash }), { code: 'WORKER_JOB_DEADLINE' });
 });

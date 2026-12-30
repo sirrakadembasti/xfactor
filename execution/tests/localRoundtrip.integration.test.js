@@ -114,7 +114,7 @@ test('native trusted worker authenticates HTTP prepare/verify and proves real SQ
     assert.match(testProof.stdout, /# tests 2/); assert.match(testProof.stdout, /# fail 0/);
     await assertServiceStopped(applicationPort);
     await assert.rejects(client.verifyArtifact({ ...job('tampered', 'verify_artifact', archive), inputSha256: digest('tampered'), archiveBase64: archive.toString('base64') }), /Worker error \(400\).*Digest mismatch/);
-    await assert.rejects(client.verifyArtifact({ ...job('expired', 'verify_artifact', archive), deadline: Date.now() - 1, archiveBase64: archive.toString('base64') }), /Worker error \(400\).*deadline/);
+    await assert.rejects(client.verifyArtifact({ ...job('expired', 'verify_artifact', archive), deadline: Date.now() - 1, archiveBase64: archive.toString('base64') }), { code: 'WORKER_JOB_DEADLINE' });
     for (const testMode of ['failing', 'zero']) {
       await t.test(`${testMode} real test suite cannot produce completed`, async () => {
         const badPort = await availablePort();
