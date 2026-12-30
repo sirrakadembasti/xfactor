@@ -11,6 +11,7 @@ async function fixture(test) {
         CREATE TABLE artifacts(id,project_id,contract_id,sha256,verification_run_id);
         CREATE TABLE artifact_files(artifact_id,contract_id,path,sha256);
         CREATE TABLE verification_checks(id,contract_id,run_id,gate_name,status,applicability,evidence_json);
+        CREATE TABLE repair_issues(id,project_id,contract_id,run_id,requirement_id,fingerprint,severity,status,detail_json,created_at,resolved_at,attempt_id,lease_owner,origin);
         CREATE TABLE requirements(id,contract_id,stable_key);
         CREATE TABLE contract_tasks(id,contract_id);
         CREATE TABLE requirement_task_links(contract_id,requirement_id,task_id);`);

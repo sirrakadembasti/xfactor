@@ -765,6 +765,20 @@ export function validateCoderFiles(codeOutput, allowedTargetFiles = null) {
     return true;
 }
 
+// Models may return findings as objects; every consumer (repair records, RAPOR, chat) expects text.
+function reviewIssueText(issue) {
+    if (typeof issue === 'string') return issue;
+    if (typeof issue?.message !== 'string' || !issue.message.trim()) return JSON.stringify(issue);
+    const { message, ...rest } = issue;
+    let location = '';
+    if (typeof rest.file === 'string' && rest.file) {
+        location = `${rest.file}${Number.isInteger(rest.line) ? `:${rest.line}` : ''} — `;
+        delete rest.file;
+        if (Number.isInteger(rest.line)) delete rest.line;
+    }
+    return `${location}${message}${Object.keys(rest).length ? ` ${JSON.stringify(rest)}` : ''}`;
+}
+
 /**
  * Reviewer ve Tester Değerlendirme Şeması Doğrulaması ve Normalizasyon
  */
@@ -779,6 +793,7 @@ export function normalizeReviewResult(review) {
 
     const hasIssues = (Array.isArray(review.issues) && review.issues.length > 0) || (typeof review.feedback === 'string' && review.feedback.trim().length > 0 && !isApprovedTrue);
 
+    if (Array.isArray(review.issues)) review.issues = review.issues.map(reviewIssueText);
     review.approved = Boolean(isApprovedTrue && !hasIssues);
     review.summary = review.summary || review.feedback || review.message || (review.approved ? 'İnceleme başarıyla onaylandı.' : 'Düzeltme gerekli.');
     return review;

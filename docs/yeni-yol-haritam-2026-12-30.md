@@ -43,7 +43,7 @@ Promptu bu hâliyle yeni bir oturuma vermeyin: ajan bitmiş incelemeyi baştan y
 | Yerel `main` | `7ef80e9`, `origin/main`'den 3 geride, kendine ait commit yok | İleri sar |
 | İnceleme dalı | `origin/main`'e göre 16 ileri, 3 geri. PR yok, CI koşmadı | Y29 |
 | Birleştirme | Çakışma `docs/faz-arsiv.md` ve üç graph dosyasında. Kod dosyaları metin olarak çakışmıyor | Y29 |
-| Faz arşivi | İki dalda iki farklı **Halka 58** var | `main`'dekini 65 yap |
+| Faz arşivi | İki dalda iki farklı **Halka 58** var | Birleştirmede `main`'deki 65 yapıldı |
 | `CLAUDE.md` §5 | Hâlâ "PR #13 açık" ve "yeni öneri düğmesi çıkmadı" diyor | Y35 |
 | `AGENTS.md` | Git'e eklenmemiş, `CLAUDE.md`'nin daha eski kopyası | Karar gerek (6. bölüm) |
 | README | Özellikler güncel. Son durum başlığı 19–20 Kasım | Y35 |
@@ -70,7 +70,7 @@ Promptu bu hâliyle yeni bir oturuma vermeyin: ajan bitmiş incelemeyi baştan y
 
 ## 5. Yeni bulgular
 
-**N1 · Kritik · Doğrulandı: Tamamlanan işin hiçbiri ana dalda değil.** Y20–Y26 kodu tek bir dalda ve yalnız yerelde sınanmış. CI yalnız `main` itmelerinde ve `main`'e açılan PR'larda koşuyor. Dalın frontend'i de PR #15'in kapattığı kritik `vite` duyurusunu taşıyan 6.4.5 sürümünde.
+**N1 · Kritik · Doğrulandı: Tamamlanan işin hiçbiri ana dalda değil.** Y20–Y26 kodu tek bir dalda ve yalnız yerelde sınanmış. CI yalnız `main` itmelerinde ve `main`'e açılan PR'larda koşuyor. Dalın frontend'i de PR #15'in kapattığı kritik `vite` duyurusunu taşıyan 6.4.5 sürümünde. Y29 hazırlığındaki tam backend koşusu, Y25'ten beri kırık olan `test_controlled_repair_context.js` süitini de ortaya çıkardı (test şemasında `repair_issues` tablosu eksikti) ve düzeltildi.
 
 **N2 · Yüksek · Doğrulandı: İki kanıt kontrolü hiç geçmedi.** `requirement_assertions` ve `ui_language_evidence`, 3 Kasım–19 Aralık arasında 56'şar kez kaydedildi ve hepsi BLOCKED.
 - 35 kayıtta neden bağımsız inceleme kaydının bulunmaması (`requirementAssertionVerifier.js:70`), 15'inde kurulumun düşmesi.

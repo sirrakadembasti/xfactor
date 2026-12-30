@@ -843,6 +843,28 @@ test("2.1 Tanımsız veya sessiz onaylar fail-closed olarak false dönmeli", () 
     assert.strictEqual(validApproval.approved, true);
 });
 
+test("2.2 Nesne biçimindeki bulgular bilgi kaybetmeden metne çevrilmeli", () => {
+    const review = parseTesterResponse(JSON.stringify({
+        approved: false,
+        summary: 'Ret',
+        issues: [
+            'Düz metin bulgu',
+            { file: 'src/app.ts', line: 12, message: 'Eksik import' },
+            { message: 'Şema uyumsuz', evidence: 'userId yok' },
+            { code: 'E1', detail: 'Mesajsız bulgu' }
+        ]
+    }));
+    assert.strictEqual(review.approved, false);
+    assert.deepStrictEqual(review.issues, [
+        'Düz metin bulgu',
+        'src/app.ts:12 — Eksik import',
+        'Şema uyumsuz {"evidence":"userId yok"}',
+        '{"code":"E1","detail":"Mesajsız bulgu"}'
+    ]);
+    assert.strictEqual(normalizeReviewResult({ approved: true, issues: [{ message: 'Engel' }] }).approved, false,
+        'Bulgu varken onay fail-closed kalmalı');
+});
+
 // ----------------------------------------------------
 // 3. Hedef Dosyalar ile Checkpoint Doğrulaması
 // ----------------------------------------------------
