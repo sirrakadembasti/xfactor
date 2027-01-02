@@ -3681,6 +3681,16 @@
       "provenance": "ast"
     },
     {
+      "id": "docs/ensonyolharitam.md",
+      "label": "ensonyolharitam.md",
+      "type": "Document",
+      "group": "docs",
+      "file": "docs/ensonyolharitam.md",
+      "description": "",
+      "val": 1,
+      "provenance": "ast"
+    },
+    {
       "id": "docs/revizyon-notu-stok-takip-1-2026-12-12.md",
       "label": "revizyon-notu-stok-takip-1-2026-12-12.md",
       "type": "Document",
@@ -3736,6 +3746,16 @@
       "type": "Document",
       "group": "docs",
       "file": "docs/y25-stok-bulgu-kaydi-2026-12-16.md",
+      "description": "",
+      "val": 1,
+      "provenance": "ast"
+    },
+    {
+      "id": "docs/y33-kucuk-proje-denemesi.md",
+      "label": "y33-kucuk-proje-denemesi.md",
+      "type": "Document",
+      "group": "docs",
+      "file": "docs/y33-kucuk-proje-denemesi.md",
       "description": "",
       "val": 1,
       "provenance": "ast"
